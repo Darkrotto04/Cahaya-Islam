@@ -1,0 +1,11 @@
+{
+  "v": 14,
+  "date": "2026-12-04",
+  "notes": [
+    "Pembaruan langsung dari dalam aplikasi (Pengaturan → Pembaruan aplikasi)",
+    "Tombol/gesture back memakai CloseWatcher, dialog keluar lebih konsisten",
+    "Mode Anak punya ibadah & pengingat sholat sendiri, plus halaman Pantau ibadah anak",
+    "Shalawat populer Indonesia",
+    "Kisah nabi, sahabat, dan ulama lengkap sampai wafat"
+  ]
+}

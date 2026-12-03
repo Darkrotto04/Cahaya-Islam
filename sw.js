@@ -1,5 +1,5 @@
 // Cahaya service worker: app shell + fonts cached so the app opens offline.
-const VERSION = 'cahaya-v13';
+const VERSION = 'cahaya-v14';
 const KEEP = ['cahaya-audio', 'cahaya-adzan'];
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 const AUDIO_HOSTS = ['cdn.islamic.network', 'download.quranicaudio.com', 'everyayah.com', 'www.islamcan.com'];
@@ -66,3 +66,6 @@ self.addEventListener('fetch', e => {
     );
   }
 });
+
+// Pembaruan dari dalam aplikasi: versi baru langsung aktif.
+self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });

@@ -375,6 +375,7 @@ details summary::marker{color:var(--acc)}
 .panstat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.panstat div{background:var(--c2);border-radius:14px;padding:10px;text-align:center}.panstat b{display:block;font-size:20px;color:var(--acc)}.panstat small{font-size:11.5px;color:var(--mute)}
 .pangrid{display:grid;grid-template-columns:52px repeat(7,1fr);gap:4px;align-items:center;font-size:11.5px;color:var(--mute);margin-bottom:10px}.pangrid span{text-align:center}.pangrid span:nth-child(8n+1){text-align:left}.pangrid i{height:16px;border-radius:5px;background:var(--c2)}.pangrid i.on{background:var(--acc)}
 .panx{display:flex;flex-wrap:wrap;gap:6px}.panx span{font-size:12.5px;background:var(--c2);border-radius:99px;padding:5px 10px;color:var(--mute)}.panx span.on{color:var(--ink);background:color-mix(in srgb,var(--acc) 28%,var(--card))}
+.updbar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:8px;background:#1f6b5c;color:#fff;border-radius:16px;padding:10px 10px 10px 14px;box-shadow:0 10px 30px #0006;max-width:480px;margin:0 auto}.updbar span{flex:1;display:flex;align-items:center;gap:6px}.updbar button{background:#fff;color:#1f6b5c;font-weight:800;border-radius:10px;padding:8px 12px}.updbar [data-u=x]{background:none;color:#fff;padding:8px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1757,7 +1758,7 @@ function Sheet7(){
     <div class="sgrp">${tl('Pengaturan aplikasi')}</div>
     ${srow('lang',tl('Bahasa'),'sheet','set-bahasa',`<small class="mute">${esc(lang[1])}</small>`)}${srow('sliders',tl('Tampilan & ukuran teks'),'sheet','set-tema')}
     ${srow('vol',tl('Efek suara'),'snd',S.sound?'0':'1',`<span class="sw2 ${S.sound?'on':''}"></span>`)}${srow('upload',tl('Cadangkan & pulihkan data'),'sheet','set-data')}
-    <div class="sgrp">${tl('Umum')}</div>${srow('spark',tl('Tentang Cahaya'),'sheet','set-tentang')}${srow('user',tl('Bantuan'),'sheet','bantuan')}${srow('lock',tl('Kebijakan privasi'),'sheet','set-privasi')}
+    <div class="sgrp">${tl('Umum')}</div>${srow('spark',tl('Tentang Cahaya'),'sheet','set-tentang')}${srow('upload','Pembaruan aplikasi','sheet','update',`<small class="mute">${UPD&&+UPD.v>APP_VER?'Ada versi baru':'v'+APP_VER}</small>`)}${srow('user',tl('Bantuan'),'sheet','bantuan')}${srow('lock',tl('Kebijakan privasi'),'sheet','set-privasi')}
     <div class="sgrp">${tl('Sosial')}</div>${srow('chat',tl('Bagikan Cahaya ke teman'),'shareapp','')}
     <p class="mute" style="margin:18px 4px 30px">Cahaya Islami v7 · semua data tersimpan di HP ini</p>`);
   if(sheet==='set-tema')return wrap(tl('Tampilan'),`<h3 style="margin:0 0 10px">${tl('Tema warna')}</h3><div class="tgrid">${Object.entries(THEMES).map(([k,th])=>`<button class="tcard ${S.theme===k||(!S.theme&&k==='klasik')?'on':''}" data-a="themeset" data-v="${k}" style="background:${th.v[0]};color:${th.v[9]}"><span style="display:flex;gap:4px"><i style="background:${th.v[1]}"></i><i style="background:${th.v[5]}"></i><i style="background:${th.v[6]}"></i></span><b>${th.n}</b></button>`).join('')}</div>
@@ -1785,7 +1786,7 @@ function Sheet7(){
     <a class="btn" style="width:100%;text-decoration:none;margin-bottom:8px" href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify({app:'cahaya',v:7,t:Date.now(),S}))}" download="cahaya-cadangan.json">${ic('upload',18)} Simpan file cadangan</a>
     <label class="btn" style="width:100%;background:var(--c2);cursor:pointer">Pulihkan dari file<input type="file" accept=".json,application/json" data-in="bkfile" style="display:none"></label></div>
     <div class="card" style="margin:0"><h3>Google Drive</h3><p class="mute" style="margin:0 0 10px">${S.guser?'Masuk sebagai '+esc(S.guser.email):'Masuk dengan Google dulu.'}</p><button class="btn" style="width:100%" data-a="sheet" data-v="set-akun">Buka akun</button></div>`);
-  if(sheet==='set-tentang')return wrap(tl('Tentang Cahaya'),`<div style="text-align:center;padding:10px 0"><img src="icon-192.png" alt="" width="96" height="96" style="border-radius:24px"><h2 style="margin:10px 0 0">Cahaya Islami</h2><p class="mute">Ibadah & belajar untuk keluarga · v13</p></div>
+  if(sheet==='set-tentang')return wrap(tl('Tentang Cahaya'),`<div style="text-align:center;padding:10px 0"><img src="icon-192.png" alt="" width="96" height="96" style="border-radius:24px"><h2 style="margin:10px 0 0">Cahaya Islami</h2><p class="mute">Ibadah & belajar untuk keluarga · v${APP_VER}</p></div>
     <div class="card" style="margin:0 0 12px"><h3>Sumber data</h3>${stepList(["Teks Al-Qur'an & terjemahan Kemenag: Noble Qur'an Encyclopedia (quran-json)",'Versi tulisan & tajwid: alquran.cloud dan quran.com','Audio murattal: CDN Islamic Network (alquran.cloud)','Hadis kitab: hadith-api (fawazahmed0)','Ensiklopedia hadis: HadeethEnc','Waktu sholat dihitung di HP'])}</div><p class="mute">Konten kajian disusun ringkas; untuk perbedaan pendapat, rujuk ustadz setempat.</p>`);
   if(sheet==='set-privasi')return wrap(tl('Kebijakan privasi'),`<div class="card" style="margin:0">${stepList(['Cahaya tidak memiliki server dan tidak mengumpulkan data pribadi','Progres, catatan, dan pengaturan disimpan hanya di HP ini','Lokasi GPS dipakai di HP untuk waktu sholat dan kiblat, tidak dikirim ke mana pun','Jika memakai Google, cadangan disimpan di Google Drive milikmu sendiri','Unduhan Al-Qur\'an, audio, dan hadis diambil langsung dari penyedia data terbuka'])}</div>`);
   if(sheet==='qaudio'){const cur=S.qari||'ar.alafasy',s=S.lastRead,k=cur+':'+s,juz30=[...Array(37)].map((_,i)=>78+i),dl=Object.keys(S.audl);
@@ -2359,6 +2360,7 @@ function Sheet9(){
     <div class="card knote">${ic('spark',16)}<span><b>Penting:</b> Cahaya adalah aplikasi web. Adzan berbunyi jika aplikasi <b>masih terbuka atau baru saja diminimalkan</b>. Jika HP lama terkunci, Android dapat menghentikan aplikasi sehingga adzan tidak berbunyi. Untuk jaminan, matikan "optimasi baterai" untuk Cahaya/Chrome di Pengaturan HP, atau tetap pasang alarm HP sebagai cadangan.</span></div>
     <p class="mute">Rekaman adzan dari koleksi terbuka di GitHub (Athan-MP3), diputar lewat jsDelivr.</p>`)}
   if(sheet==='pantau')return wrap('Pantau ibadah anak',Pantau());
+  if(sheet==='update')return wrap('Pembaruan aplikasi',UpdSheet());
   if(sheet==='shalawat'){const L=SHW_L;return wrap('Shalawat',`<div class="khero" style="background:linear-gradient(160deg,#2f7d5b,#174a37)"><div class="ar" style="font-size:24px;line-height:1.8">إِنَّ اللّٰهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ</div><small>"Sesungguhnya Allah dan para malaikat-Nya bershalawat untuk Nabi…" (QS Al-Ahzab: 56)</small></div>
     ${['Dari hadis','Dzikir harian','Populer di Indonesia','Disusun ulama','Syair klasik'].map(g=>{const G2=L.filter(x=>x.tag===g);return G2.length?`<h3 class="hgh">${g}</h3>`+G2.map(x=>`<button class="kis" data-a="sheet" data-v="shw:${x.id}"><span class="kav" style="background:${g==='Dari hadis'?'#2f7d5b':g==='Syair klasik'?'#b07a12':g==='Dzikir harian'?'#3c6e8f':g==='Populer di Indonesia'?'#a2453a':'#6a4aa0'}">${ic('heart',20)}</span><span class="kt"><b>${esc(x.n)}</b>${x.nolyr?`<small>${esc(x.src)}</small>`:`<small class="ar" style="font-size:17px;direction:rtl;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x.ar.split(/[،۞]/)[0]}</small>`}</span>${(S.shwc||{})[x.id]?`<small class="mute">${S.shwc[x.id]}×</small>`:''}${ic('right',18)}</button>`).join(''):''}).join('')}
     <p class="mute">"Barangsiapa bershalawat kepadaku sekali, Allah bershalawat kepadanya sepuluh kali." (HR. Muslim). Shalawat yang disusun ulama diberi keterangan sumbernya.</p>`)}
@@ -2862,6 +2864,28 @@ ibnubattuta:[`Pulang dan menulis Ar-Rihlah`,[`Ibnu Battuta pulang ke Maroko pada
 for(const [id,bab] of Object.entries(KEND)){if(KBAB[id])KBAB[id].push(bab)}
 KBAB.musa.push([`Wafatnya Nabi Musa`,[`Nabi ﷺ menceritakan bahwa malaikat maut datang kepada Musa, dan Musa menamparnya hingga matanya rusak. Malaikat itu kembali kepada Allah, lalu diperintahkan menyampaikan bahwa Musa boleh meletakkan tangannya di atas punggung seekor sapi: setiap helai bulu yang tertutup tangannya menjadi satu tahun tambahan umurnya. Musa bertanya, "Lalu apa setelah itu?" Dijawab: "Kematian." Musa pun memilih saat itu juga, dan memohon agar didekatkan ke Tanah Suci sejauh lemparan batu.`,`Musa wafat sebelum Bani Israil memasuki Tanah Suci, dan Yusya' bin Nun menggantikannya. Nabi ﷺ juga menceritakan bahwa pada malam Isra' beliau melewati Musa yang sedang sholat di dalam kuburnya, di dekat bukit pasir merah (HR. Muslim).`],[[`Musa`,`Wahai Tuhanku, lalu apa setelah itu?`,`HR. Bukhari & Muslim`],[`Allah`,`Kemudian kematian.`,`HR. Bukhari & Muslim`],[`Musa`,`Kalau begitu, sekarang saja.`,`HR. Bukhari & Muslim`],[`Nabi Muhammad ﷺ`,`Seandainya aku berada di sana, niscaya aku tunjukkan kepada kalian kuburnya di tepi jalan, di dekat bukit pasir merah.`,`HR. Bukhari & Muslim`]]]);
 
+/* ============ V14: PEMBARUAN DARI DALAM APLIKASI ============ */
+const APP_VER=14;
+let UPD=null,updBusy=false;
+async function checkUpdate(manual){if(!navigator.onLine){if(manual)toast('Tidak ada internet');return null}
+  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();UPD=j;S.updChecked=Date.now();save();
+    if(+j.v>APP_VER){if(!manual)showUpdBanner(j);else render(true)}else if(manual){toast('Aplikasi sudah versi terbaru (v'+APP_VER+')');render(true)}return j}
+  catch(e){if(manual)toast('Gagal memeriksa pembaruan. Coba lagi nanti.');return null}}
+async function applyUpdate(){if(updBusy)return;updBusy=true;toast('Memasang pembaruan…');
+  try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg){await reg.update().catch(()=>{});if(reg.waiting)reg.waiting.postMessage('skip')}
+    const ks=await caches.keys();await Promise.all(ks.filter(k=>!/audio|adzan/.test(k)).map(k=>caches.delete(k)))}catch(_){}
+  S.updDone=UPD&&UPD.v;save();setTimeout(()=>location.reload(),600)}
+function showUpdBanner(j){if(document.getElementById('updbar')||S.updSkip===j.v)return;const b=document.createElement('div');b.id='updbar';b.className='updbar';
+  b.innerHTML=`<span>${ic('spark',18)} <b>Versi ${esc(String(j.v))} tersedia</b></span><button data-u="go">Perbarui</button><button data-u="x" aria-label="Nanti">✕</button>`;
+  b.addEventListener('click',e=>{const u=e.target.closest('[data-u]');if(!u)return;if(u.dataset.u==='go')applyUpdate();else{S.updSkip=j.v;save()}b.remove()});document.body.appendChild(b)}
+function UpdSheet(){const j=UPD,has=j&&+j.v>APP_VER;
+  return `<div class="card" style="text-align:center"><img src="icon-192.png" alt="" width="72" height="72" style="border-radius:18px"><h3 style="margin:8px 0 2px">Cahaya Islami</h3><p class="mute" style="margin:0">Versi terpasang: <b>v${APP_VER}</b>${j?` · Versi terbaru: <b>v${esc(String(j.v))}</b>`:''}</p>
+  ${has?`<button class="btn" style="width:100%;margin-top:12px" data-a="updgo">${ic('upload',18)} Perbarui ke v${esc(String(j.v))} sekarang</button>`:`<button class="btn" style="width:100%;margin-top:12px;background:var(--c2)" data-a="updcheck">${ic('search',18)} Periksa pembaruan</button>`}
+  <p class="mute" style="margin:8px 0 0;font-size:12.5px">${S.updChecked?'Terakhir diperiksa: '+new Date(S.updChecked).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'Belum pernah diperiksa'}</p></div>
+  ${j&&j.notes&&j.notes.length?`<div class="card"><h3>Yang baru di v${esc(String(j.v))}</h3>${stepList(j.notes)}</div>`:''}
+  <button class="tgl" data-a="updauto"><span>Periksa otomatis saat aplikasi dibuka</span><span class="sw2 ${S.updAuto!==false?'on':''}"></span></button>
+  <div class="card knote">${ic('spark',16)}<span>Pembaruan dipasang langsung di aplikasi tanpa instal ulang APK. Data, bookmark, profil anak, dan audio yang sudah diunduh tetap aman.</span></div>`}
+
 /* ============ KIDS VIEWS ============ */
 const totalStars=()=>Object.values(S.kid.stars).reduce((a,b)=>a+b,0);
 const level=()=>Math.floor(S.kid.xp/100)+1;
@@ -3185,6 +3209,7 @@ const ACT={
  say:v=>speak(v),
  hsel:v=>{hsel=+v;render(true);speak(HIJ[hsel].h,'ar-SA')},
  vcat:v=>{S.vcat=v;save();render(true)},
+ updcheck:()=>{checkUpdate(true)},updgo:()=>{applyUpdate()},updauto:()=>{S.updAuto=S.updAuto===false;save();render(true)},
  kibx:v=>{const k=dkey(dayDate(0)),o=kib(S.kid,k);o[v]=!o[v];if(o[v]){sfx('ok');S.kid.sx=S.kid.sx||{};if(!S.kid.sx[k+v]){S.kid.sx[k+v]=1;addXP(3);toast('+3 XP · MasyaAllah!')}}save();render(true)},kalon:()=>{const a=kAl(S.kid);a.on=!a.on;save();render(true)},kalsnd:v=>{kAl(S.kid).snd=v;save();render(true)},kalpar:v=>{const kd=S.kids.find(x=>x.id===v);if(kd){const a=kAl(kd);a.on=!a.on;save();render(true)}},
  kpray:v=>{const k=dkey(dayDate(0)),o=kib(S.kid,k);o[v]=!o[v];if(o[v]){sfx('ok');if(!S.kid.sx[k+v]){S.kid.sx[k+v]=1;addXP(5);toast(`+5 XP · ${PN[v]} tercatat!`)}if(P5.every(p=>o[p]))setTimeout(confetti,80)}save();render(true)},
  chest:()=>{if(Math.floor(S.kid.xp/100)<=S.kid.chests){toast('Kumpulkan XP lagi untuk membuka kotak ini!');return}S.kid.chests++;const s=pick(STICK);S.kid.stickers.push(s);save();sfx('chest');confetti();toast(`Kamu dapat stiker ${s}!`);render(true)},
@@ -3211,7 +3236,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset.in;
     const nis=85*g;r.innerHTML=s>=nis?`<b style="font-size:24px">${f(s*.025)}</b><p class="mute" style="margin:4px 0 0">Zakat yang perlu dikeluarkan (2,5%). Nisab: ${f(nis)}</p>`:`<b>Belum wajib zakat</b><p class="mute" style="margin:4px 0 0">Harta belum mencapai nisab ${f(nis)}. Tetap bisa bersedekah.</p>`}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.in==='gate')ACT.gateok();if(e.key==='Escape'&&!('CloseWatcher' in window)){if(gate)ACT.gatex();else if(sheet)ACT.close()}});
 setInterval(()=>{let stale=false;document.querySelectorAll('[data-cd]').forEach(el=>{const ms=+el.dataset.cd-Date.now();if(ms<=0)stale=true;else el.textContent=cdf(ms)});if(stale&&!sheet&&!G)render(true)},1000);
-linkKids();loadLang();alStart();
+linkKids();loadLang();alStart();if(S.updDone&&+S.updDone<=APP_VER){setTimeout(()=>toast('Berhasil diperbarui ke v'+APP_VER),900);S.updDone=0;save()}if(S.updAuto!==false)setTimeout(()=>checkUpdate(false),4000);
 if('speechSynthesis' in window){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}}
 render();
 Promise.all(EDS.filter(e=>e.src!=='base').map(e=>idb('readonly',s=>s.get('ed-'+e.id)).then(d=>{if(Array.isArray(d)&&d.length===114)EDATA[e.id]=d}).catch(()=>{}))).then(()=>{if(Object.keys(EDATA).length)render(true)});
