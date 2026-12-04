@@ -1,10 +1,9 @@
 {
-  "v": 16,
+  "v": 17,
   "date": "2026-12-04",
   "notes": [
-    "Pembaruan kini ditanya dulu: muncul info versi terpasang dan versi baru, daftar yang baru, lalu pilih Nanti atau Perbarui sekarang",
-    "Izin notifikasi menampilkan status jelas: sudah diizinkan, belum, atau diblokir, lengkap dengan cara mengaktifkan manual",
-    "Tidak ada lagi layar berkedip saat meminta izin atau memeriksa pembaruan",
-    "Tetap termasuk: kosakata Arab 4x lipat, pelajaran Pekerjaan, kamus A–Z"
+    "Siap untuk APK native: adzan dipasang sebagai alarm Android dan tetap berbunyi walau aplikasi ditutup",
+    "Halaman Pengingat & adzan menampilkan status akses sistem (notifikasi, alarm tepat waktu, optimasi baterai) dan tombol uji adzan",
+    "Tautan unduh APK native di halaman Pengingat & adzan"
   ]
 }

@@ -1,0 +1,66 @@
+name: Build APK Android (adzan native)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Unduh suara adzan bawaan (dibundel ke APK)
+        run: |
+          mkdir -p android/app/src/main/res/raw
+          curl -fsSL -o android/app/src/main/res/raw/adzan_makkah.mp3 "https://cdn.jsdelivr.net/gh/abodehq/Athan-MP3@master/Sounds/Athan%20Makkah.mp3"
+          curl -fsSL -o android/app/src/main/res/raw/adzan_fajr.mp3 "https://cdn.jsdelivr.net/gh/abodehq/Athan-MP3@master/Sounds/Athan%20Al-fajer%20-%20Malek%20chebae.mp3"
+          ls -la android/app/src/main/res/raw
+
+      - name: Siapkan kunci tanda tangan
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+          KS_B64: ${{ secrets.KS_B64 }}
+        run: |
+          if [ -z "$KS_PASS" ] || [ -z "$KS_B64" ]; then
+            echo "::error::Isi secret KS_B64 dan KS_PASS di Settings > Secrets and variables > Actions"
+            exit 1
+          fi
+          echo "$KS_B64" | base64 -d > android/app/release.jks
+
+      - name: Build APK
+        working-directory: android
+        env:
+          KS_PASS: ${{ secrets.KS_PASS }}
+          VERSION_CODE: ${{ github.run_number }}
+        run: gradle --no-daemon assembleRelease
+
+      - name: Siapkan file
+        run: cp android/app/build/outputs/apk/release/app-release.apk cahaya-islami.apk
+
+      - name: Terbitkan rilis
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-v${{ github.run_number }}
+          name: Cahaya Islami Android v1.${{ github.run_number }}
+          body: |
+            APK Cahaya Islami dengan adzan native (berbunyi walau aplikasi ditutup).
+            Unduh: https://github.com/${{ github.repository }}/releases/latest/download/cahaya-islami.apk
+          files: cahaya-islami.apk
+          make_latest: true

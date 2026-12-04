@@ -382,6 +382,7 @@ details summary::marker{color:var(--acc)}
 .ovbtns.one{grid-template-columns:1fr}.ovbox .btn{background:#3fa37a;color:#fff}.ovbox .btn.sec{background:#2f5250!important;color:#fff}
 .spin{width:36px;height:36px;border-radius:50%;border:4px solid #ffffff2a;border-top-color:#7fe0b0;margin:10px auto;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .okc{display:flex;gap:10px;align-items:flex-start;border:1px solid #3fcf9a}.okc p{margin:2px 0 6px;color:var(--sub);font-size:13.5px}.okc>svg{color:#3fcf9a}.warnc.bad{border-color:#ff6f7d}
+.nrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--hair)}.nrow>div{flex:1}.nrow b{display:block;font-size:14.5px}.nrow small{color:var(--mute);font-size:12.5px;line-height:1.35}.nrow>span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}.nrow>span.ok{background:#3fcf9a33;color:#3fcf9a}.nrow>span.no{background:#ff6f7d33;color:#ff6f7d}.nrow .btn{min-height:38px;padding:6px 14px;font-size:13.5px;flex:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -588,7 +589,7 @@ S.q=Object.assign(JSON.parse(JSON.stringify(DEF.q)),S.q||{});
 if(['surat','juz'].includes(S.qtab))S.qtab='baca';
 if(!CITY[S.city]&&!(S.city==='gps'&&S.loc))S.city='madinah';
 let sheet=null,G=null,gate=null,hsel=null,resetArm=false,qquery='',jumpAy=0,head=null,compassOn=false,alignedOnce=false;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.CahayaNative&&typeof nativeSync==='function')nativeSync()};
 
 /* ============ QURAN DATA (offline, IndexedDB) ============ */
 let QDATA=null;
@@ -624,6 +625,7 @@ const prayedOn=k=>S.prayed[k]||(S.prayed[k]={});
 let AC;
 function sfx(k){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const seq={ok:[523,659,784,1047],bad:[260,200],tap:[700],win:[523,659,784,1047,1319,1568],chest:[392,523,659,784,1047,1319]}[k];const t0=AC.currentTime;seq.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=k==='bad'?'square':'triangle';o.frequency.value=f;const st=t0+i*.09;g.gain.setValueAtTime(.0001,st);g.gain.exponentialRampToValueAtTime(k==='bad'?.06:.16,st+.02);g.gain.exponentialRampToValueAtTime(.0001,st+.26);o.connect(g).connect(AC.destination);o.start(st);o.stop(st+.3)})}catch(e){}}
 function speak(text,lang){
+  if(window.CahayaNative){try{CahayaNative.speak(text,lang||(S.accent==='UK'?'en-GB':'en-US'))}catch(e){}return}
   if(!('speechSynthesis' in window)){toast('Suara belum tersedia di perangkat ini');return}
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const L=lang||(S.accent==='UK'?'en-GB':'en-US');u.lang=L;u.rate=S.rate;
   const vs=speechSynthesis.getVoices();const v=vs.find(v=>v.lang.replace('_','-')===L)||vs.find(v=>v.lang.startsWith(L.slice(0,2)));if(v)u.voice=v;
@@ -1657,10 +1659,10 @@ async function dlLang(id){if(!navigator.onLine){toast('Butuh internet untuk meng
    entri yang dibuat tanpa interaksi pengguna. */
 let guarded=false,ignorePop=false,CW=null,cwBusy=false;
 const atRoot=()=>!gate&&!G&&!sheet&&S.mode!=='kids'&&S.tab==='today';
-function cwArm(){if(CW||cwBusy||exitAsk||exitArmed||!('CloseWatcher' in window))return;try{CW=new CloseWatcher();CW.onclose=()=>{CW=null;cwBusy=true;onBack();setTimeout(()=>{cwBusy=false;cwArm()},60)}}catch(_){CW=null}}
+function cwArm(){if(window.CahayaNative||CW||cwBusy||exitAsk||exitArmed||!('CloseWatcher' in window))return;try{CW=new CloseWatcher();CW.onclose=()=>{CW=null;cwBusy=true;onBack();setTimeout(()=>{cwBusy=false;cwArm()},60)}}catch(_){CW=null}}
 function onBack(){if(document.getElementById('adzov')){stopAdzan();cwArm();return}if(exitAsk)return;if(atRoot()){showExit();return}backAction()}
 function syncNav(){cwArm()}
-function armGuard(e){if(document.getElementById('exitov'))return;if(e&&e.type==='keydown'&&e.key==='Escape')return;if(exitArmed)exitArmed=false;if(exitAsk)return;cwArm();try{if(!guarded){history.pushState({cahaya:1},'');guarded=true}}catch(_){}}
+function armGuard(e){if(window.CahayaNative)return;if(document.getElementById('exitov'))return;if(e&&e.type==='keydown'&&e.key==='Escape')return;if(exitArmed)exitArmed=false;if(exitAsk)return;cwArm();try{if(!guarded){history.pushState({cahaya:1},'');guarded=true}}catch(_){}}
 ['click','keydown'].forEach(ev=>document.addEventListener(ev,armGuard,{capture:true,passive:true}));
 function backAction(){
   if(gate)gate=null;else if(G)G=null;else if(sheet){sheet=sheetStack.pop()||null;resetArm=false;resetR=true;if(!sheet)stopCompass()}
@@ -1789,7 +1791,7 @@ function Sheet7(){
     <button class="btn" style="width:100%" data-a="gsign" ${S.gcid?'':'disabled'}>${ic('user',18)} Masuk dengan Google</button>
     <details class="card" style="margin:14px 0 0"><summary style="font-weight:700">Cara membuat Client ID (sekali saja)</summary>${stepList(['Buka console.cloud.google.com, buat project "Cahaya"','APIs & Services → Library → aktifkan "Google Drive API"','OAuth consent screen → External → isi nama aplikasi & email; tambahkan email kamu di Test users','Credentials → Create credentials → OAuth client ID → Web application','Authorized JavaScript origins: https://darkrotto04.github.io','Salin Client ID, tempel di kolom di atas, lalu Simpan'])}</details>`);
   if(sheet==='set-data')return wrap(tl('Cadangkan & pulihkan'),`<div class="card" style="margin:0 0 12px"><h3>File cadangan</h3><p class="mute" style="margin:0 0 10px">Simpan semua progres ke file .json, atau pulihkan dari file.</p>
-    <a class="btn" style="width:100%;text-decoration:none;margin-bottom:8px" href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify({app:'cahaya',v:7,t:Date.now(),S}))}" download="cahaya-cadangan.json">${ic('upload',18)} Simpan file cadangan</a>
+    ${NATIVE?`<button class="btn" style="width:100%;margin-bottom:8px" data-a="natbackup">${ic('upload',18)} Simpan cadangan ke folder Download</button>`:''}<a class="btn" style="width:100%;text-decoration:none;margin-bottom:8px;${NATIVE?'display:none':''}" href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify({app:'cahaya',v:7,t:Date.now(),S}))}" download="cahaya-cadangan.json">${ic('upload',18)} Simpan file cadangan</a>
     <label class="btn" style="width:100%;background:var(--c2);cursor:pointer">Pulihkan dari file<input type="file" accept=".json,application/json" data-in="bkfile" style="display:none"></label></div>
     <div class="card" style="margin:0"><h3>Google Drive</h3><p class="mute" style="margin:0 0 10px">${S.guser?'Masuk sebagai '+esc(S.guser.email):'Masuk dengan Google dulu.'}</p><button class="btn" style="width:100%" data-a="sheet" data-v="set-akun">Buka akun</button></div>`);
   if(sheet==='set-tentang')return wrap(tl('Tentang Cahaya'),`<div style="text-align:center;padding:10px 0"><img src="icon-192.png" alt="" width="96" height="96" style="border-radius:24px"><h2 style="margin:10px 0 0">Cahaya Islami</h2><p class="mute">Ibadah & belajar untuk keluarga · v${APP_VER}</p></div>
@@ -2302,7 +2304,7 @@ let exitAsk=false,exitArmed=false;
 function showExit(){exitAsk=true;if(CW){try{CW.onclose=null;CW.destroy()}catch(_){}CW=null}if(guarded){guarded=false;ignorePop=true;try{history.back()}catch(_){ignorePop=false}}let o=document.getElementById('exitov');if(o)o.remove();o=document.createElement('div');o.id='exitov';o.className='ovl';
   o.innerHTML=`<div class="ovbox" role="dialog" aria-modal="true" aria-labelledby="exh"><img src="icon-192.png" alt="" width="64" height="64" style="border-radius:16px"><h3 id="exh">Keluar dari Cahaya?</h3><p>Pengingat adzan hanya berbunyi selama aplikasi masih terbuka atau berjalan di latar.</p><p class="mute" style="font-size:12.5px">Usap kembali sekali lagi juga langsung keluar.</p><div class="ovbtns"><button class="btn" style="background:var(--c2,#24403f);color:inherit" data-x="no">Tidak</button><button class="btn" data-x="yes">Ya, keluar</button></div></div>`;
   o.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b&&e.target!==o)return;const yes=b&&b.dataset.x==='yes';o.remove();exitAsk=false;
-    if(yes){exitArmed=true;try{window.close()}catch(_){}setTimeout(()=>toast('Usap/tekan kembali sekali lagi untuk menutup aplikasi'),150)}
+    if(yes){if(window.CahayaNative){try{CahayaNative.exit()}catch(_){}return}exitArmed=true;try{window.close()}catch(_){}setTimeout(()=>toast('Usap/tekan kembali sekali lagi untuk menutup aplikasi'),150)}
     else{exitArmed=false;armGuard()}});
   document.body.appendChild(o)}
 /* ---- pengingat sholat & adzan ---- */
@@ -2326,7 +2328,7 @@ function fireAlarm(p,pre){const a=alS(),m=a.p[p]||'off',nm=PN[p];if(m==='off')re
   notifyNow(`Waktu ${nm} telah tiba`,(C().name||'')+' · Ketuk untuk membuka Cahaya','cahaya-'+p);
   try{navigator.vibrate&&navigator.vibrate([400,200,400,200,400])}catch(_){}
   if(m==='adzan'){adzOverlay(p);playAdzan(p==='fajr'?(a.fstyle||'fajr'):a.style)}else toast(`Waktu ${nm} telah tiba`)}
-function alTick(){if(S.mode==='kids'){kidTick();return}const a=alS();if(!a.on)return;const d=dayDate(0),tt=timesFor(d),now=Date.now(),dk=d.toISOString().slice(0,10);
+function alTick(){if(window.CahayaNative)return;if(S.mode==='kids'){kidTick();return}const a=alS();if(!a.on)return;const d=dayDate(0),tt=timesFor(d),now=Date.now(),dk=d.toISOString().slice(0,10);
   for(const p of P5){if((a.p[p]||'off')==='off')continue;const at=epochOf(d,tt[p]),k=dk+p;
     if(now>=at&&now-at<3*6e4&&!a.fired[k]){a.fired[k]=1;fireAlarm(p)}
     if(a.pre>0){const pa=at-a.pre*6e4;if(now>=pa&&now-pa<3*6e4&&!a.fired[k+'pre']){a.fired[k+'pre']=1;fireAlarm(p,true)}}}
@@ -2352,7 +2354,7 @@ function Sheet9(){
   if(sheet==='adzan'){const a=alS(),perm='Notification' in window?Notification.permission:'unsupported',st=ADZAN.find(x=>x[0]===a.style)||ADZAN[0],fs=ADZAN.find(x=>x[0]===a.fstyle)||ADZAN[ADZAN.length-1];
     const modes=[['off','Mati'],['notif','Notifikasi'],['adzan','Adzan']],d=dayDate(0),tt=timesFor(d);
     return wrap('Pengingat & adzan',`<button class="tgl big" data-a="alon"><span><b>Pengingat sholat</b><small class="mute">${a.on?'Aktif. Adzan berbunyi saat waktu sholat tiba.':'Nonaktif'}</small></span><span class="sw2 ${a.on?'on':''}"></span></button>
-    ${notifCard()}
+    ${NATIVE?'':notifCard()}${nativeCard()}
     <div class="card"><h3>Tiap waktu sholat</h3>${P5.map(p=>`<div class="alrow"><span><b>${PN[p]}</b><small class="mute">${hm(tt[p])}</small></span><div class="seg3">${modes.map(([k,l])=>`<button class="${(a.p[p]||'off')===k?'on':''}" data-a="alp" data-v="${p}|${k}">${l}</button>`).join('')}</div></div>`).join('')}</div>
     <div class="card"><h3>Gaya suara adzan</h3><p class="mute" style="margin:0 0 8px">Dipakai untuk Zuhur, Asar, Magrib, dan Isya.</p>
       ${ADZAN.filter(x=>x[0]!=='fajr').map(x=>`<button class="tgl" data-a="alstyle" data-v="${x[0]}"><span>${esc(x[1])}${S.adzdl&&S.adzdl[x[0]]?' <small class="mute">· offline</small>':''}</span><span class="sw2 ${a.style===x[0]?'on':''}"></span></button>`).join('')}
@@ -2363,7 +2365,7 @@ function Sheet9(){
     <div class="card"><h3>Pengingat sebelum waktu</h3><div class="chips">${[0,5,10,15,30].map(n=>`<button class="${(a.pre||0)===n?'on':''}" data-a="alpre" data-v="${n}">${n?n+' menit':'Tidak'}</button>`).join('')}</div>
       <h3 style="margin-top:14px">Volume adzan</h3><div class="chips">${[[.4,'Pelan'],[.7,'Sedang'],[1,'Keras']].map(([v,l])=>`<button class="${(a.vol??1)===v?'on':''}" data-a="alvol" data-v="${v}">${l}</button>`).join('')}</div></div>
     <button class="btn" style="width:100%;margin-bottom:12px" data-a="altest">${ic('vol',18)} Uji pengingat sekarang</button>
-    <div class="card knote">${ic('spark',16)}<span><b>Penting:</b> Cahaya adalah aplikasi web. Adzan berbunyi jika aplikasi <b>masih terbuka atau baru saja diminimalkan</b>. Jika HP lama terkunci, Android dapat menghentikan aplikasi sehingga adzan tidak berbunyi. Untuk jaminan, matikan "optimasi baterai" untuk Cahaya/Chrome di Pengaturan HP, atau tetap pasang alarm HP sebagai cadangan.</span></div>
+    ${NATIVE?'':`<div class="card knote">${ic('spark',16)}<span><b>Penting:</b> Cahaya adalah aplikasi web. Adzan berbunyi jika aplikasi <b>masih terbuka atau baru saja diminimalkan</b>. Jika HP lama terkunci, Android dapat menghentikan aplikasi sehingga adzan tidak berbunyi. Untuk jaminan, matikan "optimasi baterai" untuk Cahaya/Chrome di Pengaturan HP, atau tetap pasang alarm HP sebagai cadangan.</span></div>`}
     <p class="mute">Rekaman adzan dari koleksi terbuka di GitHub (Athan-MP3), diputar lewat jsDelivr.</p>`)}
   if(sheet==='pantau')return wrap('Pantau ibadah anak',Pantau());
   if(sheet==='update')return wrap('Pembaruan aplikasi',UpdSheet());
@@ -2869,7 +2871,7 @@ for(const [id,bab] of Object.entries(KEND)){if(KBAB[id])KBAB[id].push(bab)}
 KBAB.musa.push([`Wafatnya Nabi Musa`,[`Nabi ﷺ menceritakan bahwa malaikat maut datang kepada Musa, dan Musa menamparnya hingga matanya rusak. Malaikat itu kembali kepada Allah, lalu diperintahkan menyampaikan bahwa Musa boleh meletakkan tangannya di atas punggung seekor sapi: setiap helai bulu yang tertutup tangannya menjadi satu tahun tambahan umurnya. Musa bertanya, "Lalu apa setelah itu?" Dijawab: "Kematian." Musa pun memilih saat itu juga, dan memohon agar didekatkan ke Tanah Suci sejauh lemparan batu.`,`Musa wafat sebelum Bani Israil memasuki Tanah Suci, dan Yusya' bin Nun menggantikannya. Nabi ﷺ juga menceritakan bahwa pada malam Isra' beliau melewati Musa yang sedang sholat di dalam kuburnya, di dekat bukit pasir merah (HR. Muslim).`],[[`Musa`,`Wahai Tuhanku, lalu apa setelah itu?`,`HR. Bukhari & Muslim`],[`Allah`,`Kemudian kematian.`,`HR. Bukhari & Muslim`],[`Musa`,`Kalau begitu, sekarang saja.`,`HR. Bukhari & Muslim`],[`Nabi Muhammad ﷺ`,`Seandainya aku berada di sana, niscaya aku tunjukkan kepada kalian kuburnya di tepi jalan, di dekat bukit pasir merah.`,`HR. Bukhari & Muslim`]]]);
 
 /* ============ V14: PEMBARUAN DARI DALAM APLIKASI ============ */
-const APP_VER=16;
+const APP_VER=17;
 let UPD=null,updBusy=false;
 async function checkUpdate(manual){if(!navigator.onLine){if(manual)toast('Tidak ada internet');return null}
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();UPD=j;S.updChecked=Date.now();save();
@@ -3866,6 +3868,29 @@ async function checkUpdate2(){const o=showDlg({icon:'search',title:'Memeriksa pe
   if(+j.v>APP_VER)confirmUpdate(j);else showDlg({icon:'check',title:'Sudah versi terbaru',body:`<p>Cahaya Islami <b>v${APP_VER}</b> adalah versi terbaru.</p>`,buttons:[{t:'OK',primary:true}]});
   const s=document.getElementById('updinfo');if(s)s.textContent='Terakhir diperiksa: '+new Date().toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}
 
+/* ============ V17: JEMBATAN APK NATIVE (adzan saat aplikasi ditutup) ============ */
+const NATIVE=window.CahayaNative||null;
+const APK_URL='https://github.com/Darkrotto04/Cahaya-Islam/releases/latest/download/cahaya-islami.apk';
+let nsT=null;
+function nativeItems(){const a=alS(),out=[],kd=(S.kids||[]).find(k=>k.id===S.kidActive)||S.kid,kOn=kd&&kd.profile&&kAl(kd).on,city=(C().name||'');
+  for(let i=0;i<7;i++){const d=dayDate(i),tt=timesFor(d);for(const p of P5){let m=a.on?(a.p[p]||'off'):'off';if(m==='off'&&kOn)m='notif';if(m==='off')continue;
+    const t=epochOf(d,tt[p]),nm=PN[p],snd=p==='fajr'?(a.fstyle||'fajr'):a.style;
+    out.push({t,p,mode:m,sound:snd,title:`Waktu ${nm} telah tiba`,text:`${city?city+' · ':''}${hm(tt[p])}${kOn?' · Ajak '+(kd.name||'anak')+' sholat ya':''}`});
+    if(a.on&&a.pre>0)out.push({t:t-a.pre*6e4,p:p+'-pre',mode:'notif',sound:snd,title:`${a.pre} menit lagi ${nm}`,text:'Bersiaplah untuk sholat.'})}}
+  return out.sort((x,y)=>x.t-y.t)}
+function nativeSync(now){if(!NATIVE)return;clearTimeout(nsT);nsT=setTimeout(()=>{try{const n=NATIVE.schedule(JSON.stringify(nativeItems()));S.natN=n;const a=alS();for(const id of new Set([a.style,a.fstyle||'fajr']))NATIVE.downloadSound(id,adzURL(id))}catch(e){}},now?0:1200)}
+function nativeCard(){if(!NATIVE)return `<div class="card warnc">${ic('spark',18)}<div><b>Ingin adzan tetap bunyi saat aplikasi ditutup?</b><p>Pasang <b>APK Cahaya native</b>. Alarm adzan dipasang di sistem Android seperti Muslim Pro, tetap berbunyi walau aplikasi ditutup atau HP baru dinyalakan.</p><a class="btn" style="text-decoration:none;display:inline-flex" href="${APK_URL}" target="_blank" rel="noopener">${ic('upload',16)} Unduh APK native</a><p class="mute" style="margin-top:8px;font-size:12.5px">Sebelum pindah, simpan data lewat Pengaturan → Cadangkan & pulihkan, lalu pulihkan di APK baru.</p></div></div>`;
+  let st='denied',bat=true,ex=true;try{st=NATIVE.notifState();bat=NATIVE.batteryFree();ex=NATIVE.canExact()}catch(_){}
+  const row=(ok,t,d,act,btn)=>`<div class="nrow"><span class="${ok?'ok':'no'}">${ic(ok?'check':'x',16)}</span><div><b>${t}</b><small>${d}</small></div>${ok?'':`<button class="btn" data-a="${act}">${btn}</button>`}</div>`;
+  return `<div class="card" id="natcard"><h3>Akses sistem (APK native)</h3><p class="mute" style="margin:0 0 6px">Adzan dipasang sebagai alarm Android: tetap berbunyi walau aplikasi ditutup.</p>
+  ${row(st==='granted','Notifikasi','Tampilkan adzan & pengingat di bilah notifikasi dan layar kunci','natnotif','Izinkan')}
+  ${row(ex,'Alarm tepat waktu','Adzan berbunyi tepat di menit waktu sholat','natexact','Izinkan')}
+  ${row(bat,'Tanpa optimasi baterai','Agar Android tidak menunda/mematikan alarm','natbat','Atur')}
+  <p class="mute" style="margin:8px 0 0;font-size:12.5px">${S.natN?S.natN+' alarm terpasang untuk 7 hari ke depan. ':''}Jadwal diperbarui otomatis setiap aplikasi dibuka.</p>
+  <button class="btn" style="width:100%;margin-top:10px;background:var(--c2)" data-a="nattest">${ic('vol',16)} Uji adzan 15 detik lagi (boleh tutup aplikasi)</button></div>`}
+window.__nativeBack=()=>{const dl=document.getElementById('dlgov');if(dl){dl.remove();return 'handled'}if(document.getElementById('adzov')){stopAdzan();return 'handled'}if(exitAsk)return 'exit';if(atRoot()){showExit();return 'handled'}backAction();return 'handled'};
+window.__nativePerm=window.__nativeResume=()=>{if(sheet==='adzan'){const c=document.getElementById('natcard');if(c){const t=document.createElement('div');t.innerHTML=nativeCard();c.replaceWith(t.firstElementChild)}}nativeSync()};
+
 /* ============ KIDS VIEWS ============ */
 const totalStars=()=>Object.values(S.kid.stars).reduce((a,b)=>a+b,0);
 const level=()=>Math.floor(S.kid.xp/100)+1;
@@ -4191,6 +4216,7 @@ const ACT={
  vcat:v=>{S.vcat=v;save();render(true)},
  updcheck:()=>{checkUpdate2()},updgo:()=>{confirmUpdate()},updauto:()=>{S.updAuto=S.updAuto===false;save();render(true)},
  kmtab:v=>{S.kmTab=v;save();render(true)},kmlang:v=>{S.kmLang=v;save();resetR=true;render(true)},kmletter:v=>{S.kmLetter=S.kmLetter||{};S.kmLetter[S.kmLang||'id']=v;save();resetR=true;render(true)},
+ natbackup:()=>{try{CahayaNative.saveText('cahaya-cadangan-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'cahaya',v:7,t:Date.now(),S}))}catch(_){toast('Gagal menyimpan')}},natnotif:()=>{try{CahayaNative.requestNotif()}catch(_){}},natexact:()=>{try{CahayaNative.openExactSettings()}catch(_){}},natbat:()=>{try{CahayaNative.requestBattery()}catch(_){}},nattest:()=>{try{const a=alS();CahayaNative.downloadSound(a.style,adzURL(a.style));CahayaNative.testAdzan(a.style,15);showDlg({icon:'clock',title:'Uji adzan dipasang',body:'<p>Adzan akan berbunyi <b>15 detik lagi</b>. Silakan tutup aplikasi atau kunci layar untuk mencoba.</p>',buttons:[{t:'OK',primary:true}]})}catch(_){}},
  kibx:v=>{const k=dkey(dayDate(0)),o=kib(S.kid,k);o[v]=!o[v];if(o[v]){sfx('ok');S.kid.sx=S.kid.sx||{};if(!S.kid.sx[k+v]){S.kid.sx[k+v]=1;addXP(3);toast('+3 XP · MasyaAllah!')}}save();render(true)},kalon:()=>{const a=kAl(S.kid);a.on=!a.on;save();render(true)},kalsnd:v=>{kAl(S.kid).snd=v;save();render(true)},kalpar:v=>{const kd=S.kids.find(x=>x.id===v);if(kd){const a=kAl(kd);a.on=!a.on;save();render(true)}},
  kpray:v=>{const k=dkey(dayDate(0)),o=kib(S.kid,k);o[v]=!o[v];if(o[v]){sfx('ok');if(!S.kid.sx[k+v]){S.kid.sx[k+v]=1;addXP(5);toast(`+5 XP · ${PN[v]} tercatat!`)}if(P5.every(p=>o[p]))setTimeout(confetti,80)}save();render(true)},
  chest:()=>{if(Math.floor(S.kid.xp/100)<=S.kid.chests){toast('Kumpulkan XP lagi untuk membuka kotak ini!');return}S.kid.chests++;const s=pick(STICK);S.kid.stickers.push(s);save();sfx('chest');confetti();toast(`Kamu dapat stiker ${s}!`);render(true)},
@@ -4217,7 +4243,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset.in;
     const nis=85*g;r.innerHTML=s>=nis?`<b style="font-size:24px">${f(s*.025)}</b><p class="mute" style="margin:4px 0 0">Zakat yang perlu dikeluarkan (2,5%). Nisab: ${f(nis)}</p>`:`<b>Belum wajib zakat</b><p class="mute" style="margin:4px 0 0">Harta belum mencapai nisab ${f(nis)}. Tetap bisa bersedekah.</p>`}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.in==='gate')ACT.gateok();if(e.key==='Escape'&&!('CloseWatcher' in window)){if(gate)ACT.gatex();else if(sheet)ACT.close()}});
 setInterval(()=>{let stale=false;document.querySelectorAll('[data-cd]').forEach(el=>{const ms=+el.dataset.cd-Date.now();if(ms<=0)stale=true;else el.textContent=cdf(ms)});if(stale&&!sheet&&!G)render(true)},1000);
-linkKids();loadLang();alStart();if(S.updDone&&+S.updDone<=APP_VER){setTimeout(()=>toast('Berhasil diperbarui ke v'+APP_VER),900);S.updDone=0;save()}if(S.updAuto!==false)setTimeout(()=>checkUpdate(false),4000);
+linkKids();loadLang();alStart();if(window.CahayaNative)setTimeout(()=>nativeSync(true),1500);if(S.updDone&&+S.updDone<=APP_VER){setTimeout(()=>toast('Berhasil diperbarui ke v'+APP_VER),900);S.updDone=0;save()}if(S.updAuto!==false)setTimeout(()=>checkUpdate(false),4000);
 if('speechSynthesis' in window){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}}
 render();
 Promise.all(EDS.filter(e=>e.src!=='base').map(e=>idb('readonly',s=>s.get('ed-'+e.id)).then(d=>{if(Array.isArray(d)&&d.length===114)EDATA[e.id]=d}).catch(()=>{}))).then(()=>{if(Object.keys(EDATA).length)render(true)});
