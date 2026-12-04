@@ -1,11 +1,9 @@
 {
-  "v": 14,
+  "v": 15,
   "date": "2026-12-04",
   "notes": [
-    "Pembaruan langsung dari dalam aplikasi (Pengaturan → Pembaruan aplikasi)",
-    "Tombol/gesture back memakai CloseWatcher, dialog keluar lebih konsisten",
-    "Mode Anak punya ibadah & pengingat sholat sendiri, plus halaman Pantau ibadah anak",
-    "Shalawat populer Indonesia",
-    "Kisah nabi, sahabat, dan ulama lengkap sampai wafat"
+    "Kosakata bahasa Arab 4x lipat: 30 pelajaran, 980 kata & ungkapan (Arab · Indonesia · Inggris)",
+    "Pelajaran baru: Pekerjaan & profesi, Hewan, Alam & cuaca, Rumah, Pakaian, Kendaraan, Kota, Kesehatan, Buah & sayur, Olahraga, Teknologi, Kata kerja, Kata sifat, Kata tanya, Ungkapan Islami",
+    "Kamus 1.184 entri dengan telusur A–Z (Indonesia/Inggris) dan hijaiyah (Arab)"
   ]
 }
