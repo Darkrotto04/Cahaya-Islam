@@ -377,6 +377,11 @@ details summary::marker{color:var(--acc)}
 .panx{display:flex;flex-wrap:wrap;gap:6px}.panx span{font-size:12.5px;background:var(--c2);border-radius:99px;padding:5px 10px;color:var(--mute)}.panx span.on{color:var(--ink);background:color-mix(in srgb,var(--acc) 28%,var(--card))}
 .updbar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:8px;background:#1f6b5c;color:#fff;border-radius:16px;padding:10px 10px 10px 14px;box-shadow:0 10px 30px #0006;max-width:480px;margin:0 auto}.updbar span{flex:1;display:flex;align-items:center;gap:6px}.updbar button{background:#fff;color:#1f6b5c;font-weight:800;border-radius:10px;padding:8px 12px}.updbar [data-u=x]{background:none;color:#fff;padding:8px}
 .azbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}.azbar.rtl{direction:rtl}.azbar button{min-width:40px;height:44px;border-radius:12px;background:var(--c2);font-weight:800;font-size:16px;display:grid;place-items:center;line-height:1;padding:4px 6px}.azbar button small{font-size:9.5px;font-weight:600;color:var(--mute)}.azbar button.on{background:var(--btn);color:#fff}.azbar button.on small{color:#fffc}.azbar button:disabled{opacity:.3}
+.dlgx{max-width:360px;text-align:left;justify-items:stretch}.dlgx h3,.dlgx .dlgic{text-align:center;justify-self:center}.dlgic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#ffffff1a;color:#7fe0b0}
+.dlgbody{font-size:14px;line-height:1.55;color:#c4d5d1}.dlgbody p{margin:6px 0}.dlgbody ol,.dlgbody ul{margin:6px 0;padding-left:20px}.dlgbody li{margin:4px 0}.dlgbody b{color:#fff}.dlgbody .mute{color:#9fb8b2!important;font-size:12.5px}
+.ovbtns.one{grid-template-columns:1fr}.ovbox .btn{background:#3fa37a;color:#fff}.ovbox .btn.sec{background:#2f5250!important;color:#fff}
+.spin{width:36px;height:36px;border-radius:50%;border:4px solid #ffffff2a;border-top-color:#7fe0b0;margin:10px auto;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.okc{display:flex;gap:10px;align-items:flex-start;border:1px solid #3fcf9a}.okc p{margin:2px 0 6px;color:var(--sub);font-size:13.5px}.okc>svg{color:#3fcf9a}.warnc.bad{border-color:#ff6f7d}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -2347,7 +2352,7 @@ function Sheet9(){
   if(sheet==='adzan'){const a=alS(),perm='Notification' in window?Notification.permission:'unsupported',st=ADZAN.find(x=>x[0]===a.style)||ADZAN[0],fs=ADZAN.find(x=>x[0]===a.fstyle)||ADZAN[ADZAN.length-1];
     const modes=[['off','Mati'],['notif','Notifikasi'],['adzan','Adzan']],d=dayDate(0),tt=timesFor(d);
     return wrap('Pengingat & adzan',`<button class="tgl big" data-a="alon"><span><b>Pengingat sholat</b><small class="mute">${a.on?'Aktif. Adzan berbunyi saat waktu sholat tiba.':'Nonaktif'}</small></span><span class="sw2 ${a.on?'on':''}"></span></button>
-    ${perm!=='granted'&&perm!=='unsupported'?`<div class="card warnc">${ic('spark',18)}<div><b>Izinkan notifikasi</b><p>Supaya pengingat muncul di layar kunci/bilah notifikasi.</p><button class="btn" data-a="alperm">Izinkan notifikasi</button></div></div>`:''}
+    ${notifCard()}
     <div class="card"><h3>Tiap waktu sholat</h3>${P5.map(p=>`<div class="alrow"><span><b>${PN[p]}</b><small class="mute">${hm(tt[p])}</small></span><div class="seg3">${modes.map(([k,l])=>`<button class="${(a.p[p]||'off')===k?'on':''}" data-a="alp" data-v="${p}|${k}">${l}</button>`).join('')}</div></div>`).join('')}</div>
     <div class="card"><h3>Gaya suara adzan</h3><p class="mute" style="margin:0 0 8px">Dipakai untuk Zuhur, Asar, Magrib, dan Isya.</p>
       ${ADZAN.filter(x=>x[0]!=='fajr').map(x=>`<button class="tgl" data-a="alstyle" data-v="${x[0]}"><span>${esc(x[1])}${S.adzdl&&S.adzdl[x[0]]?' <small class="mute">· offline</small>':''}</span><span class="sw2 ${a.style===x[0]?'on':''}"></span></button>`).join('')}
@@ -2864,23 +2869,23 @@ for(const [id,bab] of Object.entries(KEND)){if(KBAB[id])KBAB[id].push(bab)}
 KBAB.musa.push([`Wafatnya Nabi Musa`,[`Nabi ﷺ menceritakan bahwa malaikat maut datang kepada Musa, dan Musa menamparnya hingga matanya rusak. Malaikat itu kembali kepada Allah, lalu diperintahkan menyampaikan bahwa Musa boleh meletakkan tangannya di atas punggung seekor sapi: setiap helai bulu yang tertutup tangannya menjadi satu tahun tambahan umurnya. Musa bertanya, "Lalu apa setelah itu?" Dijawab: "Kematian." Musa pun memilih saat itu juga, dan memohon agar didekatkan ke Tanah Suci sejauh lemparan batu.`,`Musa wafat sebelum Bani Israil memasuki Tanah Suci, dan Yusya' bin Nun menggantikannya. Nabi ﷺ juga menceritakan bahwa pada malam Isra' beliau melewati Musa yang sedang sholat di dalam kuburnya, di dekat bukit pasir merah (HR. Muslim).`],[[`Musa`,`Wahai Tuhanku, lalu apa setelah itu?`,`HR. Bukhari & Muslim`],[`Allah`,`Kemudian kematian.`,`HR. Bukhari & Muslim`],[`Musa`,`Kalau begitu, sekarang saja.`,`HR. Bukhari & Muslim`],[`Nabi Muhammad ﷺ`,`Seandainya aku berada di sana, niscaya aku tunjukkan kepada kalian kuburnya di tepi jalan, di dekat bukit pasir merah.`,`HR. Bukhari & Muslim`]]]);
 
 /* ============ V14: PEMBARUAN DARI DALAM APLIKASI ============ */
-const APP_VER=15;
+const APP_VER=16;
 let UPD=null,updBusy=false;
 async function checkUpdate(manual){if(!navigator.onLine){if(manual)toast('Tidak ada internet');return null}
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();UPD=j;S.updChecked=Date.now();save();
-    if(+j.v>APP_VER){if(!manual)showUpdBanner(j);else render(true)}else if(manual){toast('Aplikasi sudah versi terbaru (v'+APP_VER+')');render(true)}return j}
-  catch(e){if(manual)toast('Gagal memeriksa pembaruan. Coba lagi nanti.');return null}}
+    if(+j.v>APP_VER){if(!manual)showUpdBanner(j)}else if(manual===true){toast('Aplikasi sudah versi terbaru (v'+APP_VER+')')}return j}
+  catch(e){if(manual===true)toast('Gagal memeriksa pembaruan. Coba lagi nanti.');return null}}
 async function applyUpdate(){if(updBusy)return;updBusy=true;toast('Memasang pembaruan…');
   try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg){await reg.update().catch(()=>{});if(reg.waiting)reg.waiting.postMessage('skip')}
     const ks=await caches.keys();await Promise.all(ks.filter(k=>!/audio|adzan/.test(k)).map(k=>caches.delete(k)))}catch(_){}
   S.updDone=UPD&&UPD.v;save();setTimeout(()=>location.reload(),600)}
 function showUpdBanner(j){if(document.getElementById('updbar')||S.updSkip===j.v)return;const b=document.createElement('div');b.id='updbar';b.className='updbar';
-  b.innerHTML=`<span>${ic('spark',18)} <b>Versi ${esc(String(j.v))} tersedia</b></span><button data-u="go">Perbarui</button><button data-u="x" aria-label="Nanti">✕</button>`;
-  b.addEventListener('click',e=>{const u=e.target.closest('[data-u]');if(!u)return;if(u.dataset.u==='go')applyUpdate();else{S.updSkip=j.v;save()}b.remove()});document.body.appendChild(b)}
+  b.innerHTML=`<span>${ic('spark',18)} <b>Versi ${esc(String(j.v))} tersedia</b></span><button data-u="go">Lihat</button><button data-u="x" aria-label="Nanti">✕</button>`;
+  b.addEventListener('click',e=>{const u=e.target.closest('[data-u]');if(!u)return;if(u.dataset.u==='go')confirmUpdate(j);else{S.updSkip=j.v;save();b.remove()}});document.body.appendChild(b)}
 function UpdSheet(){const j=UPD,has=j&&+j.v>APP_VER;
   return `<div class="card" style="text-align:center"><img src="icon-192.png" alt="" width="72" height="72" style="border-radius:18px"><h3 style="margin:8px 0 2px">Cahaya Islami</h3><p class="mute" style="margin:0">Versi terpasang: <b>v${APP_VER}</b>${j?` · Versi terbaru: <b>v${esc(String(j.v))}</b>`:''}</p>
   ${has?`<button class="btn" style="width:100%;margin-top:12px" data-a="updgo">${ic('upload',18)} Perbarui ke v${esc(String(j.v))} sekarang</button>`:`<button class="btn" style="width:100%;margin-top:12px;background:var(--c2)" data-a="updcheck">${ic('search',18)} Periksa pembaruan</button>`}
-  <p class="mute" style="margin:8px 0 0;font-size:12.5px">${S.updChecked?'Terakhir diperiksa: '+new Date(S.updChecked).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'Belum pernah diperiksa'}</p></div>
+  <p class="mute" id="updinfo" style="margin:8px 0 0;font-size:12.5px">${S.updChecked?'Terakhir diperiksa: '+new Date(S.updChecked).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'Belum pernah diperiksa'}</p></div>
   ${j&&j.notes&&j.notes.length?`<div class="card"><h3>Yang baru di v${esc(String(j.v))}</h3>${stepList(j.notes)}</div>`:''}
   <button class="tgl" data-a="updauto"><span>Periksa otomatis saat aplikasi dibuka</span><span class="sw2 ${S.updAuto!==false?'on':''}"></span></button>
   <div class="card knote">${ic('spark',16)}<span>Pembaruan dipasang langsung di aplikasi tanpa instal ulang APK. Data, bookmark, profil anak, dan audio yang sudah diunduh tetap aman.</span></div>`}
@@ -3828,6 +3833,39 @@ function KamusSheet(){const tab=S.kmTab||'cari',lang=S.kmLang||'id',idx=lang==='
   <div class="azbar ${lang==='ar'?'rtl':''}">${idx.map(l=>`<button class="${l===letter?'on':''}" ${cnt[l]?'':'disabled'} data-a="kmletter" data-v="${l}">${l}${cnt[l]?`<small>${cnt[l]}</small>`:''}</button>`).join('')}</div>
   <h3 class="hgh">Huruf <span class="${lang==='ar'?'ar':''}">${letter}</span> · ${L.length} kata</h3>${L.map(arWord).join('')}`}
 
+/* ============ V16: DIALOG IZIN NOTIFIKASI & KONFIRMASI UPDATE ============ */
+function showDlg({icon='spark',title,body,buttons=[{t:'OK'}],tone=''}){let o=document.getElementById('dlgov');if(o)o.remove();o=document.createElement('div');o.id='dlgov';o.className='ovl';
+  o.innerHTML=`<div class="ovbox dlgx ${tone}" role="dialog" aria-modal="true" aria-labelledby="dlgh"><div class="dlgic">${ic(icon,30)}</div><h3 id="dlgh">${title}</h3><div class="dlgbody">${body}</div><div class="ovbtns ${buttons.length===1?'one':''}">${buttons.map((b,i)=>`<button class="btn ${b.primary?'':'sec'}" data-i="${i}">${b.t}</button>`).join('')}</div></div>`;
+  o.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const f=buttons[+b.dataset.i].fn;o.remove();f&&f()});document.body.appendChild(o);return o}
+function notifState(){if(!('Notification' in window))return 'unsupported';return Notification.permission}
+function notifCard(){const st=notifState();
+  if(st==='granted')return `<div class="card okc" id="notifcard">${ic('check',20)}<div><b>Notifikasi sudah diizinkan</b><p>Pengingat akan tampil di bilah notifikasi selama aplikasi masih berjalan.</p><button class="link" data-a="altest">Kirim notifikasi uji</button></div></div>`;
+  if(st==='unsupported')return `<div class="card warnc" id="notifcard">${ic('spark',18)}<div><b>Notifikasi sistem tidak didukung</b><p>Browser/APK ini tidak menyediakan notifikasi. Pengingat tetap muncul sebagai layar adzan di dalam aplikasi.</p></div></div>`;
+  if(st==='denied')return `<div class="card warnc bad" id="notifcard">${ic('x',18)}<div><b>Notifikasi diblokir</b><p>Izin ditolak oleh HP. Aplikasi tidak bisa meminta lagi, jadi aktifkan secara manual.</p><button class="btn" data-a="alpermhelp">Cara mengaktifkan</button></div></div>`;
+  return `<div class="card warnc" id="notifcard">${ic('spark',18)}<div><b>Notifikasi belum diizinkan</b><p>Supaya pengingat muncul di layar kunci/bilah notifikasi.</p><button class="btn" data-a="alperm">Izinkan notifikasi</button></div></div>`}
+function swapNotifCard(){const c=document.getElementById('notifcard');if(c){const t=document.createElement('div');t.innerHTML=notifCard();c.replaceWith(t.firstElementChild)}}
+function notifHelp(){showDlg({icon:'sliders',title:'Aktifkan notifikasi manual',body:`<ol><li>Buka <b>Pengaturan HP</b> → <b>Aplikasi</b> → <b>Cahaya Islami</b>.</li><li>Ketuk <b>Notifikasi</b>, lalu nyalakan <b>Izinkan notifikasi</b>.</li><li>Kembali ke aplikasi dan buka lagi halaman ini.</li></ol><p class="mute">Jika di daftar aplikasi tidak ada menu Notifikasi, berarti APK dibuat tanpa opsi <b>Notification delegation</b>. Buat ulang APK di PWABuilder dengan opsi itu dinyalakan.</p>`,buttons:[{t:'Mengerti',primary:true}]})}
+async function askNotif(){const st=notifState();if(st==='granted'){showDlg({icon:'check',title:'Sudah diizinkan',body:'<p>Notifikasi sudah aktif untuk Cahaya.</p>',buttons:[{t:'OK',primary:true}]});return}
+  if(st==='unsupported'){showDlg({icon:'x',title:'Tidak didukung',body:'<p>Notifikasi sistem tidak tersedia di aplikasi/browser ini.</p>',buttons:[{t:'OK',primary:true}]});return}
+  if(st==='denied'){notifHelp();return}
+  let r='default';try{r=await Notification.requestPermission()}catch(_){}swapNotifCard();
+  if(r==='granted'){showDlg({icon:'check',title:'Notifikasi diizinkan',body:'<p>Pengingat sholat akan muncul di bilah notifikasi HP.</p>',buttons:[{t:'Kirim notifikasi uji',fn:()=>notifyNow('Uji pengingat Cahaya','Notifikasi berhasil.','cahaya-test')},{t:'OK',primary:true}]})}
+  else if(r==='denied')notifHelp();
+  else showDlg({icon:'spark',title:'Belum diizinkan',body:'<p>Permintaan izin ditutup tanpa jawaban. Ketuk lagi tombol Izinkan notifikasi untuk mencoba.</p>',buttons:[{t:'OK',primary:true}]})}
+/* konfirmasi update */
+function confirmUpdate(j){j=j||UPD;if(!j)return;const b=document.getElementById('updbar');if(b)b.remove();
+  showDlg({icon:'upload',title:`Pembaruan v${esc(String(j.v))} tersedia`,body:`<p>Versi terpasang: <b>v${APP_VER}</b> → versi baru: <b>v${esc(String(j.v))}</b>${j.date?` (${esc(j.date)})`:''}</p>${j.notes&&j.notes.length?`<ul>${j.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}<p class="mute">Aplikasi akan dimuat ulang sebentar. Data, bookmark, profil anak, dan audio offline tetap aman.</p>`,
+    buttons:[{t:'Nanti'},{t:'Perbarui sekarang',primary:true,fn:applyUpdate2}]})}
+async function applyUpdate2(){const o=showDlg({icon:'upload',title:'Memasang pembaruan…',body:'<div class="spin"></div><p class="mute">Jangan tutup aplikasi.</p>',buttons:[]});o.querySelector('.ovbtns').remove();
+  try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg){await reg.update().catch(()=>{});if(reg.waiting)reg.waiting.postMessage('skip')}
+    const ks=await caches.keys();await Promise.all(ks.filter(k=>!/audio|adzan/.test(k)).map(k=>caches.delete(k)))}catch(_){}
+  S.updDone=UPD&&UPD.v;save();setTimeout(()=>location.reload(),900)}
+async function checkUpdate2(){const o=showDlg({icon:'search',title:'Memeriksa pembaruan…',body:'<div class="spin"></div>',buttons:[]});o.querySelector('.ovbtns').remove();
+  const j=await checkUpdate('quiet');o.remove();
+  if(!j){showDlg({icon:'x',title:'Gagal memeriksa',body:`<p>${navigator.onLine?'Server tidak dapat dihubungi. Coba lagi nanti.':'Tidak ada koneksi internet.'}</p>`,buttons:[{t:'OK',primary:true}]});return}
+  if(+j.v>APP_VER)confirmUpdate(j);else showDlg({icon:'check',title:'Sudah versi terbaru',body:`<p>Cahaya Islami <b>v${APP_VER}</b> adalah versi terbaru.</p>`,buttons:[{t:'OK',primary:true}]});
+  const s=document.getElementById('updinfo');if(s)s.textContent='Terakhir diperiksa: '+new Date().toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}
+
 /* ============ KIDS VIEWS ============ */
 const totalStars=()=>Object.values(S.kid.stars).reduce((a,b)=>a+b,0);
 const level=()=>Math.floor(S.kid.xp/100)+1;
@@ -4082,8 +4120,8 @@ const ACT={
  day:v=>{S.dayOff=Math.max(-30,Math.min(30,S.dayOff+ +v));render(true)},
  pray:v=>{const[k,p]=v.split('|'),o=prayedOn(k);o[p]=!o[p];if(o[p])sfx('tap');save();render(true)},
  adzan:v=>{const a=alS();if(!a.on||(a.p[v]||'off')==='off'){a.on=true;a.p[v]='adzan';toast(`Adzan ${PN[v]} nyala. Atur gaya di Pengingat & adzan.`)}else{a.p[v]='off';toast(`Pengingat ${PN[v]} mati`)}save();render(true)},
- alon:()=>{const a=alS();a.on=!a.on;save();if(a.on&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission().then(()=>render(true));render(true)},
- alperm:()=>{if('Notification' in window)Notification.requestPermission().then(r=>{toast(r==='granted'?'Notifikasi diizinkan':'Notifikasi tidak diizinkan');render(true)})},
+ alon:()=>{const a=alS();a.on=!a.on;save();render(true);if(a.on&&notifState()==='default')setTimeout(askNotif,200)},
+ alperm:()=>{askNotif()},alpermhelp:()=>{notifHelp()},
  alp:v=>{const[p,m]=v.split('|');const a=alS();a.p[p]=m;if(m!=='off')a.on=true;save();render(true)},alstyle:v=>{alS().style=v;save();render(true)},alfstyle:v=>{alS().fstyle=v;save();render(true)},
  adzprev:v=>{if(ADZ){stopAdzan();return}playAdzan(v,true)},adzdl:v=>{dlAdzan(v)},alpre:v=>{alS().pre=+v;save();render(true)},alvol:v=>{alS().vol=+v;if(ADZ)ADZ.volume=+v;save();render(true)},
  altest:()=>{const a=alS(),np=(typeof nextPrayer==='function'&&nextPrayer())||{p:'dhuhr'};const pp=np.p&&P5.includes(np.p)?np.p:'dhuhr',old=a.p[pp];if(old==='off')a.p[pp]='adzan';fireAlarm(pp);a.p[pp]=old},
@@ -4151,7 +4189,7 @@ const ACT={
  say:v=>speak(v),
  hsel:v=>{hsel=+v;render(true);speak(HIJ[hsel].h,'ar-SA')},
  vcat:v=>{S.vcat=v;save();render(true)},
- updcheck:()=>{checkUpdate(true)},updgo:()=>{applyUpdate()},updauto:()=>{S.updAuto=S.updAuto===false;save();render(true)},
+ updcheck:()=>{checkUpdate2()},updgo:()=>{confirmUpdate()},updauto:()=>{S.updAuto=S.updAuto===false;save();render(true)},
  kmtab:v=>{S.kmTab=v;save();render(true)},kmlang:v=>{S.kmLang=v;save();resetR=true;render(true)},kmletter:v=>{S.kmLetter=S.kmLetter||{};S.kmLetter[S.kmLang||'id']=v;save();resetR=true;render(true)},
  kibx:v=>{const k=dkey(dayDate(0)),o=kib(S.kid,k);o[v]=!o[v];if(o[v]){sfx('ok');S.kid.sx=S.kid.sx||{};if(!S.kid.sx[k+v]){S.kid.sx[k+v]=1;addXP(3);toast('+3 XP · MasyaAllah!')}}save();render(true)},kalon:()=>{const a=kAl(S.kid);a.on=!a.on;save();render(true)},kalsnd:v=>{kAl(S.kid).snd=v;save();render(true)},kalpar:v=>{const kd=S.kids.find(x=>x.id===v);if(kd){const a=kAl(kd);a.on=!a.on;save();render(true)}},
  kpray:v=>{const k=dkey(dayDate(0)),o=kib(S.kid,k);o[v]=!o[v];if(o[v]){sfx('ok');if(!S.kid.sx[k+v]){S.kid.sx[k+v]=1;addXP(5);toast(`+5 XP · ${PN[v]} tercatat!`)}if(P5.every(p=>o[p]))setTimeout(confetti,80)}save();render(true)},

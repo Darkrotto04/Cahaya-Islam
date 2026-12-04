@@ -1,9 +1,10 @@
 {
-  "v": 15,
+  "v": 16,
   "date": "2026-12-04",
   "notes": [
-    "Kosakata bahasa Arab 4x lipat: 30 pelajaran, 980 kata & ungkapan (Arab · Indonesia · Inggris)",
-    "Pelajaran baru: Pekerjaan & profesi, Hewan, Alam & cuaca, Rumah, Pakaian, Kendaraan, Kota, Kesehatan, Buah & sayur, Olahraga, Teknologi, Kata kerja, Kata sifat, Kata tanya, Ungkapan Islami",
-    "Kamus 1.184 entri dengan telusur A–Z (Indonesia/Inggris) dan hijaiyah (Arab)"
+    "Pembaruan kini ditanya dulu: muncul info versi terpasang dan versi baru, daftar yang baru, lalu pilih Nanti atau Perbarui sekarang",
+    "Izin notifikasi menampilkan status jelas: sudah diizinkan, belum, atau diblokir, lengkap dengan cara mengaktifkan manual",
+    "Tidak ada lagi layar berkedip saat meminta izin atau memeriksa pembaruan",
+    "Tetap termasuk: kosakata Arab 4x lipat, pelajaran Pekerjaan, kamus A–Z"
   ]
 }
