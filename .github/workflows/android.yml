@@ -34,17 +34,26 @@ jobs:
           ls -la android/app/src/main/res/raw
 
       - name: Siapkan kunci tanda tangan
+        id: ks
         env:
           KS_PASS: ${{ secrets.KS_PASS }}
           KS_B64: ${{ secrets.KS_B64 }}
         run: |
           if [ -z "$KS_PASS" ] || [ -z "$KS_B64" ]; then
-            echo "::error::Isi secret KS_B64 dan KS_PASS di Settings > Secrets and variables > Actions"
-            exit 1
+            echo "::warning::Secret KS_B64/KS_PASS belum diisi. Hanya uji kompilasi (APK tidak diterbitkan)."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "$KS_B64" | base64 -d > android/app/release.jks
+            echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
-          echo "$KS_B64" | base64 -d > android/app/release.jks
 
-      - name: Build APK
+      - name: Uji kompilasi (tanpa kunci)
+        if: steps.ks.outputs.ready != 'true'
+        working-directory: android
+        run: gradle --no-daemon assembleDebug
+
+      - name: Build APK rilis
+        if: steps.ks.outputs.ready == 'true'
         working-directory: android
         env:
           KS_PASS: ${{ secrets.KS_PASS }}
@@ -52,9 +61,11 @@ jobs:
         run: gradle --no-daemon assembleRelease
 
       - name: Siapkan file
+        if: steps.ks.outputs.ready == 'true'
         run: cp android/app/build/outputs/apk/release/app-release.apk cahaya-islami.apk
 
       - name: Terbitkan rilis
+        if: steps.ks.outputs.ready == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-v${{ github.run_number }}
