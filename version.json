@@ -1,9 +1,8 @@
 {
-  "v": 17,
-  "date": "2026-12-04",
+  "v": 18,
+  "date": "2026-12-10",
   "notes": [
-    "Siap untuk APK native: adzan dipasang sebagai alarm Android dan tetap berbunyi walau aplikasi ditutup",
-    "Halaman Pengingat & adzan menampilkan status akses sistem (notifikasi, alarm tepat waktu, optimasi baterai) dan tombol uji adzan",
-    "Tautan unduh APK native di halaman Pengingat & adzan"
+    "Puasa Muharram dan puasa Sya'ban kini dipisah menjadi dua bagian dengan penjelasan masing-masing",
+    "Puasa awal Zulhijah diperjelas: paling banyak 9 hari (1–9 Zulhijah), karena 10 Zulhijah adalah Idul Adha"
   ]
 }
