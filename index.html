@@ -722,8 +722,13 @@ function Prayer(){
   <div class="plist">${S.ptab==='sunnah'?SunnahList2(timesFor(dayDate(0))):rows+`<button class="alink" data-a="sheet" data-v="adzan">${ic('vol',18)} Pengingat & suara adzan · ${alS().on?'Aktif':'Mati'} ${ic('right',16)}</button><div style="padding:16px 14px"><div class="card" style="margin:0"><h3 style="margin:0 0 10px">Pelacak 7 hari</h3>${wk}</div><p class="mute" style="font-size:12px;margin:10px 2px 0">Waktu dihitung di perangkat (${METH[C().m].n}); bisa selisih 1–2 menit dari jadwal resmi.</p></div>`}</div>`;
 }
 function importCard(st){
+  const full=st&&st.ar>=TOTAL_AYAT&&st.tr>=TOTAL_AYAT,n=x=>x.toLocaleString('id-ID');
+  const prog=`<div id="qdlprog" style="display:${qdlBusy?'block':'none'};margin:0 0 10px"><div style="height:10px;border-radius:6px;background:var(--c2);overflow:hidden"><i id="qdlbar" style="display:block;height:100%;width:0;background:var(--heroc,var(--acc));transition:width .2s"></i></div><div id="qdltxt" class="mute" style="font-size:13px;margin-top:6px">Mengunduh…</div></div>`;
+  if(full)return `<div class="imp" style="border-style:solid;border-color:#3a9d5d"><b style="font-size:17px;display:flex;gap:8px;align-items:center;color:#2e8b57">${ic('check',22)} Al-Qur'an 30 juz sudah tersimpan</b>
+  <p class="mute" style="margin:6px 0 10px">${n(st.ar)} ayat Arab dan ${n(st.tr)} terjemahan, lengkap 114 surat. Bisa dibaca tanpa internet. Tidak perlu unduh lagi.</p>${prog}
+  <button class="btn" style="margin:0 8px 8px 0;background:var(--c2);color:var(--ink)" data-a="qdl">${ic('upload',18)} Unduh ulang</button></div>`;
   return `<div class="imp"><b style="font-size:17px;display:flex;gap:8px;align-items:center">${ic('upload',22)} Lengkapi 30 juz (offline)</b>
-  <p class="mute" style="margin:6px 0 10px">${st?`Tersimpan: ${st.ar.toLocaleString('id-ID')} ayat Arab, ${st.tr.toLocaleString('id-ID')} terjemahan dari ${TOTAL_AYAT.toLocaleString('id-ID')}.`:'Saat ini teks lengkap baru ada untuk 7 surat pendek.'} Impor sekali file Al-Qur'an (JSON dengan terjemahan Indonesia, atau teks Tanzil). Setelah itu tersimpan di HP dan bisa dibaca tanpa internet.</p>
+  <p class="mute" style="margin:6px 0 10px">${st?`Tersimpan: ${n(st.ar)} ayat Arab, ${n(st.tr)} terjemahan dari ${n(TOTAL_AYAT)}.`:'Saat ini teks lengkap baru ada untuk 7 surat pendek.'} Impor sekali file Al-Qur'an (JSON dengan terjemahan Indonesia, atau teks Tanzil). Setelah itu tersimpan di HP dan bisa dibaca tanpa internet.</p>${prog}
   <button class="btn" style="margin:0 8px 8px 0" data-a="qdl">${ic('upload',18)} Unduh otomatis (sekali)</button><label class="btn" style="cursor:pointer;background:var(--c2)">Pilih file<input type="file" accept=".json,.txt,application/json,text/plain" data-in="qfile"></label></div>`}
 function qResults(q){
   const n=q.toLowerCase().replace(/[^a-z0-9 ]/g,'').trim();if(!n)return '';
@@ -2898,7 +2903,7 @@ for(const [id,bab] of Object.entries(KEND)){if(KBAB[id])KBAB[id].push(bab)}
 KBAB.musa.push([`Wafatnya Nabi Musa`,[`Nabi ﷺ menceritakan bahwa malaikat maut datang kepada Musa, dan Musa menamparnya hingga matanya rusak. Malaikat itu kembali kepada Allah, lalu diperintahkan menyampaikan bahwa Musa boleh meletakkan tangannya di atas punggung seekor sapi: setiap helai bulu yang tertutup tangannya menjadi satu tahun tambahan umurnya. Musa bertanya, "Lalu apa setelah itu?" Dijawab: "Kematian." Musa pun memilih saat itu juga, dan memohon agar didekatkan ke Tanah Suci sejauh lemparan batu.`,`Musa wafat sebelum Bani Israil memasuki Tanah Suci, dan Yusya' bin Nun menggantikannya. Nabi ﷺ juga menceritakan bahwa pada malam Isra' beliau melewati Musa yang sedang sholat di dalam kuburnya, di dekat bukit pasir merah (HR. Muslim).`],[[`Musa`,`Wahai Tuhanku, lalu apa setelah itu?`,`HR. Bukhari & Muslim`],[`Allah`,`Kemudian kematian.`,`HR. Bukhari & Muslim`],[`Musa`,`Kalau begitu, sekarang saja.`,`HR. Bukhari & Muslim`],[`Nabi Muhammad ﷺ`,`Seandainya aku berada di sana, niscaya aku tunjukkan kepada kalian kuburnya di tepi jalan, di dekat bukit pasir merah.`,`HR. Bukhari & Muslim`]]]);
 
 /* ============ V14: PEMBARUAN DARI DALAM APLIKASI ============ */
-const APP_VER=21;
+const APP_VER=22;
 let UPD=null,updBusy=false;
 async function checkUpdate(manual){if(!navigator.onLine){if(manual)toast('Tidak ada internet');return null}
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();UPD=j;S.updChecked=Date.now();save();
@@ -4250,12 +4255,21 @@ const QURAN_URL='https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/quran_id.jso
 let qdlBusy=false;
 async function downloadQuran(){
   if(qdlBusy)return;if(!navigator.onLine){toast('Butuh internet sekali untuk mengunduh');return}
-  qdlBusy=true;toast('Mengunduh Al-Qur\'an lengkap + terjemahan Kemenag…');
-  try{const r=await fetch(QURAN_URL);if(!r.ok)throw new Error('HTTP '+r.status);const add=parseQuran(await r.text());
+  qdlBusy=true;
+  const P=(pct,t)=>{const w=document.getElementById('qdlprog'),b=document.getElementById('qdlbar'),x=document.getElementById('qdltxt');if(w)w.style.display='block';if(b&&pct!=null)b.style.width=pct+'%';if(x)x.textContent=t};
+  P(0,'Menghubungkan…');
+  try{const r=await fetch(QURAN_URL);if(!r.ok)throw new Error('HTTP '+r.status);
+    const tot=+r.headers.get('content-length')||0;let txt;
+    if(r.body&&r.body.getReader){const rd=r.body.getReader(),ch=[];let got=0;
+      for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;
+        const mb=(got/1048576).toFixed(1);P(tot?Math.min(95,Math.round(got/tot*95)):null,tot?`Mengunduh ${Math.round(got/tot*100)}% · ${mb} MB dari ${(tot/1048576).toFixed(1)} MB`:`Mengunduh ${mb} MB…`)}
+      const all=new Uint8Array(got);let o=0;for(const c of ch){all.set(c,o);o+=c.length}txt=new TextDecoder().decode(all)}
+    else txt=await r.text();
+    P(97,'Menyimpan ke HP…');const add=parseQuran(txt);
     QDATA=mergeQuran(add);const st=qStats(QDATA);
     try{await idb('readwrite',s=>s.put(QDATA,'quran'))}catch(e){toast('Tersimpan untuk sesi ini saja')}
-    toast(`Selesai: ${st.ar.toLocaleString('id-ID')} ayat tersimpan, kini bisa dibaca offline`);render(true)}
-  catch(e){toast('Unduh otomatis diblokir di pratinjau ini. Di aplikasi terpasang ini berjalan normal, atau pakai "Pilih file".')}
+    P(100,'Selesai');qdlBusy=false;toast(`Selesai: ${st.ar.toLocaleString('id-ID')} ayat tersimpan, kini bisa dibaca offline`);render(true)}
+  catch(e){const w=document.getElementById('qdlprog');if(w)w.style.display='none';toast(navigator.onLine?'Unduh gagal, coba lagi atau pakai "Pilih file".':'Butuh internet sekali untuk mengunduh')}
   finally{qdlBusy=false}}
 async function importQuran(file){
   if(!file)return;toast('Membaca file…');

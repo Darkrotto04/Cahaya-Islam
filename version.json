@@ -1,9 +1,1 @@
-{
-  "v": 21,
-  "date": "2026-12-10",
-  "notes": [
-    "Tampilan seragam: semua tab (Hari ini, Sholat, Al-Qur'an, Hadis) memakai kepala halaman dengan aksen warna yang sama dengan kartu utama",
-    "Tab Sholat kini mengikuti tema yang dipilih; waktu sholat berikutnya disorot dengan warna aksen",
-    "Judul, pencarian, dan filter berada di kepala berwarna aksen; pilihan aktif ditandai warna putih"
-  ]
-}
+{"v":22,"date":"2026-12-10","notes":"Unduh Al-Qur'an kini tampil progres (persen & MB). Jika 30 juz sudah tersimpan, muncul tanda centang hijau 'sudah tersimpan'."}
