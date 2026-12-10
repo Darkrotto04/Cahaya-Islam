@@ -1,8 +1,10 @@
 {
-  "v": 28,
+  "v": 29,
   "date": "2026-12-10",
   "notes": [
-    "Tasbih: lengkungan dibalik, punggung di atas",
-    "Keterangan 'Butir ke-x' kini tepat di bawah penanda"
+    "Pengingat lainnya: ayat hari ini, hadis hari ini, dzikir pagi & petang, jaga sholat (pelacak), amalan Jumat, puasa sunnah besok, sahur, tahajud",
+    "Notifikasi tetap 'waktu sholat berikutnya' seperti Muslim Pro (APK native terbaru)",
+    "Ketuk notifikasi langsung membuka ayat, hadis, doa, atau halaman terkait",
+    "Atur di Pengaturan → Pengingat lainnya, atau dari halaman Pengingat adzan"
   ]
 }

@@ -110,6 +110,7 @@ public class MainActivity extends Activity {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF);
         }
         AlarmScheduler.scheduleAll(this);
+        takeRouteFrom(getIntent());
     }
 
     @Override
@@ -130,6 +131,24 @@ public class MainActivity extends Activity {
             geoCb = null;
         }
         js("window.__nativePerm&&window.__nativePerm()");
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        takeRouteFrom(intent);
+    }
+
+    private volatile String pendingRoute = null;
+
+    private void takeRouteFrom(Intent intent) {
+        if (intent == null) return;
+        String r = intent.getStringExtra("route");
+        if (r != null && !r.isEmpty()) {
+            pendingRoute = r;
+            intent.removeExtra("route");
+        }
     }
 
     @Override
@@ -171,7 +190,13 @@ public class MainActivity extends Activity {
 
     /** Fungsi yang bisa dipanggil dari JavaScript: window.CahayaNative.xxx() */
     class Bridge {
-        @JavascriptInterface public int version() { return 1; }
+        @JavascriptInterface public int version() { return 2; }
+
+        @JavascriptInterface public String takeRoute() {
+            String r = pendingRoute;
+            pendingRoute = null;
+            return r == null ? "" : r;
+        }
 
         @JavascriptInterface public int schedule(String json) {
             AlarmScheduler.save(MainActivity.this, json);

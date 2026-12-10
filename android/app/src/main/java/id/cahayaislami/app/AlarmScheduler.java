@@ -16,7 +16,7 @@ final class AlarmScheduler {
     private static final String KEY_SCHED = "sched";
     private static final String KEY_COUNT = "count";
     private static final int BASE = 1000;
-    private static final int MAX = 60;
+    private static final int MAX = 220;
 
     private AlarmScheduler() {}
 
@@ -46,10 +46,12 @@ final class AlarmScheduler {
             if (pi != null) { am.cancel(pi); pi.cancel(); }
         }
         int n = 0;
+        boolean hasOngoing = false;
         try {
             JSONArray arr = new JSONArray(p.getString(KEY_SCHED, "[]"));
             long now = System.currentTimeMillis();
             boolean exact = canExact(ctx);
+            for (int i = 0; i < arr.length(); i++) if ("ongoing".equals(arr.getJSONObject(i).optString("mode"))) hasOngoing = true;
             for (int i = 0; i < arr.length() && n < MAX; i++) {
                 JSONObject o = arr.getJSONObject(i);
                 long t = o.optLong("t", 0);
@@ -59,7 +61,10 @@ final class AlarmScheduler {
                         .putExtra("text", o.optString("text", ""))
                         .putExtra("mode", o.optString("mode", "notif"))
                         .putExtra("sound", o.optString("sound", "makkah"))
-                        .putExtra("tag", o.optString("p", "sholat"));
+                        .putExtra("tag", o.optString("p", "sholat"))
+                        .putExtra("ch", o.optString("ch", ""))
+                        .putExtra("route", o.optString("route", ""));
+                if ("ongoing".equals(o.optString("mode"))) hasOngoing = true;
                 PendingIntent pi = PendingIntent.getBroadcast(ctx, BASE + n, it,
                         PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
                 if (exact) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, pi);
@@ -67,6 +72,10 @@ final class AlarmScheduler {
                 n++;
             }
         } catch (Exception ignored) {
+        }
+        if (!hasOngoing) {
+            android.app.NotificationManager nm = ctx.getSystemService(android.app.NotificationManager.class);
+            if (nm != null) nm.cancel(Notif.ONGOING_ID);
         }
         p.edit().putInt(KEY_COUNT, n).apply();
         return n;

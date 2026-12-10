@@ -13,6 +13,9 @@ import android.os.Build;
 final class Notif {
     static final String CH_ADZAN = "adzan";
     static final String CH_REMIND = "pengingat";
+    static final String CH_DAILY = "harian";
+    static final String CH_ONGOING = "berikutnya";
+    static final int ONGOING_ID = 7001;
 
     private Notif() {}
 
@@ -36,11 +39,32 @@ final class Notif {
         rem.enableVibration(true);
         rem.setLockscreenVisibility(android.app.Notification.VISIBILITY_PUBLIC);
         nm.createNotificationChannel(rem);
+
+        NotificationChannel daily = new NotificationChannel(CH_DAILY, "Pengingat harian", NotificationManager.IMPORTANCE_DEFAULT);
+        daily.setDescription("Ayat & hadis harian, dzikir pagi-petang, puasa sunnah, Jumat, tahajud");
+        nm.createNotificationChannel(daily);
+
+        NotificationChannel next = new NotificationChannel(CH_ONGOING, "Waktu sholat berikutnya", NotificationManager.IMPORTANCE_LOW);
+        next.setDescription("Notifikasi tetap berisi waktu sholat berikutnya");
+        next.setSound(null, null);
+        next.enableVibration(false);
+        next.setShowBadge(false);
+        nm.createNotificationChannel(next);
     }
 
     static PendingIntent openApp(Context ctx) {
+        return openApp(ctx, null);
+    }
+
+    /** Membuka aplikasi; route (mis. "surah:18:1") diteruskan ke halaman web. */
+    static PendingIntent openApp(Context ctx, String route) {
         Intent i = new Intent(ctx, MainActivity.class);
         i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        return PendingIntent.getActivity(ctx, 1, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        int code = 1;
+        if (route != null && !route.isEmpty()) {
+            i.putExtra("route", route);
+            code = 100 + (route.hashCode() & 0xffff);
+        }
+        return PendingIntent.getActivity(ctx, code, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 }

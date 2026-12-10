@@ -26,8 +26,26 @@ public class AlarmReceiver extends BroadcastReceiver {
         String title = intent.getStringExtra("title");
         String text = intent.getStringExtra("text");
         String tag = intent.getStringExtra("tag");
+        String route = intent.getStringExtra("route");
+        NotificationManager nm0 = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+        if ("ongoing".equals(mode)) {
+            Notification.Builder o = Build.VERSION.SDK_INT >= 26
+                    ? new Notification.Builder(ctx, Notif.CH_ONGOING)
+                    : new Notification.Builder(ctx).setPriority(Notification.PRIORITY_LOW);
+            o.setSmallIcon(R.drawable.ic_notif)
+                    .setContentTitle(title == null ? "" : title)
+                    .setContentText(text == null ? "" : text)
+                    .setOngoing(true)
+                    .setOnlyAlertOnce(true)
+                    .setShowWhen(false)
+                    .setVisibility(Notification.VISIBILITY_PUBLIC)
+                    .setContentIntent(Notif.openApp(ctx, route));
+            if (nm0 != null) nm0.notify(Notif.ONGOING_ID, o.build());
+            return;
+        }
+        boolean daily = "harian".equals(intent.getStringExtra("ch"));
         Notification.Builder b = Build.VERSION.SDK_INT >= 26
-                ? new Notification.Builder(ctx, Notif.CH_REMIND)
+                ? new Notification.Builder(ctx, daily ? Notif.CH_DAILY : Notif.CH_REMIND)
                 : new Notification.Builder(ctx).setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_ALL);
         b.setSmallIcon(R.drawable.ic_notif)
                 .setContentTitle(title == null ? "Waktu sholat" : title)
@@ -35,7 +53,7 @@ public class AlarmReceiver extends BroadcastReceiver {
                 .setStyle(new Notification.BigTextStyle().bigText(text == null ? "" : text))
                 .setCategory(Notification.CATEGORY_REMINDER)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
-                .setContentIntent(Notif.openApp(ctx))
+                .setContentIntent(Notif.openApp(ctx, route))
                 .setAutoCancel(true);
         NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm != null) nm.notify(("r" + tag).hashCode(), b.build());

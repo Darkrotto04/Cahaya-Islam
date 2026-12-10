@@ -932,7 +932,7 @@ function SunnahList(t){
   <p style="margin:8px 0 0;font-size:13px;opacity:.85">Sholat yang punya sebab (tahiyatul masjid, jenazah, gerhana) tetap boleh menurut mazhab Syafi'i. Lafaz niat cukup di hati; melafalkannya adalah kebiasaan sebagian ulama.</p></div></div>`}
 function firstUnread(){for(const s of SLAT){const m=S.q.readMax[s.no]||0;if(m<s.c)return[s.no,m+1]}return null}
 const FEAT=[
-['Agama','#d8efe6','#0f2a2b',[['Waktu sholat','moon','tab','prayer'],['Hadis','scroll','tab','hadis'],['Panduan sholat','spark','psunnah',''],['Puasa','moon','sheet','puasa'],["Al-Qur'an",'book','tab','quran'],['Khatam','check','sheet','khatam'],['Versi mushaf','book','sheet','qed'],['Tajwid','spark','sheet','tajwid'],['Hafalan','brain','qhafal',''],['Tasbih','beads','sheet','tasbih'],['Shalawat','heart','sheet','shalawat'],['Pengingat adzan','vol','sheet','adzan'],['Kiblat','compass','sheet','kiblat'],['Doa-doa','hands','sheet','doa'],['Ibadah harian','sun','sheet','amal'],['Masjid terdekat','pin','masjid',''],['Asmaul Husna','spark','sheet','asma'],['Syahadat','user','sheet','syahadat']]],
+['Agama','#d8efe6','#0f2a2b',[['Waktu sholat','moon','tab','prayer'],['Hadis','scroll','tab','hadis'],['Panduan sholat','spark','psunnah',''],['Puasa','moon','sheet','puasa'],["Al-Qur'an",'book','tab','quran'],['Khatam','check','sheet','khatam'],['Versi mushaf','book','sheet','qed'],['Tajwid','spark','sheet','tajwid'],['Hafalan','brain','qhafal',''],['Tasbih','beads','sheet','tasbih'],['Shalawat','heart','sheet','shalawat'],['Pengingat adzan','vol','sheet','adzan'],['Pengingat lainnya','spark','sheet','remind'],['Kiblat','compass','sheet','kiblat'],['Doa-doa','hands','sheet','doa'],['Ibadah harian','sun','sheet','amal'],['Masjid terdekat','pin','masjid',''],['Asmaul Husna','spark','sheet','asma'],['Syahadat','user','sheet','syahadat']]],
 ['Kegunaan','#c6d6dd','#24414f',[['Kalender Hijriah','cal','sheet','kalender'],['Pelacak sholat','check','tab','prayer'],['Zakat','calc','sheet','zakat'],['Panduan halal','check','sheet','halal']]],
 ['Catatan & berbagi','#e6defc','#4a3aa8',[['Jurnal','book','sheet','jurnal'],['Sedekah','gift','sheet','sedekah'],['Kartu ucapan','chat','sheet','kartu'],['Inspirasi','spark','sheet','inspirasi']]],
 ['Belajar','#d7ecf7','#1d4f6e',[['Bahasa Arab','lang','sheet','arab'],['Kamus Arab','search','sheet','kamus']]],
@@ -2424,6 +2424,7 @@ function Sheet9(){
     const modes=[['off','Mati'],['notif','Notifikasi'],['adzan','Adzan']],d=dayDate(0),tt=timesFor(d);
     return wrap('Pengingat & adzan',`<button class="tgl big" data-a="alon"><span><b>Pengingat sholat</b><small class="mute">${a.on?'Aktif. Adzan berbunyi saat waktu sholat tiba.':'Nonaktif'}</small></span><span class="sw2 ${a.on?'on':''}"></span></button>
     ${NATIVE?'':notifCard()}${nativeCard()}
+    <button class="alink" data-a="sheet" data-v="remind" style="width:100%;text-align:left"><span style="display:flex;gap:10px;align-items:center">${ic('spark',20)}<span><b>Pengingat lainnya</b><small class="mute" style="display:block">Ayat & hadis harian, dzikir pagi-petang, puasa sunnah, Jumat, tahajud, sholat berikutnya</small></span></span>${ic('right',18)}</button>
     <div class="card"><h3>Tiap waktu sholat</h3>${P5.map(p=>`<div class="alrow"><span><b>${PN[p]}</b><small class="mute">${hm(tt[p])}</small></span><div class="seg3">${modes.map(([k,l])=>`<button class="${(a.p[p]||'off')===k?'on':''}" data-a="alp" data-v="${p}|${k}">${l}</button>`).join('')}</div></div>`).join('')}</div>
     <div class="card"><h3>Gaya suara adzan</h3><p class="mute" style="margin:0 0 8px">Dipakai untuk Zuhur, Asar, Magrib, dan Isya.</p>
       ${ADZAN.filter(x=>x[0]!=='fajr').map(x=>`<button class="tgl" data-a="alstyle" data-v="${x[0]}"><span>${esc(x[1])}${S.adzdl&&S.adzdl[x[0]]?' <small class="mute">· offline</small>':''}</span><span class="sw2 ${a.style===x[0]?'on':''}"></span></button>`).join('')}
@@ -2436,6 +2437,7 @@ function Sheet9(){
     <button class="btn" style="width:100%;margin-bottom:12px" data-a="altest">${ic('vol',18)} Uji pengingat sekarang</button>
     ${NATIVE?'':`<div class="card knote">${ic('spark',16)}<span><b>Penting:</b> Cahaya adalah aplikasi web. Adzan berbunyi jika aplikasi <b>masih terbuka atau baru saja diminimalkan</b>. Jika HP lama terkunci, Android dapat menghentikan aplikasi sehingga adzan tidak berbunyi. Untuk jaminan, matikan "optimasi baterai" untuk Cahaya/Chrome di Pengaturan HP, atau tetap pasang alarm HP sebagai cadangan.</span></div>`}
     <p class="mute">Rekaman adzan dari koleksi terbuka di GitHub (Athan-MP3), diputar lewat jsDelivr.</p>`)}
+  if(sheet==='remind')return wrap('Pengingat lainnya',RemSheet());
   if(sheet==='pantau')return wrap('Pantau ibadah anak',Pantau());
   if(sheet==='update')return wrap('Pembaruan aplikasi',UpdSheet());
   if(sheet==='shalawat'){const L=SHW_L;return wrap('Shalawat',`<div class="khero" style="background:linear-gradient(160deg,#2f7d5b,#174a37)"><div class="ar" style="font-size:24px;line-height:1.8">إِنَّ اللّٰهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ</div><small>"Sesungguhnya Allah dan para malaikat-Nya bershalawat untuk Nabi…" (QS Al-Ahzab: 56)</small></div>
@@ -2940,7 +2942,7 @@ for(const [id,bab] of Object.entries(KEND)){if(KBAB[id])KBAB[id].push(bab)}
 KBAB.musa.push([`Wafatnya Nabi Musa`,[`Nabi ﷺ menceritakan bahwa malaikat maut datang kepada Musa, dan Musa menamparnya hingga matanya rusak. Malaikat itu kembali kepada Allah, lalu diperintahkan menyampaikan bahwa Musa boleh meletakkan tangannya di atas punggung seekor sapi: setiap helai bulu yang tertutup tangannya menjadi satu tahun tambahan umurnya. Musa bertanya, "Lalu apa setelah itu?" Dijawab: "Kematian." Musa pun memilih saat itu juga, dan memohon agar didekatkan ke Tanah Suci sejauh lemparan batu.`,`Musa wafat sebelum Bani Israil memasuki Tanah Suci, dan Yusya' bin Nun menggantikannya. Nabi ﷺ juga menceritakan bahwa pada malam Isra' beliau melewati Musa yang sedang sholat di dalam kuburnya, di dekat bukit pasir merah (HR. Muslim).`],[[`Musa`,`Wahai Tuhanku, lalu apa setelah itu?`,`HR. Bukhari & Muslim`],[`Allah`,`Kemudian kematian.`,`HR. Bukhari & Muslim`],[`Musa`,`Kalau begitu, sekarang saja.`,`HR. Bukhari & Muslim`],[`Nabi Muhammad ﷺ`,`Seandainya aku berada di sana, niscaya aku tunjukkan kepada kalian kuburnya di tepi jalan, di dekat bukit pasir merah.`,`HR. Bukhari & Muslim`]]]);
 
 /* ============ V14: PEMBARUAN DARI DALAM APLIKASI ============ */
-const APP_VER=28;
+const APP_VER=29;
 let UPD=null,updBusy=false;
 const updNotes=j=>{const n=j&&j.notes;return Array.isArray(n)?n.map(String):n?String(n).split(/\n|(?<=\.)\s+(?=[A-Z])/).filter(Boolean):[]};
 async function checkUpdate(manual){if(!navigator.onLine){if(manual)toast('Tidak ada internet');return null}
@@ -4203,6 +4205,76 @@ async function hDlAll(){const miss=HKITAB.filter(k=>!S.hdl[k.id]);if(!miss.lengt
   ADD.forEach((d,i)=>DOA2.push({id:'dx'+i,cat:d[0],n:d[1],ar:d[2],l:d[3],t:d[4],src:d[5]}));
 })();
 
+/* ============ V29: PENGINGAT LAINNYA (seperti Muslim Pro) ============ */
+const REMDEF={ongoing:{on:true},ayat:{on:true,t:'06:30'},hadis:{on:true,t:'12:30'},pagi:{on:true},petang:{on:true},streak:{on:true},jumat:{on:true},puasa:{on:true},sahur:{on:false},tahajud:{on:false,t:'03:00'}};
+const REMINFO=[
+  ['ongoing','clock','Waktu sholat berikutnya','Notifikasi tetap di bilah notifikasi berisi sholat berikutnya dan lokasi (khusus APK).'],
+  ['ayat','book','Ayat hari ini','Satu ayat Al-Qur\'an beserta terjemahannya setiap hari.',1],
+  ['hadis','scroll','Hadis hari ini','Satu hadis shahih/hasan setiap hari.',1],
+  ['pagi','spark','Dzikir pagi','40 menit setelah Subuh.'],
+  ['petang','moon','Dzikir petang','30 menit setelah Asar.'],
+  ['streak','check','Jaga sholat (pelacak)','90 menit setelah Isya, jika pelacak hari ini belum lengkap 5 waktu.'],
+  ['jumat','cal','Amalan Jumat','Malam Jumat (shalawat), Jumat pagi (Al-Kahfi), 45 menit sebelum Jumatan.'],
+  ['puasa','moon','Puasa sunnah besok','Pukul 20.00 sehari sebelum Senin-Kamis, Ayyamul Bidh, Arafah, Asyura, dll.'],
+  ['sahur','clock','Bangun sahur','60 menit sebelum Subuh pada hari puasa sunnah.'],
+  ['tahajud','star','Tahajud','Pengingat sholat malam.',1]];
+function remS(){S.rem=S.rem||{};for(const k in REMDEF)S.rem[k]=Object.assign({},REMDEF[k],S.rem[k]||{});return S.rem}
+const hm2=t=>{const[h,m]=String(t||'0:0').split(':').map(Number);return h*60+(m||0)};
+function remDayAyah(d){if(!QDATA&&!QT)return null;const doy=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,1))/864e5);
+  if(QDATA){for(let t=0;t<20;t++){const[s,a]=ayahAt((doy*97+t*13)%TOTAL_AYAT),v=(QDATA[s-1]||[])[a-1];if(v&&v[0])return{s,a,ar:v[0],tr:v[1]||''}}}
+  const pool=[];for(const k in QT)QT[k].forEach((v,i)=>pool.push({s:+k,a:i+1,ar:v[0],tr:v[1]}));return pool.length?pool[doy%pool.length]:null}
+function remDayHadis(d){try{const pool=hAll().filter(e=>e.derajat==='shahih'||e.derajat==='hasan');const doy=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,1))/864e5);return pool[doy%pool.length]}catch(_){return null}}
+const cut=(s,n)=>{s=String(s||'').replace(/\s+/g,' ').trim();return s.length>n?s.slice(0,n-1)+'…':s};
+function remItems(days=7){const r=remS(),out=[],city=(C().name||'');let fasts=[];try{fasts=upcomingFasts(12)}catch(_){}
+  const fastOn=i=>fasts.find(f=>f[3]===i);
+  for(let i=0;i<days;i++){const d=dayDate(i),tt=timesFor(d),wd=d.getUTCDay(),at=m=>epochOf(d,m);
+    if(r.ayat.on){const y=remDayAyah(d);if(y)out.push({t:at(hm2(r.ayat.t)),p:'ayat',title:`📖 ${SLAT[y.s-1].n} ${y.s}:${y.a}`,text:y.tr?cut(y.tr,220):'Baca ayat hari ini dari Al-Qur\'an',route:`surah:${y.s}:${y.a}`})}
+    if(r.hadis.on){const h=remDayHadis(d);if(h)out.push({t:at(hm2(r.hadis.t)),p:'hadis',title:`📜 ${cut(h.judul,60)}`,text:cut(h.id_||h.ringkas,220),route:'tab:hadis'})}
+    if(r.pagi.on)out.push({t:at(tt.fajr+40),p:'pagi',title:'🌅 Dzikir pagi',text:'Luangkan 5 menit untuk dzikir pagi agar terjaga sepanjang hari.',route:'sheet:doacat:pagi'});
+    if(r.petang.on)out.push({t:at(tt.asr+30),p:'petang',title:'🌇 Dzikir petang',text:'Waktunya dzikir petang sebelum Magrib.',route:'sheet:doacat:pagi'});
+    if(r.streak.on){let n=0;try{const o=prayedOn(dkey(d));n=P5.filter(p=>o[p]).length}catch(_){}
+      if(n<5)out.push({t:at(tt.isha+90),p:'streak',title:'🕌 Jaga sholatmu hari ini',text:n?`${n}/5 sholat tercatat. Lengkapi pelacak sebelum tidur.`:'Sudah sholat apa saja hari ini? Catat di pelacak sholat.',route:'tab:today'})}
+    if(r.jumat.on){if(wd===4)out.push({t:at(tt.maghrib+15),p:'jumat',title:'🌙 Malam Jumat',text:'Perbanyak shalawat kepada Nabi ﷺ di malam dan hari Jumat (HR. Abu Dawud).',route:'sheet:shalawat'});
+      if(wd===5){out.push({t:at(Math.max(tt.sunrise+60,7*60)),p:'kahfi',title:'📖 Jumat: baca Al-Kahfi',text:'Siapa membaca Al-Kahfi pada hari Jumat, diberi cahaya di antara dua Jumat (HR. Al-Hakim).',route:'surah:18:1'});
+        out.push({t:at(tt.dhuhr-45),p:'jumatan',title:'🕌 Bersiap sholat Jumat',text:'Mandi, memakai wangi-wangian, dan berangkat lebih awal ke masjid.',route:'tab:prayer'})}}
+    const f=fastOn(i+1);if(r.puasa.on&&f)out.push({t:at(20*60),p:'puasa',title:`🌙 Besok puasa ${f[2].join(' · ')}`,text:`${fdate(f[0],f[1])}. Siapkan niat dan sahur.`,route:'sheet:puasa'});
+    const f0=fastOn(i);if(r.sahur.on&&f0)out.push({t:at(tt.fajr-60),p:'sahur',title:'🍽️ Waktunya sahur',text:`Puasa ${f0[2].join(' · ')} hari ini. Imsak ±10 menit sebelum Subuh (${hm(tt.fajr)}).`,route:'sheet:puasa'});
+    if(r.tahajud.on)out.push({t:at(hm2(r.tahajud.t)),p:'tahajud',title:'✨ Waktu tahajud',text:'Sepertiga malam terakhir: Allah turun ke langit dunia dan mengabulkan doa (HR. Bukhari & Muslim).',route:'tab:prayer'})}
+  out.forEach(o=>{o.mode='notif';o.ch='harian'});
+  if(r.ongoing.on){const pts=[];for(let i=0;i<days+1;i++){const d=dayDate(i),tt=timesFor(d);for(const p of P5)pts.push({t:epochOf(d,tt[p]),p,m:tt[p]})}
+    const now=Date.now(),lbl=x=>({title:`${PN[x.p]} ${hm(x.m)}`,text:`Waktu sholat berikutnya${city?' · '+city:''}`});
+    const nx=pts.find(x=>x.t>now);if(nx)out.push(Object.assign({t:now+3000,p:'ongoing',mode:'ongoing',route:'tab:prayer'},lbl(nx)));
+    for(let i=0;i<pts.length-1;i++)if(pts[i].t>now)out.push(Object.assign({t:pts[i].t+60000,p:'ongoing',mode:'ongoing',route:'tab:prayer'},lbl(pts[i+1])))}
+  return out}
+/* gabungkan ke jadwal native; batas aman 210 alarm */
+const _nativeItems0=nativeItems;
+nativeItems=function(){let a=_nativeItems0();try{a=a.concat(remItems(7).filter(x=>x.t>Date.now()))}catch(_){}a.sort((x,y)=>x.t-y.t);return a.slice(0,210)};
+/* versi web: tampilkan saat aplikasi terbuka */
+let remTimer=null;
+function remTick(){if(window.CahayaNative||S.mode==='kids')return;const now=Date.now();S.remFired=S.remFired||{};let ch=false;
+  for(const it of remItems(1)){if(it.mode==='ongoing')continue;const k=it.p+'@'+it.t;if(now>=it.t&&now-it.t<3*6e4&&!S.remFired[k]){S.remFired[k]=1;ch=true;notifyNow(it.title,it.text,'rem-'+it.p);toast(it.title)}}
+  const ks=Object.keys(S.remFired);if(ks.length>60){ks.slice(0,ks.length-30).forEach(x=>delete S.remFired[x]);ch=true}if(ch)save()}
+setTimeout(()=>{remTimer=setInterval(remTick,30000);remTick()},4000);
+/* buka halaman dari notifikasi */
+function goRoute(r){if(!r)return;const [k,...a]=r.split(':');try{
+  if(k==='surah'){ACT.surah(a[0]);if(a[1]){S.lastAy=+a[1];save();render(true)}}
+  else if(k==='tab')ACT.tab(a[0]);
+  else if(k==='sheet'){S.tab=S.tab||'today';ACT.sheet(a.join(':'))}}catch(_){}}
+const _nr0=window.__nativeResume;
+window.__nativePerm=window.__nativeResume=function(){try{_nr0&&_nr0()}catch(_){}try{const r=NATIVE&&NATIVE.takeRoute&&NATIVE.takeRoute();if(r)goRoute(r)}catch(_){}};
+setTimeout(()=>{try{const r=NATIVE&&NATIVE.takeRoute&&NATIVE.takeRoute();if(r)goRoute(r)}catch(_){}},800);
+/* halaman pengaturan */
+function RemSheet(){const r=remS(),nv=NATIVE&&NATIVE.takeRoute;let next=[];try{next=remItems(2).filter(x=>x.mode!=='ongoing'&&x.t>Date.now()).sort((a,b)=>a.t-b.t).slice(0,4)}catch(_){}
+  return `${NATIVE&&!nv?`<div class="card warnc">${ic('spark',18)}<div><b>Perbarui APK native</b><p>Pengingat harian dan notifikasi tetap "sholat berikutnya" butuh APK versi terbaru.</p><a class="btn" style="text-decoration:none;display:inline-flex" href="${APK_URL}" target="_blank" rel="noopener">${ic('upload',16)} Unduh APK terbaru</a></div></div>`:''}
+  ${NATIVE?'':`<div class="card knote">${ic('spark',16)}<span>Di versi web, pengingat ini hanya muncul saat aplikasi terbuka. Pasang APK native agar tetap muncul walau aplikasi ditutup.</span></div>`}
+  <div class="card">${REMINFO.map(([k,i,t,d,tm])=>`<button class="tgl" data-a="remtgl" data-v="${k}"><span style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--acc);margin-top:2px;flex:none">${ic(i,20)}</span><span><b>${t}</b><small class="mute" style="display:block">${d}</small></span></span><span class="sw2 ${r[k].on?'on':''}"></span></button>${tm&&r[k].on?`<div style="display:flex;align-items:center;gap:10px;padding:0 0 10px 30px"><span class="mute">Jam</span><input type="time" value="${r[k].t}" data-in="remtime" data-k="${k}" style="padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--c2);color:inherit;font:inherit"></div>`:''}`).join('')}</div>
+  ${next.length?`<div class="card"><h3>Berikutnya</h3>${next.map(x=>`<div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)"><b style="min-width:92px">${new Date(x.t).toLocaleString('id-ID',{weekday:'short',hour:'2-digit',minute:'2-digit'})}</b><span>${esc(x.title)}</span></div>`).join('')}</div>`:''}
+  ${NATIVE?`<button class="btn" style="width:100%;margin-bottom:12px;background:var(--c2)" data-a="remtest">${ic('vol',18)} Uji notifikasi harian (5 detik)</button>`:''}`}
+queueMicrotask(()=>Object.assign(ACT,{
+  remtgl:k=>{const r=remS();r[k].on=!r[k].on;save();nativeSync(true);render(true)},
+  remtest:()=>{try{const it=remItems(1).find(x=>x.p==='ayat')||{title:'📖 Ayat hari ini',text:'Uji pengingat harian Cahaya',route:'tab:quran'};NATIVE.schedule(JSON.stringify(nativeItems().concat([{t:Date.now()+5000,p:'test-harian',mode:'notif',ch:'harian',title:it.title,text:it.text,route:it.route}]).sort((a,b)=>a.t-b.t)));toast('Notifikasi muncul dalam 5 detik. Boleh tutup aplikasi.')}catch(_){toast('Butuh APK native terbaru')}}
+}));
+
 /* ============ KIDS VIEWS ============ */
 const totalStars=()=>Object.values(S.kid.stars).reduce((a,b)=>a+b,0);
 const level=()=>Math.floor(S.kid.xp/100)+1;
@@ -4556,6 +4628,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset.in;
   if(k==='kname'){S.kid.name=e.target.value.slice(0,16);save()}
   if(k==='kamusq'){const q=e.target.value.trim().toLowerCase(),r=$('#kamres');if(r){const qa=deHarakat(q);const L=q?kamusAll().filter(w=>deHarakat(w[0]).includes(qa)||w[1].toLowerCase().replace(/[âîû']/g,c=>({'â':'a','î':'i','û':'u',"'":''})[c]).includes(q.replace(/'/g,''))||w[2].toLowerCase().includes(q)||w[3].toLowerCase().includes(q)):kamusAll().slice(0,40);r.innerHTML=L.slice(0,80).map(arWord).join('')||'<p class="mute">Tidak ditemukan.</p>'}}
   if(k==='kissearch'){const q=e.target.value.toLowerCase().trim(),r=$('#kres');if(r)r.innerHTML=q.length>1?(KISAH.filter(x=>[x.n,x.g,x.tempat,x.masa,x.k.join(' '),x.keut.join(' ')].join(' ').toLowerCase().includes(q)).map(kisahRow).join('')||'<p class="mute">Tidak ditemukan.</p>')+'<div style="height:12px"></div>':''}
+  if(k==='remtime'){const r=remS(),kk=e.target.dataset.k;if(r[kk]&&e.target.value){r[kk].t=e.target.value;save();nativeSync(true)}return}
   if(k==='dsearch'){const q=e.target.value.toLowerCase().trim(),r=$('#dres');if(r)r.innerHTML=q?(DOA2.filter(d=>d.cat!=='_'&&(d.n+' '+d.t+' '+d.l+' '+(d.g||[]).join(' ')).toLowerCase().includes(q)).map(doaCard).join('')||'<p class="mute">Tidak ditemukan.</p>'):''}
   if(k==='hsel'){S.hf[e.target.dataset.k]=e.target.value;save();render(true);return}
   if(k==='hsearch'){hquery=e.target.value;const r=$('#hres');if(hquery.trim()){if(r)r.innerHTML=hResults()}else{render(true);const i=$('#hq');if(i)i.focus()}}
