@@ -1,9 +1,8 @@
 {
-  "v": 27,
+  "v": 28,
   "date": "2026-12-10",
   "notes": [
-    "Tasbih lebih realistis: butir tersusun melengkung pada tali dan bergeser satu per satu setiap ketukan",
-    "Penanda butir yang sedang dibaca (lingkaran dan panah) beserta keterangan 'Butir ke-x dari target'",
-    "Butir pembatas lebih besar di setiap akhir putaran"
+    "Tasbih: lengkungan dibalik, punggung di atas",
+    "Keterangan 'Butir ke-x' kini tepat di bawah penanda"
   ]
 }

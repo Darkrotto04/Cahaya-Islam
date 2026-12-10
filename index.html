@@ -306,7 +306,7 @@ details summary::marker{color:var(--acc)}
 .beads{display:flex;gap:4px;justify-content:center;margin:12px 0 6px;width:130%}
 .beads i{width:44px;height:44px;border-radius:50%;flex:none;box-shadow:inset -4px -6px 10px #0006,0 6px 10px #0005}
 .beads.slide{animation:bslide .22s ease-out}
-.beads2{width:100%;margin:6px 0 2px}.beads2 svg{display:block;overflow:visible}.beads2 .bd{transition:transform .26s cubic-bezier(.3,.7,.3,1),opacity .26s}.beads2 .bdglow{fill:none;stroke:var(--heroc,var(--acc));stroke-width:3;opacity:.9}.bdlbl{font-size:13px;font-weight:700;color:var(--heroc,var(--acc));text-align:center;margin-top:2px}
+.beads2{width:100%;margin:6px 0 2px}.beads2 svg{display:block;overflow:visible}.beads2 .bd{transition:transform .26s cubic-bezier(.3,.7,.3,1),opacity .26s}.beads2 .bdglow{fill:none;stroke:var(--heroc,var(--acc));stroke-width:3;opacity:.9}.bdlbl{font-size:13px;font-weight:700;fill:var(--heroc,var(--acc))}
 @keyframes bslide{from{transform:translateX(48px)}to{transform:none}}
 .beadpick{width:46px;height:46px;border-radius:50%;box-shadow:inset -4px -6px 10px #0006;border:3px solid transparent}.beadpick.on{border-color:var(--acc)}
 .dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -1789,7 +1789,7 @@ async function delAudio(k){const[ed,s]=k.split(':');let cache=null;try{cache=awa
 /* ---- tasbih ---- */
 function tasTarget(){const v=S.tasT;if(v===undefined||v===null||v==='auto')return ZIKIR[S.tasIdx%ZIKIR.length][2];return +v}
 let bdPos=null,bdArc=null;
-function bdCurve(){if(bdArc)return bdArc;const pts=[];let L=0,px=null,py=null;for(let n=0;n<=400;n++){const x=-40+n*1.2,u=(x-200)/240,y=26+74*(1-u*u);if(px!==null)L+=Math.hypot(x-px,y-py);pts.push([x,y,L]);px=x;py=y}return bdArc={pts,L}}
+function bdCurve(){if(bdArc)return bdArc;const pts=[];let L=0,px=null,py=null;for(let n=0;n<=400;n++){const x=-40+n*1.2,u=(x-200)/240,y=112-74*(1-u*u);if(px!==null)L+=Math.hypot(x-px,y-py);pts.push([x,y,L]);px=x;py=y}return bdArc={pts,L}}
 function bdAt(sv){const {pts}=bdCurve();let lo=0,hi=pts.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(pts[m][2]<sv)lo=m;else hi=m}const a=pts[lo],b=pts[hi],f=(sv-a[2])/((b[2]-a[2])||1);return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
 function bdOff(o){const {L}=bdCurve();return L/2+o*37+(o>0?20:o<0?-4:0)}
 function bdKey(){const T=tasTarget();return T?((S.tasR||1)-1)*T+S.tasbih:S.tasbih}
@@ -1799,10 +1799,9 @@ function beadsHTML(){const b=BEADS[S.bead||0],k=bdKey();bdPos=k;const {pts}=bdCu
   const d='M'+pts.filter((_,i)=>i%8===0).map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
   let g='';for(let o=-10;o<=10;o++)if(k+o>=0||o>=0)g+=bdBead(k+o,o);
   const [mx,my]=bdAt(bdOff(0));
-  return `<div class="beads2"><svg id="beads" viewBox="0 0 400 140" width="100%" aria-hidden="true"><defs><radialGradient id="bdg" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="${b[2]}"/><stop offset=".62" stop-color="${b[1]}"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient><filter id="bdsh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-opacity=".45"/></filter></defs>
+  return `<div class="beads2"><svg id="beads" viewBox="0 0 400 136" width="100%" aria-hidden="true"><defs><radialGradient id="bdg" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="${b[2]}"/><stop offset=".62" stop-color="${b[1]}"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient><filter id="bdsh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-opacity=".45"/></filter></defs>
   <path d="${d}" fill="none" stroke="#c9b48a" stroke-width="2.2" opacity=".75"/><g id="bdg-all" filter="url(#bdsh)">${g}</g>
-  <g id="bdmark" style="transform:translate(${mx.toFixed(1)}px,${(my+36).toFixed(1)}px)"><path d="M0 -9 L8 3 L-8 3 Z" fill="var(--heroc,var(--acc))"/></g></svg>
-  <div class="bdlbl" id="bdlbl">Butir ke-${S.tasbih}${tasTarget()?' dari '+tasTarget():''}</div></div>`}
+  <g id="bdmark" style="transform:translate(${mx.toFixed(1)}px,${(my+36).toFixed(1)}px)"><path d="M0 -9 L8 3 L-8 3 Z" fill="var(--heroc,var(--acc))"/><text id="bdlbl" class="bdlbl" y="24" text-anchor="middle">Butir ke-${S.tasbih}${tasTarget()?' dari '+tasTarget():''}</text></g></svg></div>`}
 function beadsMove(){const box=document.getElementById('bdg-all');if(!box)return;const k=bdKey(),jump=bdPos===null||Math.abs(k-bdPos)>3;bdPos=k;
   const have={};box.querySelectorAll('.bd').forEach(e=>have[e.dataset.k]=e);
   const tmp=document.createElementNS('http://www.w3.org/2000/svg','g');let html='';
@@ -2941,7 +2940,7 @@ for(const [id,bab] of Object.entries(KEND)){if(KBAB[id])KBAB[id].push(bab)}
 KBAB.musa.push([`Wafatnya Nabi Musa`,[`Nabi ﷺ menceritakan bahwa malaikat maut datang kepada Musa, dan Musa menamparnya hingga matanya rusak. Malaikat itu kembali kepada Allah, lalu diperintahkan menyampaikan bahwa Musa boleh meletakkan tangannya di atas punggung seekor sapi: setiap helai bulu yang tertutup tangannya menjadi satu tahun tambahan umurnya. Musa bertanya, "Lalu apa setelah itu?" Dijawab: "Kematian." Musa pun memilih saat itu juga, dan memohon agar didekatkan ke Tanah Suci sejauh lemparan batu.`,`Musa wafat sebelum Bani Israil memasuki Tanah Suci, dan Yusya' bin Nun menggantikannya. Nabi ﷺ juga menceritakan bahwa pada malam Isra' beliau melewati Musa yang sedang sholat di dalam kuburnya, di dekat bukit pasir merah (HR. Muslim).`],[[`Musa`,`Wahai Tuhanku, lalu apa setelah itu?`,`HR. Bukhari & Muslim`],[`Allah`,`Kemudian kematian.`,`HR. Bukhari & Muslim`],[`Musa`,`Kalau begitu, sekarang saja.`,`HR. Bukhari & Muslim`],[`Nabi Muhammad ﷺ`,`Seandainya aku berada di sana, niscaya aku tunjukkan kepada kalian kuburnya di tepi jalan, di dekat bukit pasir merah.`,`HR. Bukhari & Muslim`]]]);
 
 /* ============ V14: PEMBARUAN DARI DALAM APLIKASI ============ */
-const APP_VER=27;
+const APP_VER=28;
 let UPD=null,updBusy=false;
 const updNotes=j=>{const n=j&&j.notes;return Array.isArray(n)?n.map(String):n?String(n).split(/\n|(?<=\.)\s+(?=[A-Z])/).filter(Boolean):[]};
 async function checkUpdate(manual){if(!navigator.onLine){if(manual)toast('Tidak ada internet');return null}
