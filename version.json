@@ -1,10 +1,9 @@
 {
-  "v": 20,
+  "v": 21,
   "date": "2026-12-10",
   "notes": [
-    "Halaman Hadis baru: filter dropdown Derajat · Tema · Riwayat (Bukhari, Muslim, Muttafaq 'alaih, Sunan, Malik, Ahmad, Qudsi)",
-    "Tab Ilmu Hadis: penjelasan shahih, hasan, dhaif, maudhu', jenis-jenis dhaif, mutawatir & ahad, marfu'/mauquf, cara membaca sumber hadis",
-    "Tab Tokoh: 12 imam penyusun kitab, 7 sahabat perawi terbanyak, 8 ulama kritikus & pensyarah",
-    "Kitab baru: 40 Hadis Qudsi dan 40 Hadis Ad-Dihlawi; tombol Unduh semua kitab (±35.000 hadis offline)"
+    "Tampilan seragam: semua tab (Hari ini, Sholat, Al-Qur'an, Hadis) memakai kepala halaman dengan aksen warna yang sama dengan kartu utama",
+    "Tab Sholat kini mengikuti tema yang dipilih; waktu sholat berikutnya disorot dengan warna aksen",
+    "Judul, pencarian, dan filter berada di kepala berwarna aksen; pilihan aktif ditandai warna putih"
   ]
 }
