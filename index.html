@@ -2916,8 +2916,9 @@ for(const [id,bab] of Object.entries(KEND)){if(KBAB[id])KBAB[id].push(bab)}
 KBAB.musa.push([`Wafatnya Nabi Musa`,[`Nabi ﷺ menceritakan bahwa malaikat maut datang kepada Musa, dan Musa menamparnya hingga matanya rusak. Malaikat itu kembali kepada Allah, lalu diperintahkan menyampaikan bahwa Musa boleh meletakkan tangannya di atas punggung seekor sapi: setiap helai bulu yang tertutup tangannya menjadi satu tahun tambahan umurnya. Musa bertanya, "Lalu apa setelah itu?" Dijawab: "Kematian." Musa pun memilih saat itu juga, dan memohon agar didekatkan ke Tanah Suci sejauh lemparan batu.`,`Musa wafat sebelum Bani Israil memasuki Tanah Suci, dan Yusya' bin Nun menggantikannya. Nabi ﷺ juga menceritakan bahwa pada malam Isra' beliau melewati Musa yang sedang sholat di dalam kuburnya, di dekat bukit pasir merah (HR. Muslim).`],[[`Musa`,`Wahai Tuhanku, lalu apa setelah itu?`,`HR. Bukhari & Muslim`],[`Allah`,`Kemudian kematian.`,`HR. Bukhari & Muslim`],[`Musa`,`Kalau begitu, sekarang saja.`,`HR. Bukhari & Muslim`],[`Nabi Muhammad ﷺ`,`Seandainya aku berada di sana, niscaya aku tunjukkan kepada kalian kuburnya di tepi jalan, di dekat bukit pasir merah.`,`HR. Bukhari & Muslim`]]]);
 
 /* ============ V14: PEMBARUAN DARI DALAM APLIKASI ============ */
-const APP_VER=24;
+const APP_VER=25;
 let UPD=null,updBusy=false;
+const updNotes=j=>{const n=j&&j.notes;return Array.isArray(n)?n.map(String):n?String(n).split(/\n|(?<=\.)\s+(?=[A-Z])/).filter(Boolean):[]};
 async function checkUpdate(manual){if(!navigator.onLine){if(manual)toast('Tidak ada internet');return null}
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();UPD=j;S.updChecked=Date.now();save();
     if(+j.v>APP_VER){if(!manual)showUpdBanner(j)}else if(manual===true){toast('Aplikasi sudah versi terbaru (v'+APP_VER+')')}return j}
@@ -2933,7 +2934,7 @@ function UpdSheet(){const j=UPD,has=j&&+j.v>APP_VER;
   return `<div class="card" style="text-align:center"><img src="icon-192.png" alt="" width="72" height="72" style="border-radius:18px"><h3 style="margin:8px 0 2px">Cahaya Islami</h3><p class="mute" style="margin:0">Versi terpasang: <b>v${APP_VER}</b>${j?` · Versi terbaru: <b>v${esc(String(j.v))}</b>`:''}</p>
   ${has?`<button class="btn" style="width:100%;margin-top:12px" data-a="updgo">${ic('upload',18)} Perbarui ke v${esc(String(j.v))} sekarang</button>`:`<button class="btn" style="width:100%;margin-top:12px;background:var(--c2)" data-a="updcheck">${ic('search',18)} Periksa pembaruan</button>`}
   <p class="mute" id="updinfo" style="margin:8px 0 0;font-size:12.5px">${S.updChecked?'Terakhir diperiksa: '+new Date(S.updChecked).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'Belum pernah diperiksa'}</p></div>
-  ${j&&j.notes&&j.notes.length?`<div class="card"><h3>Yang baru di v${esc(String(j.v))}</h3>${stepList(j.notes)}</div>`:''}
+  ${updNotes(j).length?`<div class="card"><h3>Yang baru di v${esc(String(j.v))}</h3>${stepList(updNotes(j))}</div>`:''}
   <button class="tgl" data-a="updauto"><span>Periksa otomatis saat aplikasi dibuka</span><span class="sw2 ${S.updAuto!==false?'on':''}"></span></button>
   <div class="card knote">${ic('spark',16)}<span>Pembaruan dipasang langsung di aplikasi tanpa instal ulang APK. Data, bookmark, profil anak, dan audio yang sudah diunduh tetap aman.</span></div>`}
 
@@ -3901,12 +3902,20 @@ async function askNotif(){const st=notifState();if(st==='granted'){showDlg({icon
   else showDlg({icon:'spark',title:'Belum diizinkan',body:'<p>Permintaan izin ditutup tanpa jawaban. Ketuk lagi tombol Izinkan notifikasi untuk mencoba.</p>',buttons:[{t:'OK',primary:true}]})}
 /* konfirmasi update */
 function confirmUpdate(j){j=j||UPD;if(!j)return;const b=document.getElementById('updbar');if(b)b.remove();
-  showDlg({icon:'upload',title:`Pembaruan v${esc(String(j.v))} tersedia`,body:`<p>Versi terpasang: <b>v${APP_VER}</b> → versi baru: <b>v${esc(String(j.v))}</b>${j.date?` (${esc(j.date)})`:''}</p>${j.notes&&j.notes.length?`<ul>${j.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}<p class="mute">Aplikasi akan dimuat ulang sebentar. Data, bookmark, profil anak, dan audio offline tetap aman.</p>`,
+  showDlg({icon:'upload',title:`Pembaruan v${esc(String(j.v))} tersedia`,body:`<p>Versi terpasang: <b>v${APP_VER}</b> → versi baru: <b>v${esc(String(j.v))}</b>${j.date?` (${esc(j.date)})`:''}</p>${updNotes(j).length?`<ul>${updNotes(j).map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}<p class="mute">Aplikasi akan dimuat ulang sebentar. Data, bookmark, profil anak, dan audio offline tetap aman.</p>`,
     buttons:[{t:'Nanti'},{t:'Perbarui sekarang',primary:true,fn:applyUpdate2}]})}
-async function applyUpdate2(){const o=showDlg({icon:'upload',title:'Memasang pembaruan…',body:'<div class="spin"></div><p class="mute">Jangan tutup aplikasi.</p>',buttons:[]});o.querySelector('.ovbtns').remove();
-  try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg){await reg.update().catch(()=>{});if(reg.waiting)reg.waiting.postMessage('skip')}
-    const ks=await caches.keys();await Promise.all(ks.filter(k=>!/audio|adzan/.test(k)).map(k=>caches.delete(k)))}catch(_){}
-  S.updDone=UPD&&UPD.v;save();setTimeout(()=>location.reload(),900)}
+async function applyUpdate2(){if(updBusy)return;updBusy=true;const to=UPD&&UPD.v;
+  const st=[`Mengunduh v${esc(String(to||''))}`,'Membersihkan file versi lama','Memasang & memuat ulang'];
+  const o=showDlg({icon:'upload',title:`Memperbarui ke v${esc(String(to||''))}…`,body:`<ol class="updsteps" style="text-align:left;list-style:none;padding:0;margin:0 0 6px">${st.map((t,i)=>`<li id="us${i}" style="display:flex;gap:10px;align-items:center;padding:6px 0;opacity:.45"><span style="width:22px;text-align:center">○</span>${t}</li>`).join('')}</ol><div style="height:8px;border-radius:5px;background:rgba(127,127,127,.25);overflow:hidden"><i id="usbar" style="display:block;height:100%;width:4%;background:#5aa37c;transition:width .4s"></i></div><p class="mute" style="margin:8px 0 0">Jangan tutup aplikasi.</p>`,buttons:[]});o.querySelector('.ovbtns').remove();
+  const step=(i,pct)=>{for(let k=0;k<st.length;k++){const li=document.getElementById('us'+k);if(!li)continue;li.style.opacity=k<=i?1:.45;li.firstChild.textContent=k<i?'✓':k===i?'…':'○'}const b=document.getElementById('usbar');if(b)b.style.width=pct+'%'};
+  try{step(0,15);
+    await fetch('index.html?t='+Date.now(),{cache:'reload'}).catch(()=>{});
+    const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
+    if(reg){await reg.update().catch(()=>{});for(let t=0;t<20&&reg.installing;t++)await new Promise(r=>setTimeout(r,250))}
+    step(1,60);const ks=await caches.keys();await Promise.all(ks.filter(k=>!/audio|adzan/.test(k)).map(k=>caches.delete(k)));
+    if(reg&&reg.waiting)reg.waiting.postMessage('skip');
+    step(2,95)}catch(_){}
+  S.updDone=to;S.updFrom=APP_VER;save();setTimeout(()=>{const b=document.getElementById('usbar');if(b)b.style.width='100%';location.replace(location.pathname+'?v='+(to||Date.now()))},700)}
 async function checkUpdate2(){const o=showDlg({icon:'search',title:'Memeriksa pembaruan…',body:'<div class="spin"></div>',buttons:[]});o.querySelector('.ovbtns').remove();
   const j=await checkUpdate('quiet');o.remove();
   if(!j){showDlg({icon:'x',title:'Gagal memeriksa',body:`<p>${navigator.onLine?'Server tidak dapat dihubungi. Coba lagi nanti.':'Tidak ada koneksi internet.'}</p>`,buttons:[{t:'OK',primary:true}]});return}
@@ -4410,7 +4419,9 @@ document.addEventListener('input',e=>{const k=e.target.dataset.in;
     const nis=85*g;r.innerHTML=s>=nis?`<b style="font-size:24px">${f(s*.025)}</b><p class="mute" style="margin:4px 0 0">Zakat yang perlu dikeluarkan (2,5%). Nisab: ${f(nis)}</p>`:`<b>Belum wajib zakat</b><p class="mute" style="margin:4px 0 0">Harta belum mencapai nisab ${f(nis)}. Tetap bisa bersedekah.</p>`}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.in==='gate')ACT.gateok();if(e.key==='Escape'&&!('CloseWatcher' in window)){if(gate)ACT.gatex();else if(sheet)ACT.close()}});
 setInterval(()=>{let stale=false;document.querySelectorAll('[data-cd]').forEach(el=>{const ms=+el.dataset.cd-Date.now();if(ms<=0)stale=true;else el.textContent=cdf(ms)});if(stale&&!sheet&&!G)render(true)},1000);
-linkKids();loadLang();alStart();if(window.CahayaNative)setTimeout(()=>nativeSync(true),1500);if(S.updDone&&+S.updDone<=APP_VER){setTimeout(()=>toast('Berhasil diperbarui ke v'+APP_VER),900);S.updDone=0;save()}if(S.updAuto!==false)setTimeout(()=>checkUpdate(false),4000);
+linkKids();loadLang();alStart();if(window.CahayaNative)setTimeout(()=>nativeSync(true),1500);if(S.updDone){const fr=S.updFrom,ok=+S.updDone<=APP_VER;S.updDone=0;S.updFrom=0;save();
+  setTimeout(()=>ok?showDlg({icon:'check',title:'Pembaruan berhasil',body:`<p>${fr?`v${fr} → `:''}<b>v${APP_VER}</b> sudah terpasang.</p>`,buttons:[{t:'OK',primary:true,fn:()=>checkUpdate(false)}]}):showDlg({icon:'x',title:'Pembaruan belum terpasang',body:'<p>Versi baru belum termuat. Tutup aplikasi lalu buka lagi, atau ketuk Coba lagi.</p>',buttons:[{t:'Nanti'},{t:'Coba lagi',primary:true,fn:checkUpdate2}]}),900);
+  if(history.replaceState&&location.search)try{history.replaceState(history.state,'',location.pathname)}catch(_){}}if(S.updAuto!==false)setTimeout(()=>checkUpdate(false),4000);
 if('speechSynthesis' in window){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}}
 render();
 Promise.all(EDS.filter(e=>e.src!=='base').map(e=>idb('readonly',s=>s.get('ed-'+e.id)).then(d=>{if(Array.isArray(d)&&d.length===114)EDATA[e.id]=d}).catch(()=>{}))).then(()=>{if(Object.keys(EDATA).length)render(true)});
