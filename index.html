@@ -1755,7 +1755,8 @@ function playerBar(){if(!P.s)return '<div id="pbar"></div>';const q=QARI.find(x=
   return `<div id="pbar" class="pbar"><button class="ibtn" data-a="aprev" aria-label="Ayat sebelumnya">${ic('left',22)}</button><button class="pbtn" data-a="atog" aria-label="${P.playing?'Jeda':'Putar'}">${P.playing?'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>':ic('play',24,1)}</button><button class="ibtn" data-a="anext" aria-label="Ayat berikutnya">${ic('right',22)}</button>
   <button class="pinfo" data-a="sheet" data-v="qaudio"><b>${esc(SLAT[P.s-1].n)} ${P.s}:${P.a}</b><small>${esc(q[1])}</small></button><button class="pchip" data-a="arep">${(S.arep||1)}×</button><button class="pchip" data-a="arate">${S.arate||1}x</button></div>`}
 const AUC='cahaya-audio';
-function dlUI(txt,pct){const el=$('#dlprog');if(el){el.hidden=!txt;const t=el.querySelector('span'),b=el.querySelector('i');if(t)t.textContent=txt||'';if(b)b.style.width=(pct||0)+'%'}}
+let auMany=null;
+function dlUI(txt,pct){if(txt&&auMany)txt=`Surat ${auMany.i}/${auMany.n} · `+txt;const el=$('#dlprog');if(el){el.hidden=!txt;const t=el.querySelector('span'),b=el.querySelector('i');if(t)t.textContent=txt||'';if(b)b.style.width=(pct||0)+'%'}}
 async function auSaveOne(ed,s,a,url,cache){const key=`au-${ed}-${s}-${a}`;
   if(await cache.match(url))return 'c';let has=null;try{has=await idb('readonly',st=>st.getKey(key))}catch(_){}if(has)return 'i';
   let r=null;try{r=await fetch(url,{mode:'cors'});if(!r.ok)throw new Error('HTTP '+r.status);const b=await r.blob();await idb('readwrite',st=>st.put(b,key));return 'i'}
@@ -1772,7 +1773,16 @@ async function dlAudio(s,quiet){const ed=S.qari||'ar.alafasy',k=ed+':'+s;if(auBu
     S.audl[k]=1;save();if(!quiet)toast(`Audio ${nm} tersimpan offline`);return true}
   catch(e){toast('Gagal mengunduh audio. Periksa koneksi lalu coba lagi.');return false}
   finally{delete auBusy[k];dlUI('');if(sheet==='qaudio')render(true)}}
-async function dlAudioMany(list){let ok=0;for(const s of list){if(await dlAudio(s,true))ok++}toast(`${ok}/${list.length} surat tersimpan offline`)}
+async function dlAudioMany(list){if(auMany){toast('Unduhan sedang berjalan');return}
+  const ed=S.qari||'ar.alafasy',todo=list.filter(s=>!S.audl[ed+':'+s]);if(!todo.length){toast('Semua surat ini sudah tersimpan');return}
+  auMany={i:0,n:todo.length,stop:false};let ok=0;if(sheet==='qaudio')render(true);
+  try{try{navigator.wakeLock&&(auMany.wl=await navigator.wakeLock.request('screen'))}catch(_){}
+    for(const s of todo){if(auMany.stop)break;auMany.i++;if(await dlAudio(s,true))ok++;else if(!navigator.onLine)break}}
+  finally{const st=auMany.stop;try{auMany.wl&&auMany.wl.release()}catch(_){}auMany=null;
+    toast(st?`Dihentikan. ${ok} surat tersimpan, sisanya bisa dilanjutkan nanti`:`${ok}/${todo.length} surat tersimpan offline`);if(sheet==='qaudio')render(true)}}
+function dlAllAsk(){const ed=S.qari||'ar.alafasy',left=[...Array(114)].map((_,i)=>i+1).filter(s=>!S.audl[ed+':'+s]).length;
+  showDlg({icon:'upload',title:'Unduh semua 114 surat?',body:`<p>${left} surat belum tersimpan untuk qari ini. Ukuran total sekitar <b>1–1,5 GB</b> dan bisa memakan waktu lama.</p><ul><li>Pakai <b>Wi-Fi</b> agar kuota tidak habis.</li><li>Biarkan layar menyala dan aplikasi terbuka.</li><li>Jika terputus, ketuk lagi untuk melanjutkan. Surat yang sudah tersimpan dilewati.</li></ul>`,
+  buttons:[{t:'Batal'},{t:'Unduh semua',primary:true,fn:()=>dlAudioMany([...Array(114)].map((_,i)=>i+1))}]})}
 async function delAudio(k){const[ed,s]=k.split(':');let cache=null;try{cache=await caches.open(AUC)}catch(_){}let l=null;try{l=await auList(ed,+s)}catch(_){}
   for(let a=1;a<=SLAT[s-1].c;a++){try{await idb('readwrite',st=>st.delete(`au-${ed}-${s}-${a}`))}catch(_){}if(cache&&l)try{await cache.delete(l[a-1])}catch(_){}}delete S.audl[k];save();toast('Audio dihapus dari HP');render(true)}
 /* ---- tasbih ---- */
@@ -1837,7 +1847,10 @@ function Sheet7(){
       <div class="card" style="margin:0 0 12px"><h3>Unduh untuk offline</h3><p class="mute" style="margin:0 0 10px">Qari: ${esc((QARI.find(q=>q[0]===cur)||QARI[0])[1])}</p>
       <div id="dlprog" class="dlprog" hidden><span></span><b><i></i></b></div><button id="dlbtn" class="btn" style="width:100%;margin-bottom:8px" data-a="audl" data-v="${s}">${auBusy[k]?'Mengunduh…':S.audl[k]?'✓ '+esc(SLAT[s-1].n)+' tersimpan':`${ic('upload',16)} Unduh audio ${esc(SLAT[s-1].n)}`}</button>
       ${(()=>{const got=juz30.filter(n=>S.audl[cur+':'+n]).length;return got>=37?`<div style="display:flex;gap:8px;align-items:center;color:#2e8b57;font-weight:700;padding:10px 2px">${ic('check',18)} Juz 30 lengkap tersimpan (37/37 surat)</div>`:`<button class="btn" style="width:100%;background:var(--c2)" data-a="audlmany" data-v="${juz30.join(',')}">${ic('upload',16)} Unduh Juz 30 (${got?got+'/37 tersimpan, lanjutkan':'37 surat'})</button>`})()}
-      ${dl.length?`<h3 style="margin:14px 0 4px">Tersimpan di HP · ${dl.length} surat</h3><p class="mute" style="margin:0 0 6px;font-size:13px">Surat lain tetap bisa diputar online, atau unduh dari halaman suratnya.</p>${dl.map(x=>{const[e,ss]=x.split(':');return `<div class="lrow"><span class="t"><b style="font-size:16px;font-family:inherit;font-weight:700">${esc(SLAT[ss-1].n)}</b><small>${esc((QARI.find(q=>q[0]===e)||[0,e])[1])}</small></span><button class="link" data-a="audel" data-v="${x}">Hapus</button></div>`}).join('')}`:''}</div>
+      ${(()=>{const all=[...Array(114)].map((_,i)=>i+1),got=all.filter(n=>S.audl[cur+':'+n]).length;
+        if(auMany)return `<button class="btn" style="width:100%;margin-top:8px;background:#b5483a" data-a="audlstop">Hentikan unduhan (${auMany.i}/${auMany.n})</button>`;
+        return got>=114?`<div style="display:flex;gap:8px;align-items:center;color:#2e8b57;font-weight:700;padding:10px 2px">${ic('check',18)} Semua 114 surat tersimpan (30 juz)</div>`:`<button class="btn" style="width:100%;margin-top:8px" data-a="audlall">${ic('upload',16)} Unduh semua 30 juz (${got}/114 surat)</button>`})()}
+      ${dl.length?`<h3 style="margin:14px 0 4px">Tersimpan di HP · ${dl.length} surat</h3><p class="mute" style="margin:0 0 6px;font-size:13px">Surat yang belum diunduh tetap bisa diputar online.</p>${dl.map(x=>{const[e,ss]=x.split(':');return `<div class="lrow"><span class="t"><b style="font-size:16px;font-family:inherit;font-weight:700">${esc(SLAT[ss-1].n)}</b><small>${esc((QARI.find(q=>q[0]===e)||[0,e])[1])}</small></span><button class="link" data-a="audel" data-v="${x}">Hapus</button></div>`}).join('')}`:''}</div>
       <h3 style="margin:6px 0">Pilih qari & gaya bacaan</h3>${['Murattal','Mujawwad','Terjemahan'].map(g=>`<div class="sgrp">${g==='Murattal'?'Murattal (tartil, tempo sedang)':g==='Mujawwad'?'Mujawwad (berirama, lebih lambat)':'Dengan terjemahan'}</div>${QARI.filter(q=>q[2]===g).map(q=>`<button class="tgl" data-a="qariset" data-v="${q[0]}"><span>${esc(q[1])}</span><span class="sw2 ${cur===q[0]?'on':''}"></span></button>`).join('')}`).join('')}
       <p class="mute">Audio per ayat dari CDN Islamic Network. Tanpa unduhan, audio butuh internet. Unduhan berjalan di latar; jangan tutup aplikasi sampai selesai.</p>`)}
   if(sheet==='doa'){const tab=S.doatab||'kat';
@@ -2903,7 +2916,7 @@ for(const [id,bab] of Object.entries(KEND)){if(KBAB[id])KBAB[id].push(bab)}
 KBAB.musa.push([`Wafatnya Nabi Musa`,[`Nabi ﷺ menceritakan bahwa malaikat maut datang kepada Musa, dan Musa menamparnya hingga matanya rusak. Malaikat itu kembali kepada Allah, lalu diperintahkan menyampaikan bahwa Musa boleh meletakkan tangannya di atas punggung seekor sapi: setiap helai bulu yang tertutup tangannya menjadi satu tahun tambahan umurnya. Musa bertanya, "Lalu apa setelah itu?" Dijawab: "Kematian." Musa pun memilih saat itu juga, dan memohon agar didekatkan ke Tanah Suci sejauh lemparan batu.`,`Musa wafat sebelum Bani Israil memasuki Tanah Suci, dan Yusya' bin Nun menggantikannya. Nabi ﷺ juga menceritakan bahwa pada malam Isra' beliau melewati Musa yang sedang sholat di dalam kuburnya, di dekat bukit pasir merah (HR. Muslim).`],[[`Musa`,`Wahai Tuhanku, lalu apa setelah itu?`,`HR. Bukhari & Muslim`],[`Allah`,`Kemudian kematian.`,`HR. Bukhari & Muslim`],[`Musa`,`Kalau begitu, sekarang saja.`,`HR. Bukhari & Muslim`],[`Nabi Muhammad ﷺ`,`Seandainya aku berada di sana, niscaya aku tunjukkan kepada kalian kuburnya di tepi jalan, di dekat bukit pasir merah.`,`HR. Bukhari & Muslim`]]]);
 
 /* ============ V14: PEMBARUAN DARI DALAM APLIKASI ============ */
-const APP_VER=23;
+const APP_VER=24;
 let UPD=null,updBusy=false;
 async function checkUpdate(manual){if(!navigator.onLine){if(manual)toast('Tidak ada internet');return null}
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();UPD=j;S.updChecked=Date.now();save();
@@ -4352,7 +4365,7 @@ const ACT={
  aprev:()=>{if(!P.s)return;if(P.a>1)playAyah(P.s,P.a-1);else if(P.s>1)playAyah(P.s-1,SLAT[P.s-2].c)},anext:()=>{if(!P.s)return;if(P.a<SLAT[P.s-1].c)playAyah(P.s,P.a+1);else if(P.s<114)playAyah(P.s+1,1)},
  arep:()=>{const o=[1,2,3,5,10];S.arep=o[(o.indexOf(S.arep||1)+1)%o.length];save();markPlaying()},arate:()=>{const o=[.75,1,1.25,1.5];S.arate=o[(o.indexOf(S.arate||1)+1)%o.length];if(AU)AU.playbackRate=S.arate;save();markPlaying()},
  aset:v=>{S[v]=v==='acont'?S.acont===false:!S[v];save();render(true)},arepset:v=>{S.arep=+v;save();render(true)},arateset:v=>{S.arate=+v;if(AU)AU.playbackRate=S.arate;save();render(true)},
- qariset:v=>{S.qari=v;save();render(true);if(P.s&&P.playing)playAyah(P.s,P.a)},audl:v=>{dlAudio(+v)},audlmany:v=>{dlAudioMany(v.split(',').map(Number))},audel:v=>{delAudio(v)},
+ qariset:v=>{S.qari=v;save();render(true);if(P.s&&P.playing)playAyah(P.s,P.a)},audl:v=>{dlAudio(+v)},audlmany:v=>{dlAudioMany(v.split(',').map(Number))},audlall:()=>dlAllAsk(),audlstop:()=>{if(auMany){auMany.stop=true;toast('Menghentikan setelah surat ini selesai…')}},audel:v=>{delAudio(v)},
  kbjump:v=>{const el=document.getElementById('kb-'+v);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},kbsay:v=>{const[id,j]=v.split('|');const b=KBAB[id]&&KBAB[id][+j];if(!b)return;speak([b[0]].concat(b[1],(b[2]||[]).map(d=>d[0]+' berkata: '+d[1])).join('. '),'id-ID')},
  ksgo:v=>{sheet='ks:'+v;resetR=true;render(true)},hjtab:v=>{S.hjtab=v;save();resetR=true;render(true)},hjcity:v=>{S.hjcity=v;save();render(true)},hjgo:v=>{S.hjtab=v;save();ACT.sheet('haji')},
  doatab:v=>{S.doatab=v;save();render(true)},doafav:v=>{const i=S.doaFav.indexOf(v);if(i>=0)S.doaFav.splice(i,1);else{S.doaFav.push(v);toast('Disimpan ke Doa saya')}save();render(true)},cstyle:v=>{S.cstyle=v;save();render(true)},
