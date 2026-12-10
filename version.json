@@ -1,11 +1,9 @@
 {
-  "v": 26,
+  "v": 27,
   "date": "2026-12-10",
   "notes": [
-    "Doa Haji & Umrah jadi 30 kartu, urut sesuai perjalanan: ihram, tawaf, sa'i, tahallul, Arafah sampai Madinah",
-    "Panduan langkah tawaf 7 putaran, sa'i 7 kali, hari-hari haji, dan amalan di Arafah",
-    "Doa baru: Multazam, isytirath, niat qiran, menyembelih hadyu, tahallul",
-    "Kategori doa lain ditambah: total 112 doa dengan sumber Al-Qur'an dan hadis",
-    "Perbaikan: kartu 'Semua doa' yang sebelumnya kosong putih"
+    "Tasbih lebih realistis: butir tersusun melengkung pada tali dan bergeser satu per satu setiap ketukan",
+    "Penanda butir yang sedang dibaca (lingkaran dan panah) beserta keterangan 'Butir ke-x dari target'",
+    "Butir pembatas lebih besar di setiap akhir putaran"
   ]
 }
