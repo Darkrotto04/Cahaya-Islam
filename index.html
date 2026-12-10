@@ -1856,9 +1856,9 @@ function Sheet7(){
   if(sheet==='doa'){const tab=S.doatab||'kat';
     return wrap(tl('Doa-doa'),`<label class="qsearch">${ic('search',20)}<input id="dq" data-in="dsearch" placeholder="Cari doa" aria-label="Cari doa"></label>
       <div class="seg" style="margin-bottom:12px"><button class="${tab==='kat'?'on':''}" data-a="doatab" data-v="kat">Kategori</button><button class="${tab==='saya'?'on':''}" data-a="doatab" data-v="saya">Doa saya (${S.doaFav.length})</button></div>
-      <div id="dres">${tab==='kat'?`<div class="dgrid"><button class="dcat" data-a="sheet" data-v="doacat:all" style="background:var(--card)"><b>Semua</b><small>${DOA2.length} doa</small><span>${ic('hands',40)}</span></button>${DOACAT.map(([k,n,i,c])=>`<button class="dcat" data-a="sheet" data-v="doacat:${k}" style="background:${c}"><b>${n}</b><small>${DOA2.filter(d=>d.cat===k).length} doa</small><span>${ic(i,40)}</span></button>`).join('')}</div>`
+      <div id="dres">${tab==='kat'?`<div class="dgrid"><button class="dcat" data-a="sheet" data-v="doacat:all" style="background:var(--herog,#3a5a8a)"><b>Semua doa</b><small>${DOA2.filter(d=>d.cat!=='_').length} doa</small><span>${ic('hands',40)}</span></button>${DOACAT.map(([k,n,i,c])=>`<button class="dcat" data-a="sheet" data-v="doacat:${k}" style="background:${c}"><b>${n}</b><small>${DOA2.filter(d=>d.cat===k).length} doa</small><span>${ic(i,40)}</span></button>`).join('')}</div>`
         :(S.doaFav.length?DOA2.filter(d=>S.doaFav.includes(d.id)).map(doaCard).join(''):'<p class="mute">Ketuk ikon penanda pada doa untuk menyimpannya di sini.</p>')}</div>`)}
-  if(sheet.startsWith('doacat:')){const k=sheet.split(':')[1],c=DOACAT.find(x=>x[0]===k);return wrap(c?c[1]:'Semua doa',(k==='all'?DOA2:DOA2.filter(d=>d.cat===k)).map(doaCard).join(''))}
+  if(sheet.startsWith('doacat:')){const k=sheet.split(':')[1],c=DOACAT.find(x=>x[0]===k);return wrap(c?c[1]:'Semua doa',(k==='haji'?`<div class="card knote" style="margin:0 0 12px">${ic('map',16)}<span>Urut sesuai perjalanan umrah dan haji. Kartu "Panduan" berisi langkah-langkah; kartu lain berisi lafaz doa beserta sumbernya.</span></div>`:'')+(k==='all'?DOA2.filter(d=>d.cat!=='_'):DOA2.filter(d=>d.cat===k)).map((d,i,a)=>(k==='haji'&&d.grp&&(!i||a[i-1].grp!==d.grp)?`<h3 style="margin:18px 2px 10px;color:var(--heroc,var(--acc))">${esc(d.grp)}</h3>`:'')+doaCard(d)).join(''))}
   if(sheet==='tasbih'){const z=ZIKIR[S.tasIdx%ZIKIR.length],T=tasTarget();
     return `<div class="sheet">${hdr(tl('Tasbih'),`<button class="ibtn" data-a="tasreset" aria-label="Ulang dari nol">${ic('redo',22)}</button><button class="ibtn" data-a="tassnd" aria-label="Suara">${ic(S.tasSnd===false?'volx':'vol',22)}</button>`)}<div class="scr" id="rscr">
     <button class="tasarea" data-a="tas" aria-label="Hitung"><span class="mute">Putaran <b id="tr">${S.tasR||1}</b> · target ${T||'bebas'}</span><span class="tcount" id="tc">${String(S.tasbih).padStart(2,'0')}</span><span class="ar" style="font-size:30px;font-family:Amiri,serif;line-height:1.6">${z[1]}</span><b>${z[0]}</b>${beadsHTML()}<span class="mute" style="font-size:13px">Ketuk di mana saja pada area ini untuk menghitung</span></button>
@@ -1868,7 +1868,7 @@ function Sheet7(){
   return '';
 }
 function doaCard(d){const f=S.doaFav.includes(d.id);return `<div class="card" style="margin:0 0 12px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><h3 style="margin:0">${esc(d.n)}</h3><button class="ibtn" data-a="doafav" data-v="${d.id}" aria-label="Simpan" style="color:${f?'#ffc857':'var(--mute)'}">${ic('bookmark',20,f)}</button></div>
-  <div class="ar" style="font-size:24px;line-height:2;text-align:right;font-family:Amiri,serif;margin-top:6px">${d.ar}</div><p style="margin:6px 0 0;color:var(--acc);font-style:italic">${esc(d.l)}</p><p style="margin:6px 0 0;color:var(--sub)">${esc(d.t)}</p><small class="mute">${esc(d.src)}</small></div>`}
+  ${d.g?`<ol style="margin:8px 0 6px;padding-left:20px;color:var(--sub);line-height:1.55">${d.g.map(x=>`<li style="margin:0 0 6px">${esc(x)}</li>`).join('')}</ol>`:''}${d.ar?`<div class="ar" style="font-size:24px;line-height:2;text-align:right;font-family:Amiri,serif;margin-top:6px">${d.ar}</div>`:''}${d.l?`<p style="margin:6px 0 0;color:var(--acc);font-style:italic">${esc(d.l)}</p>`:''}${d.t?`<p style="margin:6px 0 0;color:var(--sub)">${esc(d.t)}</p>`:''}<small class="mute">${esc(d.src)}</small></div>`}
 
 /* ============ V8 DATA: KISAH & HAJI ============ */
 const KCATS=[['nabi','25 Nabi & Rasul','Disebut namanya dalam Al-Qur\'an','#2f7d5b','book','Mukjizat & keutamaan'],
@@ -2916,7 +2916,7 @@ for(const [id,bab] of Object.entries(KEND)){if(KBAB[id])KBAB[id].push(bab)}
 KBAB.musa.push([`Wafatnya Nabi Musa`,[`Nabi ﷺ menceritakan bahwa malaikat maut datang kepada Musa, dan Musa menamparnya hingga matanya rusak. Malaikat itu kembali kepada Allah, lalu diperintahkan menyampaikan bahwa Musa boleh meletakkan tangannya di atas punggung seekor sapi: setiap helai bulu yang tertutup tangannya menjadi satu tahun tambahan umurnya. Musa bertanya, "Lalu apa setelah itu?" Dijawab: "Kematian." Musa pun memilih saat itu juga, dan memohon agar didekatkan ke Tanah Suci sejauh lemparan batu.`,`Musa wafat sebelum Bani Israil memasuki Tanah Suci, dan Yusya' bin Nun menggantikannya. Nabi ﷺ juga menceritakan bahwa pada malam Isra' beliau melewati Musa yang sedang sholat di dalam kuburnya, di dekat bukit pasir merah (HR. Muslim).`],[[`Musa`,`Wahai Tuhanku, lalu apa setelah itu?`,`HR. Bukhari & Muslim`],[`Allah`,`Kemudian kematian.`,`HR. Bukhari & Muslim`],[`Musa`,`Kalau begitu, sekarang saja.`,`HR. Bukhari & Muslim`],[`Nabi Muhammad ﷺ`,`Seandainya aku berada di sana, niscaya aku tunjukkan kepada kalian kuburnya di tepi jalan, di dekat bukit pasir merah.`,`HR. Bukhari & Muslim`]]]);
 
 /* ============ V14: PEMBARUAN DARI DALAM APLIKASI ============ */
-const APP_VER=25;
+const APP_VER=26;
 let UPD=null,updBusy=false;
 const updNotes=j=>{const n=j&&j.notes;return Array.isArray(n)?n.map(String):n?String(n).split(/\n|(?<=\.)\s+(?=[A-Z])/).filter(Boolean):[]};
 async function checkUpdate(manual){if(!navigator.onLine){if(manual)toast('Tidak ada internet');return null}
@@ -4056,6 +4056,129 @@ async function hDlAll(){const miss=HKITAB.filter(k=>!S.hdl[k.id]);if(!miss.lengt
   let i=0;for(const k of miss){i++;const p=document.getElementById('hdlp');if(p)p.textContent=`${i}/${miss.length}: ${k.n}`;await dlKitab(k.id)}
   o.remove();const n=HKITAB.reduce((s,k)=>s+(+S.hdl[k.id]||0),0);showDlg({icon:'check',title:'Perpustakaan lengkap',body:`<p><b>${n.toLocaleString('id-ID')}</b> hadis kini tersimpan dan bisa dicari offline.</p>`,buttons:[{t:'OK',primary:true}]});render(true)}
 
+/* ============ V26: DOA DIPERLUAS + PANDUAN DOA HAJI & UMRAH ============ */
+(function(){
+  const H=n=>HDOA.find(x=>x[0]===n);
+  const fromH=(n,g)=>{const x=H(n);return x?{n:x[0],ar:x[1],l:x[2],t:x[3],src:x[4],grp:g}:null};
+  /* sembunyikan 2 doa haji lama (diganti versi panduan); favorit lama tetap bisa dibuka */
+  DOA2.forEach(d=>{if(d.cat==='haji')d.cat='_'});
+  const G1='1. Berangkat & ihram di miqat',G2='2. Tiba di Masjidil Haram',G3='3. Tawaf 7 putaran',G4="4. Sa'i 7 kali",G5='5. Tahallul (selesai umrah)',G6='6. Puncak haji (8–13 Zulhijah)',G7='7. Madinah & pulang';
+  const HJ=[
+    fromH('Doa safar (berangkat)',G1),
+    fromH('Niat ihram umrah',G1),
+    fromH('Niat ihram haji',G1),
+    {grp:G1,n:'Niat haji qiran (umrah dan haji sekaligus)',ar:'لَبَّيْكَ عُمْرَةً وَحَجًّا',l:"Labbaika 'umratan wa hajjan",t:'Aku penuhi panggilan-Mu untuk umrah dan haji.',src:"HR. Muslim (hadis Anas). Haji tamattu': niat umrah dulu di miqat, lalu niat haji pada 8 Zulhijah dari penginapan."},
+    {grp:G1,n:'Syarat bila khawatir terhalang (isytirath)',ar:'اللّٰهُمَّ مَحِلِّي حَيْثُ حَبَسْتَنِي',l:'Allâhumma mahillî haitsu habastanî',t:'Ya Allah, tempat tahallulku adalah di mana Engkau menahanku.',src:"HR. Bukhari & Muslim (kisah Dhuba'ah). Diucapkan setelah niat oleh yang khawatir sakit atau terhalang, sehingga boleh tahallul tanpa dam."},
+    fromH('Talbiyah',G1),
+    fromH('Masuk Masjidil Haram / Masjid Nabawi',G2),
+    fromH("Saat melihat Ka'bah",G2),
+    {grp:G3,n:'Panduan tawaf 7 putaran',g:[
+      'Suci dari hadas. Laki-laki ber-idhthiba\' (kain ihram di bawah ketiak kanan, bahu kanan terbuka) pada tawaf umrah/qudum.',
+      'Mulai dari garis sejajar Hajar Aswad. Ka\'bah di sebelah kiri.',
+      'Setiap putaran, saat sejajar Hajar Aswad: cium/usap jika mudah, atau cukup berisyarat dengan tangan kanan sambil membaca "Allâhu akbar". Jangan berdesakan.',
+      'Putaran 1–3: laki-laki ber-ramal (jalan cepat dengan langkah pendek). Putaran 4–7: jalan biasa.',
+      'Sepanjang putaran: dzikir, doa dengan bahasa sendiri, atau membaca Al-Qur\'an. Doa per putaran di buku manasik adalah susunan ulama, boleh dibaca tetapi bukan lafaz dari Nabi ﷺ.',
+      'Rukun Yamani diusap jika mudah (tanpa dicium/takbir). Antara Rukun Yamani dan Hajar Aswad baca "Rabbanâ âtinâ…".',
+      'Ragu jumlah putaran? Ambil hitungan yang lebih sedikit.',
+      'Setelah 7 putaran: tutup bahu kanan, sholat 2 rakaat di belakang Maqam Ibrahim, minum Zamzam, lalu menuju Shafa.'],src:"HR. Muslim (hadis Jabir tentang haji Nabi ﷺ), HR. Bukhari, HR. Abu Dawud (idhthiba')."},
+    fromH('Memulai tawaf (menghadap Hajar Aswad)',G3),
+    fromH('Antara Rukun Yamani dan Hajar Aswad',G3),
+    {grp:G3,n:"Di Multazam (antara Hajar Aswad dan pintu Ka'bah)",ar:'اللّٰهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ',l:"Allâhumma innî as'alukal-'afwa wal-'âfiyata fid-dunyâ wal-âkhirah",t:'Ya Allah, aku memohon ampunan dan keselamatan di dunia dan akhirat.',src:'Doa umum (HR. Abu Dawud & Ibnu Majah). Berdoa sambil menempelkan dada di Multazam diriwayatkan dari sebagian sahabat (HR. Abu Dawud, sanadnya diperselisihkan). Tidak ada lafaz khusus; jangan memaksakan diri saat padat.'},
+    fromH('Di Maqam Ibrahim setelah tawaf',G3),
+    fromH('Minum air Zamzam',G3),
+    {grp:G4,n:"Panduan sa'i 7 kali",g:[
+      'Mulai di Shafa, berakhir di Marwah. Shafa → Marwah = 1 kali, Marwah → Shafa = 2 kali, dan seterusnya. Kali ke-7 selesai di Marwah.',
+      'Saat pertama mendekati Shafa baca "Innash-shafâ wal-marwata…", lalu naik, menghadap Ka\'bah, dan membaca dzikir Shafa 3 kali diselingi doa.',
+      'Ulangi dzikir dan doa yang sama setiap tiba di atas Marwah dan Shafa.',
+      'Laki-laki berlari kecil di antara dua lampu hijau. Wanita berjalan biasa.',
+      'Di sepanjang jalan: dzikir dan doa bebas. Tidak ada doa khusus per perjalanan dari Nabi ﷺ.',
+      'Suci dari hadas dianjurkan, tidak wajib. Boleh memakai kursi roda bila lelah.',
+      'Selesai di Marwah, lanjutkan tahallul (cukur atau potong rambut).'],src:'HR. Muslim (hadis Jabir).'},
+    fromH('Mendekati bukit Shafa',G4),
+    fromH('Dzikir di atas Shafa dan Marwah',G4),
+    fromH("Di antara lampu hijau (sa'i)",G4),
+    {grp:G5,n:'Tahallul: mencukur atau memotong rambut',ar:'اللّٰهُمَّ اغْفِرْ لِلْمُحَلِّقِينَ، اللّٰهُمَّ اغْفِرْ لِلْمُحَلِّقِينَ، اللّٰهُمَّ اغْفِرْ لِلْمُحَلِّقِينَ، وَلِلْمُقَصِّرِينَ',l:"Allâhummaghfir lil-muhalliqîn (3×), wa lil-muqashshirîn",t:'Ya Allah, ampunilah orang-orang yang mencukur gundul (3×), dan yang memendekkan rambut.',src:'Doa Nabi ﷺ untuk jamaah (HR. Bukhari & Muslim). Laki-laki: cukur gundul (lebih utama) atau pendekkan merata. Wanita: potong ujung rambut seruas jari. Mulai dari sisi kanan (HR. Muslim). Setelah ini larangan ihram umrah selesai.'},
+    {grp:G6,n:'Panduan hari-hari haji',g:[
+      "8 Zulhijah (Tarwiyah): ihram haji dari penginapan (bagi tamattu'), talbiyah, menuju Mina. Sholat Zuhur sampai Subuh di Mina, diqashar tanpa dijamak.",
+      '9 Zulhijah: setelah matahari terbit menuju Arafah. Zuhur dan Ashar dijamak taqdim dan diqashar. Wukuf sampai matahari terbenam (rukun haji).',
+      'Malam 10: mabit di Muzdalifah, Maghrib dan Isya dijamak ta\'khir. Ambil kerikil. Setelah Subuh berdzikir menghadap kiblat sampai langit terang.',
+      '10 Zulhijah: lempar jumrah Aqabah 7 kerikil, menyembelih hadyu, cukur, lalu tawaf ifadhah (dan sa\'i haji). Bila urutannya tertukar, tidak mengapa.',
+      '11–13 Zulhijah (tasyrik): mabit di Mina, melempar jumrah Ula, Wustha, lalu Aqabah setelah matahari tergelincir. Nafar awal boleh meninggalkan Mina tanggal 12 sebelum maghrib.',
+      "Sebelum pulang dari Makkah: tawaf wada'. Wanita haid/nifas dikecualikan."],src:"HR. Muslim (hadis Jabir); \"Lakukan, tidak mengapa\" HR. Bukhari & Muslim; QS Al-Baqarah: 203; tawaf wada' HR. Bukhari & Muslim."},
+    {grp:G6,n:'Amalan di Arafah',g:[
+      'Pastikan berada di dalam batas Arafah (perhatikan papan batas).',
+      'Dengarkan khutbah, lalu sholat Zuhur dan Ashar jamak taqdim, qashar.',
+      'Menghadap kiblat, mengangkat tangan, dan memperbanyak doa sampai matahari terbenam. Nabi ﷺ berdoa sambil berdiri di atas untanya.',
+      'Perbanyak tahlil (doa terbaik hari Arafah), istighfar, shalawat, dan membaca Al-Qur\'an.',
+      'Doakan diri sendiri, orang tua, keluarga, dan kaum muslimin dengan bahasa sendiri. Tidak ada lafaz yang diwajibkan.',
+      'Jamaah haji tidak berpuasa Arafah agar kuat berdoa. Puasa Arafah disunnahkan bagi yang tidak berhaji.',
+      'Jangan meninggalkan Arafah sebelum matahari terbenam.'],src:'HR. Muslim (hadis Jabir); HR. Tirmidzi (keutamaan doa Arafah); HR. Bukhari & Muslim (Nabi ﷺ tidak berpuasa di Arafah).'},
+    fromH('Wukuf di Arafah (sebaik-baik doa)',G6),
+    fromH("Di Muzdalifah (Masy'aril Haram)",G6),
+    fromH('Melempar jumrah',G6),
+    {grp:G6,n:'Menyembelih hadyu (dam)',ar:'بِسْمِ اللّٰهِ وَاللّٰهُ أَكْبَرُ، اللّٰهُمَّ هٰذَا مِنْكَ وَلَكَ',l:'Bismillâhi wallâhu akbar, Allâhumma hâdzâ minka wa lak',t:'Dengan nama Allah, Allah Maha Besar. Ya Allah, ini dari-Mu dan untuk-Mu.',src:"Basmalah dan takbir: HR. Bukhari & Muslim. Tambahan \"hâdzâ minka wa lak\": HR. Abu Dawud. Wajib bagi haji tamattu' dan qiran; boleh diwakilkan."},
+    fromH('Takbir hari raya dan tasyrik',G6),
+    {grp:G6,n:"Tawaf ifadhah dan tawaf wada'",g:[
+      'Tawaf ifadhah adalah rukun haji, dilakukan mulai 10 Zulhijah. Caranya sama seperti tawaf umrah, tanpa ramal dan idhthiba\'.',
+      "Setelah ifadhah, sa'i haji bagi yang belum ber-sa'i setelah tawaf qudum.",
+      "Tawaf wada' adalah amalan terakhir sebelum meninggalkan Makkah, tanpa sa'i.",
+      'Doa dan dzikirnya sama seperti tawaf lain: bebas, ditambah "Rabbanâ âtinâ…" antara Rukun Yamani dan Hajar Aswad.'],src:"HR. Bukhari & Muslim; QS Al-Hajj: 29."},
+    fromH('Salam ziarah makam Nabi ﷺ',G7),
+    fromH("Ziarah makam Baqi' dan Syuhada Uhud",G7),
+    fromH('Pulang dari safar',G7)
+  ].filter(Boolean);
+  HJ.forEach((d,i)=>DOA2.push(Object.assign({id:'hj'+i,cat:'haji',ar:'',l:'',t:''},d)));
+
+  /* doa tambahan kategori lain (lafaz dari Al-Qur'an & hadis masyhur) */
+  const ADD=[
+['pagi','Dzikir pagi (Ashbahnâ wa ashbahal-mulku lillâh)','أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلّٰهِ، وَالْحَمْدُ لِلّٰهِ، لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هٰذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هٰذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ',"Ashbahnâ wa ashbahal-mulku lillâh, wal-hamdu lillâh, lâ ilâha illallâhu wahdahû lâ syarîka lah, lahul-mulku wa lahul-hamdu wa huwa 'alâ kulli syai'in qadîr. Rabbi as'aluka khaira mâ fî hâdzal-yaumi wa khaira mâ ba'dah, wa a'ûdzu bika min syarri mâ fî hâdzal-yaumi wa syarri mâ ba'dah. Rabbi a'ûdzu bika minal-kasali wa sû'il-kibar. Rabbi a'ûdzu bika min 'adzâbin fin-nâri wa 'adzâbin fil-qabr",'Kami memasuki pagi dan kerajaan milik Allah. Segala puji bagi Allah. Tiada tuhan selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan pujian, dan Dia Mahakuasa atas segala sesuatu. Ya Tuhanku, aku memohon kebaikan hari ini dan sesudahnya, dan berlindung dari keburukan hari ini dan sesudahnya. Aku berlindung dari kemalasan dan buruknya usia tua, dari azab neraka dan azab kubur. (Petang: ganti "ashbahnâ" dengan "amsainâ" dan "al-yaum" dengan "al-lailah")','HR. Muslim'],
+['pagi','Memohon kebaikan segala urusan','يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ',"Yâ Hayyu yâ Qayyûm, bi rahmatika astaghîts, ashlih lî sya'nî kullah, wa lâ takilnî ilâ nafsî tharfata 'ain",'Wahai Yang Mahahidup, Yang terus-menerus mengurus makhluk-Nya, dengan rahmat-Mu aku memohon pertolongan. Perbaikilah seluruh urusanku, dan jangan serahkan aku kepada diriku sendiri walau sekejap mata.','HR. An-Nasa\'i (As-Sunan Al-Kubra) & Al-Hakim, hasan'],
+['pagi','Memohon kesehatan (3×)','اللّٰهُمَّ عَافِنِي فِي بَدَنِي، اللّٰهُمَّ عَافِنِي فِي سَمْعِي، اللّٰهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلٰهَ إِلَّا أَنْتَ',"Allâhumma 'âfinî fî badanî, Allâhumma 'âfinî fî sam'î, Allâhumma 'âfinî fî basharî, lâ ilâha illâ anta",'Ya Allah, sehatkanlah badanku, pendengaranku, dan penglihatanku. Tiada tuhan selain Engkau.','HR. Abu Dawud'],
+['pagi','Cukuplah Allah bagiku (7×)','حَسْبِيَ اللّٰهُ لَا إِلٰهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ',"Hasbiyallâhu lâ ilâha illâ huw, 'alaihi tawakkaltu, wa huwa rabbul-'arsyil-'azhîm",'Cukuplah Allah bagiku, tiada tuhan selain Dia. Kepada-Nya aku bertawakal, dan Dia Tuhan pemilik Arsy yang agung.','QS. At-Taubah: 129; dibaca pagi dan petang (HR. Abu Dawud, mauquf)'],
+['pagi','Perlindungan petang (3×)','أَعُوذُ بِكَلِمَاتِ اللّٰهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',"A'ûdzu bi kalimâtillâhit-tâmmâti min syarri mâ khalaq",'Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari keburukan makhluk yang Dia ciptakan.','HR. Muslim & Tirmidzi'],
+['sholat','Doa iftitah','اللّٰهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ، اللّٰهُمَّ نَقِّنِي مِنَ الْخَطَايَا كَمَا يُنَقَّى الثَّوْبُ الْأَبْيَضُ مِنَ الدَّنَسِ، اللّٰهُمَّ اغْسِلْ خَطَايَايَ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ',"Allâhumma bâ'id bainî wa baina khathâyâya kamâ bâ'adta bainal-masyriqi wal-maghrib. Allâhumma naqqinî minal-khathâyâ kamâ yunaqqats-tsaubul-abyadhu minad-danas. Allâhummaghsil khathâyâya bil-mâ'i wats-tsalji wal-barad",'Ya Allah, jauhkan aku dari kesalahan-kesalahanku sebagaimana Engkau jauhkan timur dan barat. Bersihkan aku dari kesalahan seperti kain putih dibersihkan dari kotoran. Cucilah kesalahanku dengan air, salju, dan embun.','HR. Bukhari & Muslim'],
+['sholat','Ruku dan sujud','سُبْحَانَ رَبِّيَ الْعَظِيمِ ۞ سُبْحَانَ رَبِّيَ الْأَعْلَى',"Subhâna rabbiyal-'azhîm (ruku) · Subhâna rabbiyal-a'lâ (sujud)",'Mahasuci Tuhanku Yang Mahaagung (ruku). Mahasuci Tuhanku Yang Mahatinggi (sujud). Minimal sekali, dianjurkan 3 kali.','HR. Muslim'],
+['sholat',"I'tidal",'سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ، رَبَّنَا وَلَكَ الْحَمْدُ',"Sami'allâhu liman hamidah, rabbanâ wa lakal-hamd",'Allah mendengar orang yang memuji-Nya. Ya Tuhan kami, bagi-Mu segala puji.','HR. Bukhari'],
+['sholat','Duduk di antara dua sujud','اللّٰهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاجْبُرْنِي، وَاهْدِنِي، وَارْزُقْنِي',"Allâhummaghfir lî, warhamnî, wajburnî, wahdinî, warzuqnî",'Ya Allah, ampunilah aku, rahmatilah aku, cukupkanlah aku, berilah aku petunjuk, dan berilah aku rezeki.','HR. Tirmidzi & Abu Dawud. Bisa juga cukup "Rabbighfir lî" 2× (HR. Abu Dawud & Ibnu Majah)'],
+['sholat','Sebelum salam','اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ جَهَنَّمَ، وَمِنْ عَذَابِ الْقَبْرِ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ',"Allâhumma innî a'ûdzu bika min 'adzâbi jahannam, wa min 'adzâbil-qabr, wa min fitnatil-mahyâ wal-mamât, wa min syarri fitnatil-masîhid-dajjâl",'Ya Allah, aku berlindung kepada-Mu dari azab Jahannam, azab kubur, fitnah hidup dan mati, dan keburukan fitnah Dajjal.','HR. Muslim'],
+['sholat','Dzikir setelah salam','أَسْتَغْفِرُ اللّٰهَ (٣×)، اللّٰهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ',"Astaghfirullâh (3×), Allâhumma antas-salâm wa minkas-salâm, tabârakta yâ dzal-jalâli wal-ikrâm",'Aku memohon ampun kepada Allah (3×). Ya Allah, Engkaulah As-Salam dan dari-Mu keselamatan. Mahaberkah Engkau, wahai Pemilik keagungan dan kemuliaan.','HR. Muslim. Lanjutkan tasbih 33×, tahmid 33×, takbir 33× (HR. Muslim)'],
+['sholat','Mohon pertolongan untuk beribadah','اللّٰهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ',"Allâhumma a'innî 'alâ dzikrika wa syukrika wa husni 'ibâdatik",'Ya Allah, tolonglah aku untuk mengingat-Mu, bersyukur kepada-Mu, dan beribadah kepada-Mu dengan baik.','HR. Abu Dawud & An-Nasa\'i'],
+['puji','Empat kalimat yang paling dicintai Allah','سُبْحَانَ اللّٰهِ، وَالْحَمْدُ لِلّٰهِ، وَلَا إِلٰهَ إِلَّا اللّٰهُ، وَاللّٰهُ أَكْبَرُ',"Subhânallâh, wal-hamdu lillâh, wa lâ ilâha illallâh, wallâhu akbar",'Mahasuci Allah, segala puji bagi Allah, tiada tuhan selain Allah, Allah Maha Besar.','HR. Muslim'],
+['puji','Tasbih sepenuh makhluk (3×)','سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ',"Subhânallâhi wa bihamdih, 'adada khalqih, wa ridhâ nafsih, wa zinata 'arsyih, wa midâda kalimâtih",'Mahasuci Allah dan dengan memuji-Nya, sebanyak makhluk-Nya, sesuai rida-Nya, seberat Arsy-Nya, dan sebanyak tinta kalimat-Nya.','HR. Muslim'],
+['puji','Istighfar harian','أَسْتَغْفِرُ اللّٰهَ وَأَتُوبُ إِلَيْهِ',"Astaghfirullâha wa atûbu ilaih",'Aku memohon ampun kepada Allah dan bertaubat kepada-Nya. (Nabi ﷺ membacanya lebih dari 70× sehari)','HR. Bukhari'],
+['puji','Shalawat Ibrahimiyah','اللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللّٰهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ',"Allâhumma shalli 'alâ Muhammad wa 'alâ âli Muhammad, kamâ shallaita 'alâ Ibrâhîm wa 'alâ âli Ibrâhîm, innaka hamîdun majîd. Allâhumma bârik 'alâ Muhammad wa 'alâ âli Muhammad, kamâ bârakta 'alâ Ibrâhîm wa 'alâ âli Ibrâhîm, innaka hamîdun majîd",'Ya Allah, limpahkan shalawat kepada Muhammad dan keluarganya sebagaimana kepada Ibrahim dan keluarganya. Limpahkan berkah kepada Muhammad dan keluarganya sebagaimana kepada Ibrahim dan keluarganya. Sungguh Engkau Maha Terpuji, Maha Mulia.','HR. Bukhari'],
+['safar','Singgah di suatu tempat','أَعُوذُ بِكَلِمَاتِ اللّٰهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',"A'ûdzu bi kalimâtillâhit-tâmmâti min syarri mâ khalaq",'Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari keburukan makhluk-Nya. (Tidak ada yang membahayakannya sampai ia pergi dari tempat itu)','HR. Muslim'],
+['safar','Naik kapal atau perahu','بِسْمِ اللّٰهِ مَجْرٰهَا وَمُرْسٰهَا، إِنَّ رَبِّي لَغَفُورٌ رَحِيمٌ',"Bismillâhi majrêhâ wa mursâhâ, inna rabbî laghafûrur-rahîm",'Dengan nama Allah di waktu berlayar dan berlabuhnya. Sungguh Tuhanku Maha Pengampun, Maha Penyayang.','QS. Hud: 41'],
+['safar','Saat jalan menanjak dan menurun','اللّٰهُ أَكْبَرُ ۞ سُبْحَانَ اللّٰهِ',"Allâhu akbar (menanjak) · Subhânallâh (menurun)",'Allah Maha Besar saat naik; Mahasuci Allah saat turun.','HR. Bukhari'],
+['duka','Saat cemas dan terlilit utang','اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ',"Allâhumma innî a'ûdzu bika minal-hammi wal-hazan, wal-'ajzi wal-kasal, wal-bukhli wal-jubn, wa dhala'id-daini wa ghalabatir-rijâl",'Ya Allah, aku berlindung dari gelisah dan sedih, lemah dan malas, kikir dan pengecut, beratnya utang dan penindasan orang.','HR. Bukhari'],
+['duka','Saat mendapat kabar gembira','الْحَمْدُ لِلّٰهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ',"Al-hamdu lillâhil-ladzî bi ni'matihî tatimmush-shâlihât",'Segala puji bagi Allah yang dengan nikmat-Nya sempurnalah segala kebaikan.','HR. Ibnu Majah'],
+['duka','Saat melihat hal yang tidak disukai','الْحَمْدُ لِلّٰهِ عَلَى كُلِّ حَالٍ',"Al-hamdu lillâhi 'alâ kulli hâl",'Segala puji bagi Allah dalam setiap keadaan.','HR. Ibnu Majah'],
+['duka','Saat takut atau terancam','حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيلُ',"Hasbunallâhu wa ni'mal-wakîl",'Cukuplah Allah bagi kami, dan Dia sebaik-baik pelindung.','QS. Ali Imran: 173 (HR. Bukhari: dibaca Nabi Ibrahim saat dilempar ke api)'],
+['alam','Mendengar petir','سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ',"Subhânal-ladzî yusabbihur-ra'du bi hamdihî wal-malâ'ikatu min khîfatih",'Mahasuci Allah yang guruh bertasbih memuji-Nya, demikian pula para malaikat karena takut kepada-Nya.','Atsar Abdullah bin Zubair (Malik, Al-Muwaththa\')'],
+['alam','Hujan terlalu lebat','اللّٰهُمَّ حَوَالَيْنَا وَلَا عَلَيْنَا',"Allâhumma hawâlainâ wa lâ 'alainâ",'Ya Allah, turunkanlah di sekitar kami, bukan di atas kami.','HR. Bukhari & Muslim'],
+['alam','Memohon hujan','اللّٰهُمَّ أَغِثْنَا، اللّٰهُمَّ أَغِثْنَا، اللّٰهُمَّ أَغِثْنَا',"Allâhumma aghitsnâ (3×)",'Ya Allah, turunkanlah hujan kepada kami.','HR. Bukhari & Muslim'],
+['alam','Melihat hilal (bulan baru)','اللّٰهُمَّ أَهِلَّهُ عَلَيْنَا بِالْيُمْنِ وَالْإِيمَانِ، وَالسَّلَامَةِ وَالْإِسْلَامِ، رَبِّي وَرَبُّكَ اللّٰهُ',"Allâhumma ahillahû 'alainâ bil-yumni wal-îmân, was-salâmati wal-islâm, rabbî wa rabbukallâh",'Ya Allah, tampakkan bulan ini dengan keberkahan, iman, keselamatan, dan Islam. Tuhanku dan Tuhanmu adalah Allah.','HR. Tirmidzi'],
+['adab','Masuk kamar mandi','اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ',"Allâhumma innî a'ûdzu bika minal-khubutsi wal-khabâ'its",'Ya Allah, aku berlindung kepada-Mu dari setan laki-laki dan perempuan. (Masuk dengan kaki kiri)','HR. Bukhari & Muslim'],
+['adab','Keluar kamar mandi','غُفْرَانَكَ',"Ghufrânak",'Aku memohon ampunan-Mu. (Keluar dengan kaki kanan)','HR. Abu Dawud & Tirmidzi'],
+['adab','Memakai pakaian','الْحَمْدُ لِلّٰهِ الَّذِي كَسَانِي هٰذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ',"Al-hamdu lillâhil-ladzî kasânî hâdzâ wa razaqanîhi min ghairi haulin minnî wa lâ quwwah",'Segala puji bagi Allah yang memberiku pakaian ini dan merezekikannya tanpa daya dan kekuatan dariku.','HR. Abu Dawud & Tirmidzi'],
+['adab','Saat marah','أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',"A'ûdzu billâhi minasy-syaithânir-rajîm",'Aku berlindung kepada Allah dari setan yang terkutuk. (Jika berdiri, duduklah; berwudhulah)','HR. Bukhari & Muslim'],
+['adab','Memohon tambahan ilmu','رَبِّ زِدْنِي عِلْمًا',"Rabbi zidnî 'ilmâ",'Ya Tuhanku, tambahkanlah ilmu kepadaku.','QS. Thaha: 114'],
+['keluarga','Perlindungan untuk anak','أُعِيذُكَ بِكَلِمَاتِ اللّٰهِ التَّامَّةِ، مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ',"U'îdzuka bi kalimâtillâhit-tâmmah, min kulli syaithânin wa hâmmah, wa min kulli 'ainin lâmmah",'Aku memohonkan perlindungan untukmu dengan kalimat Allah yang sempurna dari setiap setan, binatang berbisa, dan pandangan mata yang jahat.','HR. Bukhari (doa Nabi ﷺ untuk Hasan dan Husain). Untuk perempuan: "u\'îdzuki"'],
+['keluarga','Memohon anak yang saleh','رَبِّ هَبْ لِي مِنَ الصَّالِحِينَ',"Rabbi hab lî minash-shâlihîn",'Ya Tuhanku, anugerahkanlah kepadaku anak yang saleh.','QS. Ash-Shaffat: 100 (doa Nabi Ibrahim)'],
+['keluarga','Keluarga yang menegakkan sholat','رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي، رَبَّنَا وَتَقَبَّلْ دُعَاءِ',"Rabbij'alnî muqîmash-shalâti wa min dzurriyyatî, rabbanâ wa taqabbal du'â'",'Ya Tuhanku, jadikanlah aku dan anak cucuku orang yang tetap mendirikan sholat. Ya Tuhan kami, kabulkanlah doaku.','QS. Ibrahim: 40'],
+['makan','Berbuka puasa','ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللّٰهُ',"Dzahabazh-zhama'u wabtallatil-'urûq, wa tsabatal-ajru in syâ'allâh",'Telah hilang dahaga, urat-urat telah basah, dan pahala telah tetap insya Allah.','HR. Abu Dawud'],
+['makan','Setelah minum susu','اللّٰهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ',"Allâhumma bârik lanâ fîhi wa zidnâ minh",'Ya Allah, berkahilah kami padanya dan tambahkanlah untuk kami.','HR. Tirmidzi'],
+['sakit','Saat merasakan sakit di tubuh','بِسْمِ اللّٰهِ (٣×)، أَعُوذُ بِاللّٰهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ (٧×)',"Bismillâh (3×), a'ûdzu billâhi wa qudratihî min syarri mâ ajidu wa uhâdzir (7×)",'Dengan nama Allah. Aku berlindung kepada Allah dan kekuasaan-Nya dari keburukan yang aku rasakan dan aku khawatirkan. (Letakkan tangan di bagian yang sakit)','HR. Muslim'],
+['sakit','Takziyah (menghibur keluarga yang berduka)','إِنَّ لِلّٰهِ مَا أَخَذَ، وَلَهُ مَا أَعْطَى، وَكُلُّ شَيْءٍ عِنْدَهُ بِأَجَلٍ مُسَمًّى',"Inna lillâhi mâ akhadz, wa lahû mâ a'thâ, wa kullu syai'in 'indahû bi ajalin musammâ",'Sesungguhnya milik Allah apa yang Dia ambil dan apa yang Dia berikan, dan segala sesuatu di sisi-Nya ada waktunya. (Lanjutkan: bersabarlah dan harapkan pahala)','HR. Bukhari & Muslim'],
+['sakit','Meletakkan jenazah di liang kubur','بِسْمِ اللّٰهِ وَعَلَى سُنَّةِ رَسُولِ اللّٰهِ',"Bismillâhi wa 'alâ sunnati rasûlillâh",'Dengan nama Allah dan di atas sunnah Rasulullah.','HR. Abu Dawud & Tirmidzi'],
+['tidur','Berbaring hendak tidur','بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، إِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ',"Bismika rabbî wadha'tu janbî, wa bika arfa'uh, in amsakta nafsî farhamhâ, wa in arsaltahâ fahfazhhâ bimâ tahfazhu bihî 'ibâdakash-shâlihîn",'Dengan nama-Mu, ya Tuhanku, aku letakkan lambungku dan dengan-Mu aku mengangkatnya. Jika Engkau menahan jiwaku, rahmatilah. Jika Engkau melepasnya, jagalah sebagaimana Engkau menjaga hamba-hamba-Mu yang saleh.','HR. Bukhari & Muslim'],
+['tidur','Perlindungan dari azab (3×)','اللّٰهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ',"Allâhumma qinî 'adzâbaka yauma tab'atsu 'ibâdak",'Ya Allah, lindungilah aku dari azab-Mu pada hari Engkau membangkitkan hamba-hamba-Mu. (Tangan kanan di bawah pipi)','HR. Abu Dawud & Tirmidzi'],
+['tidur','Terbangun di malam hari','لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، الْحَمْدُ لِلّٰهِ، وَسُبْحَانَ اللّٰهِ، وَلَا إِلٰهَ إِلَّا اللّٰهُ، وَاللّٰهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ، اللّٰهُمَّ اغْفِرْ لِي',"Lâ ilâha illallâhu wahdahû lâ syarîka lah, lahul-mulku wa lahul-hamdu wa huwa 'alâ kulli syai'in qadîr. Al-hamdu lillâh, wa subhânallâh, wa lâ ilâha illallâh, wallâhu akbar, wa lâ haula wa lâ quwwata illâ billâh. Allâhummaghfir lî",'Tiada tuhan selain Allah semata… Segala puji bagi Allah, Mahasuci Allah, tiada tuhan selain Allah, Allah Maha Besar, tiada daya dan kekuatan kecuali dengan Allah. Ya Allah, ampunilah aku. (Doa setelahnya dikabulkan; jika berwudhu dan sholat, sholatnya diterima)','HR. Bukhari'],
+['tidur','Saat mimpi buruk','أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ',"A'ûdzu billâhi minasy-syaithânir-rajîm",'Aku berlindung kepada Allah dari setan yang terkutuk. Lalu meludah ringan ke kiri 3×, berpindah posisi tidur, dan jangan menceritakan mimpinya kepada siapa pun.','HR. Muslim']
+  ];
+  ADD.forEach((d,i)=>DOA2.push({id:'dx'+i,cat:d[0],n:d[1],ar:d[2],l:d[3],t:d[4],src:d[5]}));
+})();
+
 /* ============ KIDS VIEWS ============ */
 const totalStars=()=>Object.values(S.kid.stars).reduce((a,b)=>a+b,0);
 const level=()=>Math.floor(S.kid.xp/100)+1;
@@ -4409,7 +4532,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset.in;
   if(k==='kname'){S.kid.name=e.target.value.slice(0,16);save()}
   if(k==='kamusq'){const q=e.target.value.trim().toLowerCase(),r=$('#kamres');if(r){const qa=deHarakat(q);const L=q?kamusAll().filter(w=>deHarakat(w[0]).includes(qa)||w[1].toLowerCase().replace(/[âîû']/g,c=>({'â':'a','î':'i','û':'u',"'":''})[c]).includes(q.replace(/'/g,''))||w[2].toLowerCase().includes(q)||w[3].toLowerCase().includes(q)):kamusAll().slice(0,40);r.innerHTML=L.slice(0,80).map(arWord).join('')||'<p class="mute">Tidak ditemukan.</p>'}}
   if(k==='kissearch'){const q=e.target.value.toLowerCase().trim(),r=$('#kres');if(r)r.innerHTML=q.length>1?(KISAH.filter(x=>[x.n,x.g,x.tempat,x.masa,x.k.join(' '),x.keut.join(' ')].join(' ').toLowerCase().includes(q)).map(kisahRow).join('')||'<p class="mute">Tidak ditemukan.</p>')+'<div style="height:12px"></div>':''}
-  if(k==='dsearch'){const q=e.target.value.toLowerCase().trim(),r=$('#dres');if(r)r.innerHTML=q?(DOA2.filter(d=>(d.n+' '+d.t+' '+d.l).toLowerCase().includes(q)).map(doaCard).join('')||'<p class="mute">Tidak ditemukan.</p>'):''}
+  if(k==='dsearch'){const q=e.target.value.toLowerCase().trim(),r=$('#dres');if(r)r.innerHTML=q?(DOA2.filter(d=>d.cat!=='_'&&(d.n+' '+d.t+' '+d.l+' '+(d.g||[]).join(' ')).toLowerCase().includes(q)).map(doaCard).join('')||'<p class="mute">Tidak ditemukan.</p>'):''}
   if(k==='hsel'){S.hf[e.target.dataset.k]=e.target.value;save();render(true);return}
   if(k==='hsearch'){hquery=e.target.value;const r=$('#hres');if(hquery.trim()){if(r)r.innerHTML=hResults()}else{render(true);const i=$('#hq');if(i)i.focus()}}
   if(k==='ksearch'){kquery=e.target.value;S.kpage=1;const r=$('#kres'),b=(sheet||'').split(':')[1];if(r&&HLIB[b])r.innerHTML=kitabList(b)}

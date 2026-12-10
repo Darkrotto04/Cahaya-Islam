@@ -1,10 +1,11 @@
 {
-  "v": 25,
+  "v": 26,
   "date": "2026-12-10",
   "notes": [
-    "Perbaikan: halaman Pembaruan tidak lagi gagal dibuka setelah update sebelumnya",
-    "Proses update kini tampil bertahap (unduh, bersihkan, pasang) dengan bar progres",
-    "Setelah update muncul konfirmasi 'Pembaruan berhasil' beserta versi lama dan baru",
-    "Audio murattal: unduh semua 114 surat sekaligus"
+    "Doa Haji & Umrah jadi 30 kartu, urut sesuai perjalanan: ihram, tawaf, sa'i, tahallul, Arafah sampai Madinah",
+    "Panduan langkah tawaf 7 putaran, sa'i 7 kali, hari-hari haji, dan amalan di Arafah",
+    "Doa baru: Multazam, isytirath, niat qiran, menyembelih hadyu, tahallul",
+    "Kategori doa lain ditambah: total 112 doa dengan sumber Al-Qur'an dan hadis",
+    "Perbaikan: kartu 'Semua doa' yang sebelumnya kosong putih"
   ]
 }
