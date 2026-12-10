@@ -43,7 +43,12 @@ jobs:
             echo "::warning::Secret KS_B64/KS_PASS belum diisi. Hanya uji kompilasi (APK tidak diterbitkan)."
             echo "ready=false" >> "$GITHUB_OUTPUT"
           else
-            echo "$KS_B64" | base64 -d > android/app/release.jks
+            printf %s "$KS_B64" | tr -d '[:space:]' | base64 -d > android/app/release.jks
+            P="$(printf %s "$KS_PASS" | tr -d '[:space:]')"
+            if ! keytool -list -keystore android/app/release.jks -storepass "$P" >/dev/null 2>&1; then
+              echo "::error::KS_PASS tidak cocok dengan kunci di KS_B64. Isi ulang secret KS_PASS."
+              exit 1
+            fi
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -58,7 +63,9 @@ jobs:
         env:
           KS_PASS: ${{ secrets.KS_PASS }}
           VERSION_CODE: ${{ github.run_number }}
-        run: gradle --no-daemon assembleRelease
+        run: |
+          export KS_PASS="$(printf %s "$KS_PASS" | tr -d '[:space:]')"
+          gradle --no-daemon assembleRelease
 
       - name: Siapkan file
         if: steps.ks.outputs.ready == 'true'
