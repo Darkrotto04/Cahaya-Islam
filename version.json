@@ -1,8 +1,10 @@
 {
-  "v": 19,
+  "v": 20,
   "date": "2026-12-10",
   "notes": [
-    "Setiap puasa sunnah (Senin–Kamis, Ayyamul Bidh, Arafah, Zulhijah, Asyura, Syawal, Daud, Muharram, Sya'ban) dan Ramadan kini punya daftar amalan yang dianjurkan serta doa & dzikir beserta sumbernya",
-    "Tambahan doa seputar berbuka: doa untuk yang memberi buka, doa saat diajak makan ketika berpuasa"
+    "Halaman Hadis baru: filter dropdown Derajat · Tema · Riwayat (Bukhari, Muslim, Muttafaq 'alaih, Sunan, Malik, Ahmad, Qudsi)",
+    "Tab Ilmu Hadis: penjelasan shahih, hasan, dhaif, maudhu', jenis-jenis dhaif, mutawatir & ahad, marfu'/mauquf, cara membaca sumber hadis",
+    "Tab Tokoh: 12 imam penyusun kitab, 7 sahabat perawi terbanyak, 8 ulama kritikus & pensyarah",
+    "Kitab baru: 40 Hadis Qudsi dan 40 Hadis Ad-Dihlawi; tombol Unduh semua kitab (±35.000 hadis offline)"
   ]
 }

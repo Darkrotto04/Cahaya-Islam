@@ -383,6 +383,22 @@ details summary::marker{color:var(--acc)}
 .spin{width:36px;height:36px;border-radius:50%;border:4px solid #ffffff2a;border-top-color:#7fe0b0;margin:10px auto;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .okc{display:flex;gap:10px;align-items:flex-start;border:1px solid #3fcf9a}.okc p{margin:2px 0 6px;color:var(--sub);font-size:13.5px}.okc>svg{color:#3fcf9a}.warnc.bad{border-color:#ff6f7d}
 .nrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--hair)}.nrow>div{flex:1}.nrow b{display:block;font-size:14.5px}.nrow small{color:var(--mute);font-size:12.5px;line-height:1.35}.nrow>span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}.nrow>span.ok{background:#3fcf9a33;color:#3fcf9a}.nrow>span.no{background:#ff6f7d33;color:#ff6f7d}.nrow .btn{min-height:38px;padding:6px 14px;font-size:13.5px;flex:none}
+.hmod .link{display:inline-flex;align-items:center;gap:4px}.hmod .hhead{display:flex;align-items:center;justify-content:space-between;margin:2px 0 10px}.hmod .hhead h1{font-family:Amiri,serif;font-size:28px;margin:0;line-height:1.1}.hmod .hhead small{color:var(--mute);font-size:12.5px}
+.hfilters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.hsel{position:relative;display:flex;align-items:center;gap:6px;flex:none;background:var(--c2);border:1px solid var(--line);border-radius:999px;padding:0 10px 0 12px;height:40px;color:var(--sub)}
+.hsel.on{background:color-mix(in srgb,var(--acc) 22%,var(--card));border-color:var(--acc);color:var(--ink)}
+.hsel select{appearance:none;-webkit-appearance:none;background:none;border:0;color:inherit;font:inherit;font-weight:700;font-size:13.5px;padding:0 2px;max-width:160px;outline:none}
+.hsel select option{background:#1d2a44;color:#fff}
+.hseg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--c2);border-radius:14px;padding:4px;margin-bottom:12px}.hseg button{padding:9px 2px;border-radius:10px;font-weight:700;font-size:13px;color:var(--mute)}.hseg button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px #0003}
+.hhero{border-radius:20px;padding:16px;background:linear-gradient(150deg,color-mix(in srgb,var(--gc) 35%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--gc) 50%,transparent);margin-bottom:12px}.hhero small{color:var(--mute);font-weight:700;letter-spacing:.3px;text-transform:uppercase;font-size:11px}.hhero b{display:block;font-size:18px;margin:4px 0 6px}.hhero p{margin:0 0 10px;color:var(--sub);line-height:1.6}.hhero div{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hquick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.hquick button{background:var(--card);border-radius:16px;padding:12px 10px;text-align:left;display:grid;gap:4px;color:var(--acc)}.hquick b{color:var(--ink);font-size:14px}.hquick small{color:var(--mute);font-size:11.5px;line-height:1.3}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.hgcard{border-radius:16px;padding:12px;text-align:left;background:color-mix(in srgb,var(--gc) 22%,var(--card));border-left:4px solid var(--gc);display:grid;gap:4px}.hgcard b{font-size:16px;color:var(--ink)}.hgcard small{color:var(--sub);font-size:12px;line-height:1.4}
+.hecard{background:var(--card);border-radius:16px;padding:12px;text-align:left;display:grid;gap:4px;min-height:70px}.hecard b{font-size:14.5px;line-height:1.25}.hecard small{color:var(--mute);font-size:12px}
+.hacc{margin:0 0 10px;padding:0}.hacc summary{list-style:none;display:flex;align-items:center;gap:8px;padding:14px;cursor:pointer;color:var(--acc)}.hacc summary b{flex:1;color:var(--ink);font-size:15px}.hacc summary::-webkit-details-marker{display:none}.hacc[open] summary svg:last-child{transform:rotate(180deg)}
+.hdef{padding:0 14px 10px}.hdef b{font-size:14px}.hdef p{margin:2px 0 0;color:var(--sub);font-size:13.5px;line-height:1.55}
+.htk{margin:0 0 10px}.htkh{display:flex;gap:10px;align-items:center;margin-bottom:6px}.htkh b{display:block;font-size:16px}.htkh small{color:var(--mute);font-size:12px}.htkav{width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--acc) 25%,var(--card));color:var(--acc);display:grid;place-items:center;font-weight:800;flex:none}.htk p{margin:4px 0;font-size:13.5px;line-height:1.5;color:var(--sub)}
+.hstat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.hstat b{display:block;font-size:19px;color:var(--acc)}.hstat small{font-size:11.5px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -395,7 +411,7 @@ const IC={
 vol:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
 volx:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/>',
 check:'<path d="M20 6 9 17l-5-5"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',
-left:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',
+left:'<path d="m15 18-6-6 6-6"/>',down:'<path d="M6 9l6 6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',
 star:'<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>',
 heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
 flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
@@ -1420,14 +1436,15 @@ function hMatch(e,q){if(!q)return true;const ql=q.toLowerCase().trim(),n=+ql;
   if(n&&(e.no===n||new RegExp('no\\. '+n+'\\b').test(e.sumber)))return true;
   if([e.judul,e.id_,e.ringkas,e.sumber,(e.asbab&&e.asbab.kronologi)||'',(e.tema||[]).join(' ')].join(' ').toLowerCase().includes(ql))return true;
   return /[؀-ۿ]/.test(q)&&stripHar(e.ar).includes(stripHar(q.trim()))}
-function hFilter(e){const f=S.hf;return(f.g==='all'||e.derajat===f.g)&&(f.t==='all'||(e.tema||[]).includes(f.t))}
+function hFilter(e){const f=S.hf;return(f.g==='all'||e.derajat===f.g)&&(f.t==='all'||(e.tema||[]).includes(f.t))&&hRiwOK(e)}
 function hResults(){const q=hquery.trim();let res=hAll().filter(e=>hFilter(e)&&hMatch(e,q));
-  if(q.length>=2&&S.hf.t==='all'){for(const b in HLIB){for(const row of HLIB[b].h){if(res.length>=60)break;const e=kEntry(b,row);if(hFilter(e)&&hMatch(e,q))res.push(e)}}}
+  if((q.length>=2||(S.hf.r&&S.hf.r!=='all'))&&S.hf.t==='all'){for(const b in HLIB){for(const row of HLIB[b].h){if(res.length>=60)break;const e=kEntry(b,row);if(hFilter(e)&&hMatch(e,q))res.push(e)}}}
   if(q.length>=2)for(const [i,[t,g]] of Object.entries(S.hec)){if(res.length>=60)break;const d=HECACHE[i],e=d&&!d.err?heEntry(d):{id:'e-'+i,judul:t,derajat:g,sumber:'HadeethEnc',tema:[],id_:'',ar:''};if(hFilter(e)&&hMatch(e,q))res.push(e)}
   const notLoaded=Object.keys(S.hdl).filter(b=>!HLIB[b]&&b!=='nawawi');
   return `<p class="mute" style="margin:6px 0">${res.length>=60?'60+':res.length} hasil${notLoaded.length&&q?` · kitab yang belum dibuka (${notLoaded.map(b=>kShort[b]).join(', ')}) belum ikut dicari`:''}</p>${res.slice(0,60).map(hItem).join('')||'<p class="mute">Tidak ditemukan.</p>'}`}
 function dailyHadis(){const pool=hAll().filter(e=>e.derajat==='shahih'||e.derajat==='hasan'),d=dayDate(0),doy=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,1))/864e5);return pool[doy%pool.length]}
-function Hadis(){const f=S.hf,filtering=hquery.trim()||f.g!=='all'||f.t!=='all';
+function Hadis(){return HadisHome()}
+function HadisOld(){const f=S.hf,filtering=hquery.trim()||f.g!=='all'||f.t!=='all';
   const chips=(arr,key,cur)=>`<div class="chips" style="flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px">${arr.map(([k,l])=>`<button class="${cur===k?'on':''}" data-a="hf" data-v="${key}|${k}" style="flex:none">${l}</button>`).join('')}</div>`;
   let body;
   if(filtering)body=hResults();
@@ -2870,7 +2887,7 @@ for(const [id,bab] of Object.entries(KEND)){if(KBAB[id])KBAB[id].push(bab)}
 KBAB.musa.push([`Wafatnya Nabi Musa`,[`Nabi ﷺ menceritakan bahwa malaikat maut datang kepada Musa, dan Musa menamparnya hingga matanya rusak. Malaikat itu kembali kepada Allah, lalu diperintahkan menyampaikan bahwa Musa boleh meletakkan tangannya di atas punggung seekor sapi: setiap helai bulu yang tertutup tangannya menjadi satu tahun tambahan umurnya. Musa bertanya, "Lalu apa setelah itu?" Dijawab: "Kematian." Musa pun memilih saat itu juga, dan memohon agar didekatkan ke Tanah Suci sejauh lemparan batu.`,`Musa wafat sebelum Bani Israil memasuki Tanah Suci, dan Yusya' bin Nun menggantikannya. Nabi ﷺ juga menceritakan bahwa pada malam Isra' beliau melewati Musa yang sedang sholat di dalam kuburnya, di dekat bukit pasir merah (HR. Muslim).`],[[`Musa`,`Wahai Tuhanku, lalu apa setelah itu?`,`HR. Bukhari & Muslim`],[`Allah`,`Kemudian kematian.`,`HR. Bukhari & Muslim`],[`Musa`,`Kalau begitu, sekarang saja.`,`HR. Bukhari & Muslim`],[`Nabi Muhammad ﷺ`,`Seandainya aku berada di sana, niscaya aku tunjukkan kepada kalian kuburnya di tepi jalan, di dekat bukit pasir merah.`,`HR. Bukhari & Muslim`]]]);
 
 /* ============ V14: PEMBARUAN DARI DALAM APLIKASI ============ */
-const APP_VER=19;
+const APP_VER=20;
 let UPD=null,updBusy=false;
 async function checkUpdate(manual){if(!navigator.onLine){if(manual)toast('Tidak ada internet');return null}
   try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();UPD=j;S.updChecked=Date.now();save();
@@ -3921,6 +3938,86 @@ function puasaExtra(id){const x=PAMAL[id];const umum=['tuanrumah','diajak'].conc
   <details class="card ksum" style="margin:12px 0"><summary><b>Doa-doa seputar berbuka</b> <small class="mute">(ketuk)</small></summary>${umum.map(k=>bacaCard(PD[k])).join('')}</details>
   <div class="card knote">${ic('spark',16)}<span>Doa orang yang berpuasa tidak ditolak sampai ia berbuka (HR. Tirmidzi, hasan). Manfaatkan waktu menjelang berbuka untuk berdoa dengan bahasa sendiri.</span></div>`}
 
+/* ============ V20: HADIS — ILMU, TOKOH, FILTER DROPDOWN ============ */
+HKITAB.push({id:'qudsi',n:'40 Hadis Qudsi (Arab + English)',ar:'الأحاديث القدسية',arOnly:true,eng:true},{id:'dehlawi',n:"40 Hadis Ad-Dihlawi (Arab + English)",ar:'الأربعون للدهلوي',arOnly:true,eng:true});
+kShort.qudsi='Hadis Qudsi';kShort.dehlawi='Ad-Dihlawi';
+const HRIWAYAT=[['all','Semua riwayat'],['muttafaq',"Muttafaq 'alaih"],['bukhari','Bukhari'],['muslim','Muslim'],['abudawud','Abu Dawud'],['tirmidhi','Tirmidzi'],['nasai',"An-Nasa'i"],['ibnmajah','Ibnu Majah'],['malik','Malik'],['ahmad','Ahmad'],['qudsi','Hadis Qudsi']];
+const HRX={bukhari:/bukhari/i,muslim:/muslim/i,muttafaq:/muttafaq|bukhari[^;]*muslim|muslim[^;]*bukhari/i,abudawud:/abu ?dawu?d/i,tirmidhi:/tirmi[dz]h?i/i,nasai:/nasa.?i/i,ibnmajah:/ibnu? majah/i,malik:/malik|muwath/i,ahmad:/ahmad/i,qudsi:/qudsi/i};
+const hRiwOK=e=>{const r=S.hf.r||'all';if(r==='all')return true;if(e.book===r)return true;if(e.book&&r!=='muttafaq')return false;return HRX[r]?HRX[r].test(e.sumber||''):true};
+const HILMU=[
+{t:'Istilah dasar',i:'book',x:[['Hadis','Segala yang disandarkan kepada Nabi ﷺ: ucapan, perbuatan, persetujuan (taqrir), atau sifat beliau.'],['Sunnah','Sering dipakai sama dengan hadis; juga berarti jalan hidup Nabi ﷺ yang diteladani.'],['Sanad','Rangkaian para perawi yang menyampaikan hadis, dari penulis kitab sampai ke Nabi ﷺ.'],['Matan','Isi atau teks hadis itu sendiri.'],['Rawi (perawi)','Orang yang meriwayatkan hadis dalam sanad.'],['Mukharrij','Imam yang mencatat hadis di kitabnya, misalnya Bukhari atau Muslim.'],['Takhrij','Menelusuri sumber hadis di kitab-kitab dan menilai derajatnya.']]},
+{t:'Derajat hadis (diterima atau ditolak)',i:'check',x:[['Shahih li dzatihi','Memenuhi 5 syarat: sanad bersambung, perawi adil, perawi kuat hafalan (dhabit), tidak janggal (syadz), dan tanpa cacat tersembunyi (\'illat). Wajib diterima.'],['Shahih li ghairihi','Hadis hasan yang naik menjadi shahih karena ada jalur periwayatan lain yang menguatkan.'],['Hasan li dzatihi','Seperti shahih, tetapi hafalan sebagian perawinya sedikit di bawah. Diterima dan bisa menjadi hujjah.'],['Hasan li ghairihi','Hadis dhaif ringan yang naik menjadi hasan karena dikuatkan jalur lain.'],['Dhaif','Tidak memenuhi syarat shahih atau hasan. Tidak dijadikan dasar akidah dan hukum.'],['Maudhu\' (palsu)','Dibuat-buat lalu disandarkan kepada Nabi ﷺ. Haram meriwayatkannya kecuali untuk menjelaskan kepalsuannya.']]},
+{t:'Jenis-jenis hadis dhaif',i:'x',x:[['Mursal','Tabi\'in langsung menyandarkan kepada Nabi ﷺ tanpa menyebut sahabat.'],['Munqathi\'','Sanadnya terputus di satu tempat atau lebih (tidak berurutan).'],['Mu\'dhal','Dua perawi atau lebih gugur berturut-turut dalam sanad.'],['Mu\'allaq','Awal sanad dibuang oleh penulis kitab.'],['Mudallas','Perawi menyembunyikan cacat sanad, misalnya tidak menyebut gurunya yang lemah.'],['Munkar','Perawi lemah menyelisihi riwayat perawi yang terpercaya.'],['Syadz','Perawi terpercaya menyelisihi perawi yang lebih kuat.'],['Matruk','Ada perawi yang tertuduh berdusta. Sangat lemah.']]},
+{t:'Berdasarkan jumlah perawi',i:'user',x:[['Mutawatir','Diriwayatkan banyak orang di setiap tingkatan sanad sehingga mustahil mereka sepakat berdusta. Pasti benar, misalnya hadis "Barangsiapa sengaja berdusta atas namaku…".'],['Ahad','Belum mencapai mutawatir. Dibagi menjadi tiga: masyhur (3 perawi atau lebih di tiap tingkatan), \'aziz (minimal 2), dan gharib (hanya 1 di salah satu tingkatan).']]},
+{t:'Berdasarkan sandarannya',i:'scroll',x:[['Marfu\'','Disandarkan kepada Nabi ﷺ.'],['Mauquf','Ucapan atau perbuatan sahabat (atsar sahabat).'],['Maqthu\'','Ucapan atau perbuatan tabi\'in.'],['Hadis Qudsi','Makna dari Allah, lafaz dari Nabi ﷺ. Berbeda dengan Al-Qur\'an, karena bukan mukjizat dan tidak untuk ibadah membaca.']]},
+{t:'Cara membaca keterangan sumber',i:'search',x:[['"HR. Bukhari no. 1"','Diriwayatkan Imam Bukhari dalam Shahih-nya, hadis nomor 1.'],['"Muttafaq \'alaih"','Diriwayatkan Bukhari dan Muslim dari sahabat yang sama. Derajat tertinggi.'],['"HR. Ashhabus Sunan"','Diriwayatkan Abu Dawud, Tirmidzi, An-Nasa\'i, dan Ibnu Majah.'],['"Kutubus Sittah"','Enam kitab induk: Bukhari, Muslim, Abu Dawud, Tirmidzi, An-Nasa\'i, Ibnu Majah.'],['"Dishahihkan Al-Albani"','Penilaian derajat oleh ahli hadis (muhaqqiq). Penilaian ulama bisa berbeda.']]},
+{t:'Hukum mengamalkan hadis dhaif',i:'spark',x:[['Akidah & hukum','Tidak boleh berdasar hadis dhaif. Harus shahih atau hasan.'],['Keutamaan amal (fadhail)','Sebagian ulama membolehkan dengan syarat: lemahnya tidak parah, amalnya punya dasar umum yang shahih, dan tidak diyakini pasti dari Nabi ﷺ.'],['Hadis palsu','Tidak boleh diamalkan atau disebarkan, kecuali untuk menjelaskan kepalsuannya.'],['Adab menyebarkan','Cek derajat dulu sebelum membagikan. "Cukuplah seseorang disebut pendusta bila ia menceritakan semua yang ia dengar" (HR. Muslim).']]}];
+const HTOKOH=[
+{g:'Imam penyusun kitab hadis',L:[
+['Imam Bukhari','194–256 H','Bukhara (Uzbekistan) → Khartank, Samarkand','Shahih Al-Bukhari (±7.500 hadis dengan pengulangan, disaring dari ±600.000).','Kitab paling shahih setelah Al-Qur\'an menurut mayoritas ulama; syaratnya sangat ketat: perawi harus terbukti bertemu gurunya.','bukhari'],
+['Imam Muslim','204–261 H','Naisabur (Iran)','Shahih Muslim (±7.500 hadis dengan pengulangan).','Murid Bukhari. Kitabnya paling rapi susunan jalur periwayatannya. Bersama Bukhari disebut "Asy-Syaikhan".',''],
+['Imam Abu Dawud','202–275 H','Sijistan → Bashrah (Irak)','Sunan Abu Dawud (±5.274 hadis).','Fokus hadis-hadis hukum (fikih); ia menjelaskan bila ada hadis yang lemah.',''],
+['Imam At-Tirmidzi','209–279 H','Tirmiz (Uzbekistan)','Jami\' At-Tirmidzi (±3.956 hadis), Asy-Syama\'il.','Pelopor penyebutan derajat "hasan" dan menjelaskan pendapat para fuqaha pada tiap bab.',''],
+['Imam An-Nasa\'i','215–303 H','Nasa (Turkmenistan) → Mesir','Sunan An-Nasa\'i / Al-Mujtaba (±5.758 hadis).','Dikenal sangat ketat menilai perawi; sunannya dianggap paling sedikit hadis lemahnya setelah dua Shahih.',''],
+['Imam Ibnu Majah','209–273 H','Qazwin (Iran)','Sunan Ibnu Majah (±4.341 hadis).','Melengkapi Kutubus Sittah; banyak hadis tambahan yang tidak ada di kitab lain, sebagian lemah.',''],
+['Imam Malik','93–179 H','Madinah','Al-Muwaththa\'.','Salah satu kitab hadis tertua; menggabungkan hadis, atsar sahabat, dan amalan penduduk Madinah.','malik'],
+['Imam Ahmad bin Hanbal','164–241 H','Baghdad (Irak)','Al-Musnad (±27.000 hadis).','Kitab musnad terbesar, disusun berdasarkan nama sahabat.','ahmad'],
+['Imam Ad-Darimi','181–255 H','Samarkand','Sunan Ad-Darimi.','Guru Muslim, Abu Dawud, dan Tirmidzi.',''],
+['Ibnu Khuzaimah & Ibnu Hibban','w. 311 H & 354 H','Naisabur & Bust','Shahih Ibnu Khuzaimah, Shahih Ibnu Hibban.','Mengumpulkan hadis shahih di luar dua Shahih.',''],
+['Imam Al-Hakim','321–405 H','Naisabur','Al-Mustadrak \'ala Ash-Shahihain.','Mengumpulkan hadis yang menurutnya memenuhi syarat Bukhari/Muslim tetapi tidak dicantumkan keduanya. Penilaiannya kadang dikoreksi Adz-Dzahabi.',''],
+['Imam Al-Baihaqi','384–458 H','Khusrawjird, Naisabur','As-Sunan Al-Kubra, Syu\'abul Iman.','Ensiklopedia hadis hukum bermazhab Syafi\'i.','']]},
+{g:'Sahabat perawi hadis terbanyak',L:[
+['Abu Hurairah','w. ±57 H','Yaman → Madinah','±5.374 hadis.','Selalu menyertai Nabi ﷺ sejak 7 H dan didoakan kuat hafalannya.','abuhurairah'],
+['Abdullah bin Umar','w. 73 H','Makkah → Madinah','±2.630 hadis.','Sangat teliti mengikuti sunnah, bahkan dalam hal-hal kecil.',''],
+['Anas bin Malik','w. 93 H','Madinah → Bashrah','±2.286 hadis.','Pelayan Nabi ﷺ selama 10 tahun sejak kecil.',''],
+['Aisyah binti Abu Bakar','w. 58 H','Madinah','±2.210 hadis.','Sumber utama hadis tentang kehidupan rumah tangga Nabi ﷺ.','aisyah'],
+['Abdullah bin Abbas','w. 68 H','Makkah → Thaif','±1.660 hadis.','Turjumanul Qur\'an, didoakan Nabi ﷺ paham agama.','ibnuabbas'],
+['Jabir bin Abdullah','w. 78 H','Madinah','±1.540 hadis.','Meriwayatkan hadis panjang tentang haji Nabi ﷺ (HR. Muslim).',''],
+['Abu Sa\'id Al-Khudri','w. 74 H','Madinah','±1.170 hadis.','Termasuk sahabat muda yang faqih.','']]},
+{g:'Ulama kritikus & pensyarah hadis',L:[
+['Ibnu Shalah','577–643 H','Damaskus','Muqaddimah Ibnu Shalah.','Merumuskan ilmu musthalah hadis secara sistematis; rujukan semua kitab sesudahnya.',''],
+['Imam An-Nawawi','631–676 H','Nawa, Damaskus','Syarah Shahih Muslim, Riyadhus Shalihin, Arba\'in Nawawi.','Kitab-kitabnya paling banyak dikaji di pesantren Nusantara.',''],
+['Imam Adz-Dzahabi','673–748 H','Damaskus','Siyar A\'lamin Nubala, Mizanul I\'tidal.','Ahli kritik perawi (jarh wa ta\'dil) dan sejarah ulama.',''],
+['Ibnu Hajar Al-Asqalani','773–852 H','Kairo, Mesir','Fathul Bari (syarah Bukhari), Bulughul Maram, Taqribut Tahdzib.','Digelari Amirul Mukminin fil Hadits di masanya.',''],
+['Imam As-Suyuthi','849–911 H','Kairo, Mesir','Al-Jami\' Ash-Shaghir, Tadribur Rawi.','Penulis produktif dengan ratusan karya.',''],
+['Syaikh Ahmad Syakir','1309–1377 H','Kairo, Mesir','Tahqiq Musnad Ahmad dan Sunan Tirmidzi.','Pelopor tahqiq hadis modern.',''],
+['Syaikh Al-Albani','1332–1420 H','Albania → Damaskus → Amman','Silsilah Ash-Shahihah & Adh-Dha\'ifah, Shahih/Dha\'if Sunan.','Penilaiannya paling banyak dipakai pada data hadis digital, termasuk di aplikasi ini. Sebagian penilaiannya diperdebatkan ulama lain.',''],
+['Syaikh Syu\'aib Al-Arna\'uth','1346–1438 H','Damaskus → Amman','Tahqiq Musnad Ahmad, Shahih Ibnu Hibban, Sunan.','Pentahqiq besar kitab-kitab hadis.','']]}];
+let hilmuOpen=0;
+function HadisHome(){const tab=S.hhome||'beranda',f=S.hf;f.r=f.r||'all';
+  const sel=(k,opts,cur,ic_)=>`<label class="hsel ${cur!=='all'?'on':''}">${ic(ic_,15)}<select data-in="hsel" data-k="${k}" aria-label="Filter">${opts.map(([v,l])=>`<option value="${v}" ${cur===v?'selected':''}>${esc(l)}</option>`).join('')}</select>${ic('down',14)}</label>`;
+  const filtering=hquery.trim()||f.g!=='all'||f.t!=='all'||f.r!=='all';
+  const nK=HKITAB.reduce((s,k)=>s+(+S.hdl[k.id]||0),0);
+  let body='';
+  if(filtering)body=hResults();
+  else if(tab==='ilmu')body=`<div class="hgrid">${['shahih','hasan','dhaif','maudhu'].map(g=>{const G=HGRADE[g];return `<button class="hgcard" style="--gc:${G.c}" data-a="sheet" data-v="hgrade:${g}"><b>${G.n}</b><small>${esc(G.h)}</small></button>`}).join('')}</div>
+    ${HILMU.map((s,i)=>`<details class="card hacc" ${i===hilmuOpen?'open':''}><summary>${ic(s.i,18)} <b>${esc(s.t)}</b>${ic('down',16)}</summary>${s.x.map(([a,b])=>`<div class="hdef"><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('')}</details>`).join('')}
+    <p class="mute">Rujukan: Taisir Mushthalah Al-Hadits (Mahmud Ath-Thahhan), Muqaddimah Ibnu Shalah.</p>`;
+  else if(tab==='tokoh')body=HTOKOH.map(gr=>`<h3 class="hgh">${esc(gr.g)}</h3>${gr.L.map(([n,y,pl,k,ket,link])=>`<div class="card htk"><div class="htkh"><span class="htkav">${esc(n.replace(/^(Imam|Syaikh|Ibnu) /,'')[0])}</span><div><b>${esc(n)}</b><small>${esc(y)} · ${esc(pl)}</small></div></div><p><b>Karya/riwayat:</b> ${esc(k)}</p><p class="mute">${esc(ket)}</p>${link?`<button class="link" data-a="sheet" data-v="ks:${link}">Baca kisah lengkapnya ${ic('right',14)}</button>`:''}</div>`).join('')}`).join('');
+  else if(tab==='kitab'){const miss=HKITAB.filter(k=>!S.hdl[k.id]);
+    body=`<div class="card hstat"><div><b>${nK.toLocaleString('id-ID')}</b><small>hadis tersimpan offline</small></div><div><b>${HKITAB.length}</b><small>kitab tersedia</small></div><div><b>±35.000</b><small>hadis bila semua diunduh</small></div></div>
+    ${miss.length?`<button class="btn" style="width:100%;margin:0 0 12px" data-a="hdlall">${ic('upload',18)} Unduh semua kitab (${miss.length} kitab, sekali saja)</button>`:''}
+    ${HKITAB.map(k=>`<button class="lrow" data-a="sheet" data-v="kitab:${k.id}"><span class="t"><b style="font-size:17px">${k.n}</b><small>${hLoading['dl-'+k.id]?'Mengunduh…':S.hdl[k.id]?`✓ ${(+S.hdl[k.id]).toLocaleString('id-ID')} hadis tersimpan`:'Belum diunduh'}${k.arOnly?' · Arab + Inggris':' · Arab + Indonesia'}</small></span><span class="ar" style="font-size:19px;font-family:Amiri,serif">${k.ar}</span></button>`).join('')}
+    <h3 class="hgh">Ensiklopedia hadis bertema (HadeethEnc)</h3><p class="mute" style="margin:0 0 6px">±2.700 hadis pilihan dengan terjemahan Indonesia, derajat, syarah, dan pelajaran.</p>
+    <div class="hgrid">${HE_ROOTS.map(([i,n,c])=>`<button class="hecard" data-a="sheet" data-v="hecat:${i}"><b>${n}</b><small>${c} hadis</small></button>`).join('')}</div>`}
+  else{const dh=dailyHadis(),cur=HKURASI.filter(e=>!e.populer&&(e.derajat==='shahih'||e.derajat==='hasan')),waspada=HKURASI.filter(e=>e.populer||e.derajat==='dhaif'||e.derajat==='maudhu');
+    body=`${dh?`<div class="hhero" style="--gc:${HGRADE[dh.derajat].c}"><small>Hadis hari ini</small><b>${esc(dh.judul)}</b><p>${esc(dh.id_||dh.ringkas)}</p><div>${gBadge(dh.derajat)}<button class="link" data-a="sheet" data-v="hd:${dh.id}">Baca kajian ${ic('right',14)}</button></div></div>`:''}
+    <div class="hquick">${[['ilmu','book','Ilmu hadis','Shahih, hasan, dhaif…'],['tokoh','user','Tokoh hadis','Imam & perawi'],['kitab','scroll','Kitab',nK?nK.toLocaleString('id-ID')+' hadis offline':HKITAB.length+' kitab + ensiklopedia']].map(([v,i,t,s])=>`<button data-a="hhome" data-v="${v}">${ic(i,22)}<b>${t}</b><small>${s}</small></button>`).join('')}</div>
+    ${nK?'':`<div class="card warnc">${ic('upload',18)}<div><b>Lengkapi perpustakaan hadis</b><p>Unduh sekali ±35.000 hadis dari ${HKITAB.length} kitab (Bukhari, Muslim, Sunan, Muwaththa\', Hadis Qudsi…) agar bisa dicari dan dibaca offline.</p><button class="btn" data-a="hdlall">Unduh semua kitab</button></div></div>`}
+    <h3 class="hgh">Kajian lengkap</h3><p class="mute" style="margin:-4px 0 4px">Matan, asbabul wurud, keutamaan, fawaid, dan sanad.</p>${cur.map(hItem).join('')}
+    <h3 class="hgh" style="color:#ffb4a8">Waspada: populer tapi lemah/palsu</h3>${waspada.map(hItem).join('')}
+    <h3 class="hgh">Arba'in Nawawi (42 hadis)</h3>${(S.harb?ARBAIN:ARBAIN.slice(0,6)).map(hItem).join('')}<button class="btn" style="width:100%;margin-top:10px;background:var(--c2)" data-a="harb">${S.harb?'Tampilkan lebih sedikit':'Lihat semua 42 hadis'}</button>
+    ${Object.keys(S.hfav).length?`<h3 class="hgh">Koleksi saya</h3>${Object.entries(S.hfav).map(([n,ids])=>`<button class="lrow" data-a="sheet" data-v="hfolder:${esc(n)}">${ic('bookmark',22,1)}<span class="t"><b style="font-size:16px">${esc(n)}</b><small>${ids.length} hadis</small></span>${ic('right',20)}</button>`).join('')}`:''}`}
+  return `<div class="pad hcompact hmod"><div class="hhead"><div><h1>${tl('Hadis')}</h1><small>${(nK||0).toLocaleString('id-ID')} hadis offline · ${HKITAB.length} kitab</small></div><button class="ibtn" data-a="hhome" data-v="ilmu" aria-label="Ilmu hadis">${ic('book',22)}</button></div>
+  <label class="qsearch">${ic('search',20)}<input id="hq" data-in="hsearch" value="${esc(hquery)}" placeholder="Cari kata, teks Arab, nomor, atau topik" aria-label="Cari hadis"></label>
+  <div class="hfilters">${sel('g',[['all','Semua derajat'],['shahih','Shahih'],['hasan','Hasan'],['dhaif','Dhaif'],['maudhu','Maudhu\' (palsu)']],f.g,'check')}${sel('t',[['all','Semua tema']].concat(HTEMA),f.t,'spark')}${sel('r',HRIWAYAT,f.r,'user')}</div>
+  ${filtering?`<button class="link" data-a="hfreset" style="margin:-2px 0 6px">${ic('x',14)} Hapus filter</button>`:`<div class="hseg">${[['beranda','Beranda'],['ilmu','Ilmu hadis'],['tokoh','Tokoh'],['kitab','Kitab']].map(([k,l])=>`<button class="${tab===k?'on':''}" data-a="hhome" data-v="${k}">${l}</button>`).join('')}</div>`}
+  <div id="hres">${body}</div></div>`}
+async function hDlAll(){const miss=HKITAB.filter(k=>!S.hdl[k.id]);if(!miss.length)return;if(!navigator.onLine){showDlg({icon:'x',title:'Tidak ada internet',body:'<p>Sambungkan internet untuk mengunduh sekali.</p>',buttons:[{t:'OK',primary:true}]});return}
+  const o=showDlg({icon:'upload',title:'Mengunduh kitab hadis…',body:'<div class="spin"></div><p id="hdlp" class="mute" style="text-align:center">Menyiapkan…</p>',buttons:[]});o.querySelector('.ovbtns').remove();
+  let i=0;for(const k of miss){i++;const p=document.getElementById('hdlp');if(p)p.textContent=`${i}/${miss.length}: ${k.n}`;await dlKitab(k.id)}
+  o.remove();const n=HKITAB.reduce((s,k)=>s+(+S.hdl[k.id]||0),0);showDlg({icon:'check',title:'Perpustakaan lengkap',body:`<p><b>${n.toLocaleString('id-ID')}</b> hadis kini tersimpan dan bisa dicari offline.</p>`,buttons:[{t:'OK',primary:true}]});render(true)}
+
 /* ============ KIDS VIEWS ============ */
 const totalStars=()=>Object.values(S.kid.stars).reduce((a,b)=>a+b,0);
 const level=()=>Math.floor(S.kid.xp/100)+1;
@@ -4247,6 +4344,7 @@ const ACT={
  updcheck:()=>{checkUpdate2()},updgo:()=>{confirmUpdate()},updauto:()=>{S.updAuto=S.updAuto===false;save();render(true)},
  kmtab:v=>{S.kmTab=v;save();render(true)},kmlang:v=>{S.kmLang=v;save();resetR=true;render(true)},kmletter:v=>{S.kmLetter=S.kmLetter||{};S.kmLetter[S.kmLang||'id']=v;save();resetR=true;render(true)},
  natbackup:()=>{try{CahayaNative.saveText('cahaya-cadangan-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'cahaya',v:7,t:Date.now(),S}))}catch(_){toast('Gagal menyimpan')}},natnotif:()=>{try{CahayaNative.requestNotif()}catch(_){}},natexact:()=>{try{CahayaNative.openExactSettings()}catch(_){}},natbat:()=>{try{CahayaNative.requestBattery()}catch(_){}},nattest:()=>{try{const a=alS();CahayaNative.downloadSound(a.style,adzURL(a.style));CahayaNative.testAdzan(a.style,15);showDlg({icon:'clock',title:'Uji adzan dipasang',body:'<p>Adzan akan berbunyi <b>15 detik lagi</b>. Silakan tutup aplikasi atau kunci layar untuk mencoba.</p>',buttons:[{t:'OK',primary:true}]})}catch(_){}},
+ hhome:v=>{S.hhome=v;hquery='';save();resetR=true;render(true)},hfreset:()=>{S.hf={g:'all',t:'all',r:'all'};hquery='';save();render(true)},hdlall:()=>{hDlAll()},
  kibx:v=>{const k=dkey(dayDate(0)),o=kib(S.kid,k);o[v]=!o[v];if(o[v]){sfx('ok');S.kid.sx=S.kid.sx||{};if(!S.kid.sx[k+v]){S.kid.sx[k+v]=1;addXP(3);toast('+3 XP · MasyaAllah!')}}save();render(true)},kalon:()=>{const a=kAl(S.kid);a.on=!a.on;save();render(true)},kalsnd:v=>{kAl(S.kid).snd=v;save();render(true)},kalpar:v=>{const kd=S.kids.find(x=>x.id===v);if(kd){const a=kAl(kd);a.on=!a.on;save();render(true)}},
  kpray:v=>{const k=dkey(dayDate(0)),o=kib(S.kid,k);o[v]=!o[v];if(o[v]){sfx('ok');if(!S.kid.sx[k+v]){S.kid.sx[k+v]=1;addXP(5);toast(`+5 XP · ${PN[v]} tercatat!`)}if(P5.every(p=>o[p]))setTimeout(confetti,80)}save();render(true)},
  chest:()=>{if(Math.floor(S.kid.xp/100)<=S.kid.chests){toast('Kumpulkan XP lagi untuk membuka kotak ini!');return}S.kid.chests++;const s=pick(STICK);S.kid.stickers.push(s);save();sfx('chest');confetti();toast(`Kamu dapat stiker ${s}!`);render(true)},
@@ -4265,6 +4363,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset.in;
   if(k==='kamusq'){const q=e.target.value.trim().toLowerCase(),r=$('#kamres');if(r){const qa=deHarakat(q);const L=q?kamusAll().filter(w=>deHarakat(w[0]).includes(qa)||w[1].toLowerCase().replace(/[âîû']/g,c=>({'â':'a','î':'i','û':'u',"'":''})[c]).includes(q.replace(/'/g,''))||w[2].toLowerCase().includes(q)||w[3].toLowerCase().includes(q)):kamusAll().slice(0,40);r.innerHTML=L.slice(0,80).map(arWord).join('')||'<p class="mute">Tidak ditemukan.</p>'}}
   if(k==='kissearch'){const q=e.target.value.toLowerCase().trim(),r=$('#kres');if(r)r.innerHTML=q.length>1?(KISAH.filter(x=>[x.n,x.g,x.tempat,x.masa,x.k.join(' '),x.keut.join(' ')].join(' ').toLowerCase().includes(q)).map(kisahRow).join('')||'<p class="mute">Tidak ditemukan.</p>')+'<div style="height:12px"></div>':''}
   if(k==='dsearch'){const q=e.target.value.toLowerCase().trim(),r=$('#dres');if(r)r.innerHTML=q?(DOA2.filter(d=>(d.n+' '+d.t+' '+d.l).toLowerCase().includes(q)).map(doaCard).join('')||'<p class="mute">Tidak ditemukan.</p>'):''}
+  if(k==='hsel'){S.hf[e.target.dataset.k]=e.target.value;save();render(true);return}
   if(k==='hsearch'){hquery=e.target.value;const r=$('#hres');if(hquery.trim()){if(r)r.innerHTML=hResults()}else{render(true);const i=$('#hq');if(i)i.focus()}}
   if(k==='ksearch'){kquery=e.target.value;S.kpage=1;const r=$('#kres'),b=(sheet||'').split(':')[1];if(r&&HLIB[b])r.innerHTML=kitabList(b)}
   if(k==='qsearch'){qquery=e.target.value;const r=$('#qres');if(qquery.trim()){if(r)r.innerHTML=qResults(qquery)}else{render(true);const i=$('#qq');if(i){i.focus()}}}
