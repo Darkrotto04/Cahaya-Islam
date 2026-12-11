@@ -1,8 +1,7 @@
 {
-  "v": 31,
+  "v": 32,
   "date": "2026-12-12",
   "notes": [
-    "Akun aktif: daftar dan masuk dengan email + password atau Google",
-    "Buat username dan nama panggilan, lalu buat atau gabung party"
+    "Login Google di APK aktif (butuh APK android-v7 atau lebih baru)"
   ]
 }

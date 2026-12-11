@@ -2948,7 +2948,7 @@ for(const [id,bab] of Object.entries(KEND)){if(KBAB[id])KBAB[id].push(bab)}
 KBAB.musa.push([`Wafatnya Nabi Musa`,[`Nabi ﷺ menceritakan bahwa malaikat maut datang kepada Musa, dan Musa menamparnya hingga matanya rusak. Malaikat itu kembali kepada Allah, lalu diperintahkan menyampaikan bahwa Musa boleh meletakkan tangannya di atas punggung seekor sapi: setiap helai bulu yang tertutup tangannya menjadi satu tahun tambahan umurnya. Musa bertanya, "Lalu apa setelah itu?" Dijawab: "Kematian." Musa pun memilih saat itu juga, dan memohon agar didekatkan ke Tanah Suci sejauh lemparan batu.`,`Musa wafat sebelum Bani Israil memasuki Tanah Suci, dan Yusya' bin Nun menggantikannya. Nabi ﷺ juga menceritakan bahwa pada malam Isra' beliau melewati Musa yang sedang sholat di dalam kuburnya, di dekat bukit pasir merah (HR. Muslim).`],[[`Musa`,`Wahai Tuhanku, lalu apa setelah itu?`,`HR. Bukhari & Muslim`],[`Allah`,`Kemudian kematian.`,`HR. Bukhari & Muslim`],[`Musa`,`Kalau begitu, sekarang saja.`,`HR. Bukhari & Muslim`],[`Nabi Muhammad ﷺ`,`Seandainya aku berada di sana, niscaya aku tunjukkan kepada kalian kuburnya di tepi jalan, di dekat bukit pasir merah.`,`HR. Bukhari & Muslim`]]]);
 
 /* ============ V14: PEMBARUAN DARI DALAM APLIKASI ============ */
-const APP_VER=31;
+const APP_VER=32;
 let UPD=null,updBusy=false;
 const updNotes=j=>{const n=j&&j.notes;return Array.isArray(n)?n.map(String):n?String(n).split(/\n|(?<=\.)\s+(?=[A-Z])/).filter(Boolean):[]};
 async function checkUpdate(manual){if(!navigator.onLine){if(manual)toast('Tidak ada internet');return null}
@@ -4283,7 +4283,7 @@ queueMicrotask(()=>Object.assign(ACT,{
 
 /* ============ V30: AKUN (Firebase) + PARTY + PANTAU ANAK ============ */
 /* Konfigurasi project Firebase. Kosong = fitur akun belum aktif. */
-const FBCFG={apiKey:"AIzaSyAVE1qm8LQfYuHTPk5x9Np7a9Nu8W0lGMo",authDomain:"cahaya-islami.firebaseapp.com",projectId:"cahaya-islami",storageBucket:"cahaya-islami.firebasestorage.app",messagingSenderId:"165814595229",appId:"1:165814595229:web:31a345c332873dfa5bee74",webClientId:""};
+const FBCFG={apiKey:"AIzaSyAVE1qm8LQfYuHTPk5x9Np7a9Nu8W0lGMo",authDomain:"cahaya-islami.firebaseapp.com",projectId:"cahaya-islami",storageBucket:"cahaya-islami.firebasestorage.app",messagingSenderId:"165814595229",appId:"1:165814595229:web:31a345c332873dfa5bee74",webClientId:"165814595229-8vrfu1vgbpdcc7rri5oadefsrtoqaihb.apps.googleusercontent.com"};
 const FBV='10.14.1';
 let fbAuth=null,fbDb=null,fbUser=null,fbProf=null,fbLoading=null,fbErr='',fbBusy=false;
 const PC={parties:{},members:{},invites:[],my:[],stats:{},kstats:{},prog:{},at:{}};
