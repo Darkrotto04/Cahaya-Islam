@@ -1,10 +1,8 @@
 {
-  "v": 30,
-  "date": "2026-12-11",
+  "v": 31,
+  "date": "2026-12-12",
   "notes": [
-    "Akun baru: masuk dengan Google atau email + password, dengan username unik dan nama panggilan",
-    "Party: buat party pengajian/keluarga, undang lewat @username atau kode, peringkat sholat mingguan",
-    "Peran anak: wali bisa memantau detail ibadah harian anak",
-    "Cadangkan & pulihkan data ke akun"
+    "Akun aktif: daftar dan masuk dengan email + password atau Google",
+    "Buat username dan nama panggilan, lalu buat atau gabung party"
   ]
 }
