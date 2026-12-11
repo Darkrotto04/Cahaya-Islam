@@ -1,10 +1,10 @@
 {
-  "v": 29,
-  "date": "2026-12-10",
+  "v": 30,
+  "date": "2026-12-11",
   "notes": [
-    "Pengingat lainnya: ayat hari ini, hadis hari ini, dzikir pagi & petang, jaga sholat (pelacak), amalan Jumat, puasa sunnah besok, sahur, tahajud",
-    "Notifikasi tetap 'waktu sholat berikutnya' seperti Muslim Pro (APK native terbaru)",
-    "Ketuk notifikasi langsung membuka ayat, hadis, doa, atau halaman terkait",
-    "Atur di Pengaturan → Pengingat lainnya, atau dari halaman Pengingat adzan"
+    "Akun baru: masuk dengan Google atau email + password, dengan username unik dan nama panggilan",
+    "Party: buat party pengajian/keluarga, undang lewat @username atau kode, peringkat sholat mingguan",
+    "Peran anak: wali bisa memantau detail ibadah harian anak",
+    "Cadangkan & pulihkan data ke akun"
   ]
 }

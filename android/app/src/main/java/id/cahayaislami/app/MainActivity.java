@@ -190,7 +190,13 @@ public class MainActivity extends Activity {
 
     /** Fungsi yang bisa dipanggil dari JavaScript: window.CahayaNative.xxx() */
     class Bridge {
-        @JavascriptInterface public int version() { return 2; }
+        @JavascriptInterface public int version() { return 3; }
+
+        @JavascriptInterface public void googleSignIn(String webClientId) {
+            runOnUiThread(() -> GoogleAuth.signIn(MainActivity.this, webClientId, (tok, err) ->
+                    js("window.__nativeGoogle&&window.__nativeGoogle(" + org.json.JSONObject.quote(tok == null ? "" : tok)
+                            + "," + org.json.JSONObject.quote(err == null ? "" : err) + ")")));
+        }
 
         @JavascriptInterface public String takeRoute() {
             String r = pendingRoute;

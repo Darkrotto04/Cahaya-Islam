@@ -1,0 +1,92 @@
+rules_version = '2';
+// Aturan keamanan Firestore untuk Cahaya Islami.
+// Salin seluruh isi file ini ke Firebase Console → Firestore Database → Rules → Publish.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signed() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function party(pid) { return get(/databases/$(db)/documents/parties/$(pid)).data; }
+    function partyAfter(pid) { return getAfter(/databases/$(db)/documents/parties/$(pid)).data; }
+    function isMember(pid) { return exists(/databases/$(db)/documents/parties/$(pid)/members/$(me())); }
+    function isAdmin(pid) { return signed() && me() in party(pid).admins; }
+    function isAdminAfter(pid) { return signed() && me() in partyAfter(pid).admins; }
+    function invite(pid) { return get(/databases/$(db)/documents/invites/$(pid + '_' + me())).data; }
+    function hasInvite(pid) { return exists(/databases/$(db)/documents/invites/$(pid + '_' + me())); }
+
+    // Profil: nama panggilan & username terlihat oleh pengguna yang masuk (untuk undangan).
+    match /users/{uid} {
+      allow read: if signed();
+      allow create, update: if signed() && me() == uid;
+      match /myparties/{pid} { allow read, write: if signed() && me() == uid; }
+      match /private/{doc} { allow read, write: if signed() && me() == uid; }
+    }
+
+    // Username unik.
+    match /usernames/{name} {
+      allow read: if signed();
+      allow create: if signed() && request.resource.data.uid == me() && name.matches('^[a-z0-9_]{3,20}$');
+      allow delete: if signed() && resource.data.uid == me();
+    }
+
+    // Ringkasan mingguan (untuk peringkat party): hanya angka, terlihat oleh pengguna yang masuk.
+    match /stats/{uid} {
+      allow read: if signed();
+      allow write: if signed() && me() == uid;
+    }
+
+    // Detail ibadah harian: hanya pemilik dan wali (guardians) yang dipilih saat menerima undangan sebagai anak.
+    match /progress/{uid} {
+      allow read: if signed() && (me() == uid || me() in get(/databases/$(db)/documents/users/$(uid)).data.get('guardians', []));
+      allow write: if signed() && me() == uid;
+    }
+
+    // Profil anak yang dibuat orang tua (anak tanpa akun).
+    match /kids/{cid} {
+      allow read: if signed() && (resource.data.owner == me() || me() in resource.data.get('guardians', []));
+      allow create, update: if signed() && request.resource.data.owner == me();
+      allow delete: if signed() && resource.data.owner == me();
+    }
+    match /kidstats/{cid} {
+      allow read: if signed();
+      allow create: if signed() && request.resource.data.owner == me();
+      allow update: if signed() && resource.data.owner == me() && request.resource.data.owner == me();
+      allow delete: if signed() && resource.data.owner == me();
+    }
+
+    // Kode undangan party.
+    match /codes/{code} {
+      allow read: if signed();
+      allow create: if signed() && isAdminAfter(request.resource.data.pid);
+      allow delete: if signed() && isAdmin(resource.data.pid);
+    }
+
+    match /parties/{pid} {
+      allow read: if signed() && (isMember(pid) || hasInvite(pid));
+      allow create: if signed() && request.resource.data.owner == me() && request.resource.data.admins == [me()];
+      allow update: if isAdmin(pid) && request.resource.data.owner == resource.data.owner;
+      allow delete: if signed() && resource.data.owner == me();
+
+      match /members/{mid} {
+        allow read: if signed() && isMember(pid);
+        // Admin menambah anggota/profil anak.
+        allow create: if isAdminAfter(pid)
+          // Anggota menambah profil anaknya sendiri.
+          || (signed() && isMember(pid) && request.resource.data.kind == 'kid' && request.resource.data.owner == me())
+          // Bergabung sendiri lewat undangan atau kode.
+          || (signed() && mid == me() && request.resource.data.uid == me() && request.resource.data.kind == 'user'
+              && ((hasInvite(pid) && invite(pid).status == 'pending' && request.resource.data.role == invite(pid).role)
+                  || (request.resource.data.get('code', '') == party(pid).code && request.resource.data.role == 'anggota')));
+        allow update: if isAdmin(pid) || (signed() && mid == me() && request.resource.data.role == resource.data.role);
+        allow delete: if isAdmin(pid) || (signed() && (mid == me() || resource.data.get('owner', '') == me()));
+      }
+    }
+
+    match /invites/{iid} {
+      allow read: if signed() && (resource.data.to == me() || resource.data.from == me() || isAdmin(resource.data.pid));
+      allow create: if isAdmin(request.resource.data.pid) && request.resource.data.from == me()
+        && iid == request.resource.data.pid + '_' + request.resource.data.to;
+      allow update: if signed() && resource.data.to == me() && request.resource.data.to == me();
+      allow delete: if signed() && (resource.data.to == me() || resource.data.from == me() || isAdmin(resource.data.pid));
+    }
+  }
+}
