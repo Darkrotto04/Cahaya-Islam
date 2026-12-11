@@ -2948,7 +2948,7 @@ for(const [id,bab] of Object.entries(KEND)){if(KBAB[id])KBAB[id].push(bab)}
 KBAB.musa.push([`Wafatnya Nabi Musa`,[`Nabi ﷺ menceritakan bahwa malaikat maut datang kepada Musa, dan Musa menamparnya hingga matanya rusak. Malaikat itu kembali kepada Allah, lalu diperintahkan menyampaikan bahwa Musa boleh meletakkan tangannya di atas punggung seekor sapi: setiap helai bulu yang tertutup tangannya menjadi satu tahun tambahan umurnya. Musa bertanya, "Lalu apa setelah itu?" Dijawab: "Kematian." Musa pun memilih saat itu juga, dan memohon agar didekatkan ke Tanah Suci sejauh lemparan batu.`,`Musa wafat sebelum Bani Israil memasuki Tanah Suci, dan Yusya' bin Nun menggantikannya. Nabi ﷺ juga menceritakan bahwa pada malam Isra' beliau melewati Musa yang sedang sholat di dalam kuburnya, di dekat bukit pasir merah (HR. Muslim).`],[[`Musa`,`Wahai Tuhanku, lalu apa setelah itu?`,`HR. Bukhari & Muslim`],[`Allah`,`Kemudian kematian.`,`HR. Bukhari & Muslim`],[`Musa`,`Kalau begitu, sekarang saja.`,`HR. Bukhari & Muslim`],[`Nabi Muhammad ﷺ`,`Seandainya aku berada di sana, niscaya aku tunjukkan kepada kalian kuburnya di tepi jalan, di dekat bukit pasir merah.`,`HR. Bukhari & Muslim`]]]);
 
 /* ============ V14: PEMBARUAN DARI DALAM APLIKASI ============ */
-const APP_VER=32;
+const APP_VER=33;
 let UPD=null,updBusy=false;
 const updNotes=j=>{const n=j&&j.notes;return Array.isArray(n)?n.map(String):n?String(n).split(/\n|(?<=\.)\s+(?=[A-Z])/).filter(Boolean):[]};
 async function checkUpdate(manual){if(!navigator.onLine){if(manual)toast('Tidak ada internet');return null}
@@ -4285,20 +4285,21 @@ queueMicrotask(()=>Object.assign(ACT,{
 /* Konfigurasi project Firebase. Kosong = fitur akun belum aktif. */
 const FBCFG={apiKey:"AIzaSyAVE1qm8LQfYuHTPk5x9Np7a9Nu8W0lGMo",authDomain:"cahaya-islami.firebaseapp.com",projectId:"cahaya-islami",storageBucket:"cahaya-islami.firebasestorage.app",messagingSenderId:"165814595229",appId:"1:165814595229:web:31a345c332873dfa5bee74",webClientId:"165814595229-8vrfu1vgbpdcc7rri5oadefsrtoqaihb.apps.googleusercontent.com"};
 const FBV='10.14.1';
-let fbAuth=null,fbDb=null,fbUser=null,fbProf=null,fbLoading=null,fbErr='',fbBusy=false;
+let fbAuth=null,fbDb=null,fbUser=null,fbProf=null,fbLoading=null,fbErr='',fbBusy=false,fbFail=0;
 const PC={parties:{},members:{},invites:[],my:[],stats:{},kstats:{},prog:{},at:{}};
 const fbOn=()=>!!(FBCFG&&FBCFG.apiKey&&FBCFG.projectId);
 function fbLoad(){if(!fbOn())return Promise.reject(new Error('off'));if(fbLoading)return fbLoading;
   fbLoading=(async()=>{const L=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Tidak bisa memuat layanan akun. Periksa internet.'));document.head.appendChild(s)});
     const b=`https://www.gstatic.com/firebasejs/${FBV}/`;await L(b+'firebase-app-compat.js');await Promise.all([L(b+'firebase-auth-compat.js'),L(b+'firebase-firestore-compat.js')]);
     if(!firebase.apps.length)firebase.initializeApp(FBCFG);fbAuth=firebase.auth();fbDb=firebase.firestore();
-    try{await fbAuth.getRedirectResult()}catch(e){fbErr=fbMsg(e)}
+    if(!NATIVE){try{await fbAuth.getRedirectResult()}catch(e){fbErr=fbMsg(e)}}
     await new Promise(res=>{let first=true;fbAuth.onAuthStateChanged(async u=>{if((u&&u.uid)!==(fbUser&&fbUser.uid)){Object.assign(PC,{parties:{},members:{},invites:[],my:[],stats:{},kstats:{},prog:{},at:{},pinv:{}});fbLastHash={}}fbUser=u;fbProf=null;
       if(u){try{const d=await fbDb.doc('users/'+u.uid).get();fbProf=d.exists?d.data():null}catch(e){fbErr=fbMsg(e)}
         S.fbu={uid:u.uid,email:u.email||'',nick:fbProf?fbProf.nick:'',username:fbProf?fbProf.username:''};if(fbProf){fbSyncSoon(1200);fbInvites()}}
       else{S.fbu=null;PC.my=[];PC.invites=[]}
       save0();if(first){first=false;res()}fbRefresh()})})})();
-  fbLoading.catch(e=>{fbErr=e.message;fbLoading=null;fbRefresh()});return fbLoading}
+  fbLoading.catch(e=>{fbErr=(e&&e.message)||'Gagal memuat layanan akun';fbFail=Date.now();fbLoading=null;document.querySelectorAll('script[src*="gstatic.com/firebasejs"]').forEach(x=>x.remove());fbRefresh()});return fbLoading}
+const fbAuto=()=>{if(!fbLoading&&!fbAuth&&!fbFail)fbLoad().catch(()=>{})};
 function fbRefresh(){if(sheet&&/^(set-akun|party|pnew|pjoin|pinv|pm)/.test(sheet))render(true)}
 function fbMsg(e){const c=(e&&e.code)||'',M={'auth/invalid-email':'Format email tidak valid','auth/user-not-found':'Akun tidak ditemukan','auth/wrong-password':'Password salah','auth/invalid-credential':'Email atau password salah','auth/invalid-login-credentials':'Email atau password salah','auth/email-already-in-use':'Email sudah terdaftar. Silakan masuk.','auth/weak-password':'Password minimal 6 karakter','auth/too-many-requests':'Terlalu banyak percobaan. Coba lagi nanti.','auth/network-request-failed':'Tidak ada koneksi internet','auth/popup-closed-by-user':'Login dibatalkan','auth/cancelled-popup-request':'Login dibatalkan','auth/account-exists-with-different-credential':'Email ini sudah terdaftar dengan cara login lain','auth/unauthorized-domain':'Domain belum diizinkan di Firebase (Authorized domains)','permission-denied':'Akses ditolak','unavailable':'Server tidak terjangkau. Periksa internet.'};return M[c]||(e&&e.message)||String(e)}
 const fbTs=()=>firebase.firestore.FieldValue.serverTimestamp();
@@ -4409,8 +4410,8 @@ const fbErrBox=()=>fbErr?`<div class="card warnc" style="margin:0 0 12px">${ic('
 const avatar=(n,c,ph,s=44)=>ph?`<img src="${esc(ph)}" alt="" width="${s}" height="${s}" style="border-radius:50%;flex:none" referrerpolicy="no-referrer">`:`<span class="av" style="width:${s}px;height:${s}px;flex:none;background:${c||'var(--heroc,var(--acc))'};display:grid;place-items:center;border-radius:50%;color:#fff;font-weight:800">${esc((n||'?')[0].toUpperCase())}</span>`;
 function AkunV2(){
   if(!fbOn())return `<div class="card knote">${ic('user',18)}<span><b>Server akun belum aktif.</b> Fitur akun, username, dan party membutuhkan project Firebase dari pengelola aplikasi. Data tetap aman tersimpan di HP ini.</span></div>`;
-  if(!fbLoading){fbLoad().catch(()=>{})}
-  if(!fbAuth)return `${fbErrBox()}<div class="card" style="text-align:center"><p class="mute">Menyiapkan akun…</p></div>`;
+  fbAuto();
+  if(!fbAuth)return fbFail?`${fbErrBox()}<button class="btn" style="width:100%" data-a="fbretry">Coba lagi</button>`:`<div class="card" style="text-align:center"><p class="mute">Menyiapkan akun…</p></div>`;
   if(!fbUser){const mode=S.fbMode||'masuk';
     return `${fbErrBox()}<p style="margin-top:0">Masuk untuk punya <b>username</b>, ikut <b>party</b> pengajian atau keluarga, memantau ibadah anak, dan mencadangkan progres ke akun.</p>
     <button class="btn" style="width:100%;margin-bottom:14px;background:#fff;color:#1f1f1f;border:1px solid var(--line)" data-a="fbg" ${fbBusy?'disabled':''}><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.4 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.7-3.9-13.6-9.6l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg> ${fbBusy?'Memproses…':'Lanjutkan dengan Google'}</button>
@@ -4435,7 +4436,7 @@ function AkunV2(){
     ${S.fbBack?`<p class="mute" style="margin:8px 0 0">Cadangan terakhir: ${new Date(S.fbBack).toLocaleString('id-ID')}</p>`:''}</div>
   <button class="btn" style="width:100%;background:var(--danger)" data-a="fbout">Keluar dari akun</button>`}
 function needLogin(){return !fbOn()?AkunV2():(!fbUser||!fbProf)?`<div class="card knote">${ic('user',18)}<span>Masuk dan buat profil dulu untuk memakai party.</span></div><button class="btn" style="width:100%" data-a="sheet" data-v="set-akun">Masuk / daftar</button>`:''}
-function PartyHome(){const nl=needLogin();if(nl){if(fbOn()&&!fbLoading)fbLoad().catch(()=>{});return nl}pLoadMy();if(!PC.at.inv||Date.now()-PC.at.inv>20000){PC.at.inv=Date.now();fbInvites()}
+function PartyHome(){const nl=needLogin();if(nl){if(fbOn())fbAuto();return nl}pLoadMy();if(!PC.at.inv||Date.now()-PC.at.inv>20000){PC.at.inv=Date.now();fbInvites()}
   const L=PC.my.map(id=>PC.parties[id]).filter(Boolean);
   return `${PC.invites.length?`<div class="card" style="border:2px solid var(--heroc,var(--acc))"><h3>Undangan masuk</h3>${PC.invites.map(v=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(v.pname)}</b><div class="mute">dari ${esc(v.fromNick)} (@${esc(v.fromUser)}) · sebagai <b>${PROLE[v.role]}</b></div>${v.role==='anak'?`<small class="mute">Sebagai anak, pengundang menjadi wali dan bisa melihat detail ibadah harianmu.</small>`:''}<div class="duo" style="margin-top:8px"><button class="btn" data-a="pacc" data-v="${v.id}|1">Terima</button><button class="btn" style="background:var(--c2)" data-a="pacc" data-v="${v.id}|0">Tolak</button></div></div>`).join('')}</div>`:''}
   <div class="duo" style="margin-bottom:12px"><button class="btn" data-a="sheet" data-v="pnew">${ic('plus',16)} Buat party</button><button class="btn" style="background:var(--c2)" data-a="sheet" data-v="pjoin">Gabung pakai kode</button></div>
@@ -4478,6 +4479,7 @@ function PartyMember(pid,mid){const ms=PC.members[pid]||[],m=ms.find(x=>x.id===m
 /* muat akun di latar bila pernah login */
 setTimeout(()=>{if(fbOn()&&S.fbu)fbLoad().catch(()=>{})},2500);
 queueMicrotask(()=>Object.assign(ACT,{
+  fbretry:()=>{fbFail=0;fbErr='';fbLoad().catch(()=>{});render(true)},
   fbg:()=>fbGoogle(),fbmode:v=>{S.fbMode=v;fbErr='';save0();render(true)},fbemail:v=>{const e=$('#fbem');if(e)S.fbEmail=e.value.trim();fbEmail(v)},fbout:()=>fbOut(),fbprof:()=>fbMakeProfile(),fbnick:()=>fbNick(),
   fbbackup:()=>fbBackup(),fbrestore:()=>showDlg({icon:'upload',title:'Pulihkan dari akun?',body:'<p>Data di HP ini akan diganti dengan cadangan terakhir di akunmu.</p>',buttons:[{t:'Batal'},{t:'Pulihkan',primary:true,fn:fbRestore}]}),
   pntype:v=>{S.pnewType=v;render(true)},pcreate:()=>pCreate(),pjoin:()=>pJoinCode(),pinv:v=>pInvite(v),pinvrole:v=>{S.pinvRole=v;render(true)},

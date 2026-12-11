@@ -72,6 +72,8 @@ public class MainActivity extends Activity {
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
                 if (HOST.equals(u.getHost())) return false;
+                // iframe (mis. Firebase Auth) tetap dimuat di dalam WebView, jangan dibuka di browser
+                if (!r.isForMainFrame()) return false;
                 try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) {}
                 return true;
             }
