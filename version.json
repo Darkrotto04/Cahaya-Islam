@@ -1,8 +1,8 @@
 {
-  "v": 33,
+  "v": 34,
   "date": "2026-12-12",
   "notes": [
-    "Perbaikan: aplikasi macet saat layanan akun gagal dimuat",
-    "Jika gagal, kini tampil pesan error dan tombol Coba lagi"
+    "Perbaikan: halaman Akun error 'firebase is not defined'",
+    "Layanan akun kini dimuat dari server aplikasi sendiri (lebih cepat dan stabil)"
   ]
 }

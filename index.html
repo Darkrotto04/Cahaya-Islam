@@ -2948,7 +2948,7 @@ for(const [id,bab] of Object.entries(KEND)){if(KBAB[id])KBAB[id].push(bab)}
 KBAB.musa.push([`Wafatnya Nabi Musa`,[`Nabi ﷺ menceritakan bahwa malaikat maut datang kepada Musa, dan Musa menamparnya hingga matanya rusak. Malaikat itu kembali kepada Allah, lalu diperintahkan menyampaikan bahwa Musa boleh meletakkan tangannya di atas punggung seekor sapi: setiap helai bulu yang tertutup tangannya menjadi satu tahun tambahan umurnya. Musa bertanya, "Lalu apa setelah itu?" Dijawab: "Kematian." Musa pun memilih saat itu juga, dan memohon agar didekatkan ke Tanah Suci sejauh lemparan batu.`,`Musa wafat sebelum Bani Israil memasuki Tanah Suci, dan Yusya' bin Nun menggantikannya. Nabi ﷺ juga menceritakan bahwa pada malam Isra' beliau melewati Musa yang sedang sholat di dalam kuburnya, di dekat bukit pasir merah (HR. Muslim).`],[[`Musa`,`Wahai Tuhanku, lalu apa setelah itu?`,`HR. Bukhari & Muslim`],[`Allah`,`Kemudian kematian.`,`HR. Bukhari & Muslim`],[`Musa`,`Kalau begitu, sekarang saja.`,`HR. Bukhari & Muslim`],[`Nabi Muhammad ﷺ`,`Seandainya aku berada di sana, niscaya aku tunjukkan kepada kalian kuburnya di tepi jalan, di dekat bukit pasir merah.`,`HR. Bukhari & Muslim`]]]);
 
 /* ============ V14: PEMBARUAN DARI DALAM APLIKASI ============ */
-const APP_VER=33;
+const APP_VER=34;
 let UPD=null,updBusy=false;
 const updNotes=j=>{const n=j&&j.notes;return Array.isArray(n)?n.map(String):n?String(n).split(/\n|(?<=\.)\s+(?=[A-Z])/).filter(Boolean):[]};
 async function checkUpdate(manual){if(!navigator.onLine){if(manual)toast('Tidak ada internet');return null}
@@ -4290,7 +4290,7 @@ const PC={parties:{},members:{},invites:[],my:[],stats:{},kstats:{},prog:{},at:{
 const fbOn=()=>!!(FBCFG&&FBCFG.apiKey&&FBCFG.projectId);
 function fbLoad(){if(!fbOn())return Promise.reject(new Error('off'));if(fbLoading)return fbLoading;
   fbLoading=(async()=>{const L=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Tidak bisa memuat layanan akun. Periksa internet.'));document.head.appendChild(s)});
-    const b=`https://www.gstatic.com/firebasejs/${FBV}/`;await L(b+'firebase-app-compat.js');await Promise.all([L(b+'firebase-auth-compat.js'),L(b+'firebase-firestore-compat.js')]);
+    const b='fb/';await L(b+'firebase-app-compat.js');await Promise.all([L(b+'firebase-auth-compat.js'),L(b+'firebase-firestore-compat.js')]);
     if(!firebase.apps.length)firebase.initializeApp(FBCFG);fbAuth=firebase.auth();fbDb=firebase.firestore();
     if(!NATIVE){try{await fbAuth.getRedirectResult()}catch(e){fbErr=fbMsg(e)}}
     await new Promise(res=>{let first=true;fbAuth.onAuthStateChanged(async u=>{if((u&&u.uid)!==(fbUser&&fbUser.uid)){Object.assign(PC,{parties:{},members:{},invites:[],my:[],stats:{},kstats:{},prog:{},at:{},pinv:{}});fbLastHash={}}fbUser=u;fbProf=null;
@@ -4528,8 +4528,8 @@ function K(){
   if(G)return Game();
   if(!S.kid.profile||S.kv==='profile')return Profile();
   let body;const v=S.kv;
-  if(v==='home')body=KHome();else if(v==='map')body=Map();else if(v.startsWith('mod:'))body=Module(v.slice(4));else if(v.startsWith('lesson:'))body=Lesson(v.slice(7));
-  else if(v==='hija')body=Hija();else if(v==='rukun')body=Rukun();else if(v==='asma')body=Asma();else if(v==='abc')body=Abc();else if(v==='talk')body=Talk();else if(v==='doa')body=KDoa();else if(v==='vocab')body=Vocab();else if(v==='sholat')body=KSholat();else if(v==='badges')body=Badges();else body=Map();
+  if(v==='home')body=KHome();else if(v==='map')body=KMapView();else if(v.startsWith('mod:'))body=Module(v.slice(4));else if(v.startsWith('lesson:'))body=Lesson(v.slice(7));
+  else if(v==='hija')body=Hija();else if(v==='rukun')body=Rukun();else if(v==='asma')body=Asma();else if(v==='abc')body=Abc();else if(v==='talk')body=Talk();else if(v==='doa')body=KDoa();else if(v==='vocab')body=Vocab();else if(v==='sholat')body=KSholat();else if(v==='badges')body=Badges();else body=KMapView();
   const tab=v==='home'?'home':v==='sholat'?'sholat':v==='badges'?'badges':'map';
   const xpIn=S.kid.xp%100;
   return `<header class="khead"><button class="who" data-a="go" data-v="profile" aria-label="Ganti profil">${nuri('idle',48)}<span><b>Halo, ${esc(S.kid.name||(isAdik()?'Adik':'Kakak'))}!</b><small style="font-weight:700;color:#7d8aa5">Level ${level()} · ${isAdik()?'Adik':'Kakak'}</small><span class="xpbar"><i style="width:${xpIn}%"></i></span></span></button>
@@ -4537,7 +4537,7 @@ function K(){
   <div class="scr" id="scr">${body}</div>
   <nav class="nav">${[['home','heart','Beranda'],['map','map','Peta'],['sholat','sun','Sholat-ku'],['badges','trophy','Hadiah']].map(([k,i,l])=>`<button data-a="go" data-v="${k}" class="${tab===k?'on':''}">${ic(i,26,tab===k)}${l}</button>`).join('')}</nav>${gate?Gate():''}`;
 }
-function Map(){
+function KMapView(){
   const n=ISL.length,H=n*168+200,X=i=>i%2?70:30,Y=i=>110+i*168;
   let d=`M${X(0)} ${Y(0)}`;for(let i=1;i<n;i++)d+=` C${X(i-1)} ${Y(i-1)+90},${X(i)} ${Y(i)-90},${X(i)} ${Y(i)}`;
   const chestReady=Math.floor(S.kid.xp/100)>S.kid.chests;
@@ -4553,7 +4553,7 @@ function Module(m){const M=MOD[m];let g='';
   return backBar('map','Peta')+`<div class="mas">${nuri('idle',60)}<div><p class="ktitle">${M.n}</p><b style="color:#7d8aa5">${M.sub} · ${M.t.length} materi</b></div></div><div style="padding:0 14px 20px">${rows}</div>`;
 }
 const fxHtml=f=>`<div class="fx">${f.split('|').map((p,i)=>{const[t,r]=p.split('~');return (i?'<em>+</em>':'')+`<span class="${r}">${esc(t)}</span>`}).join('')}</div>`;
-function Lesson(id){const t=ALLT[id];if(!t)return Map();const M=MOD[t.m];
+function Lesson(id){const t=ALLT[id];if(!t)return KMapView();const M=MOD[t.m];
   const sg=[['+','#3fcf9a','Positif'],['−','#ff6f7d','Negatif'],['?','#59b8ff','Tanya']];
   return backBar('mod:'+t.m,M.n)+`<div class="mas">${nuri('happy',72)}<div class="bubble">${t.i}</div></div>
   <div class="kcard"><p class="ktitle" style="font-size:24px;margin-bottom:10px">${t.n}</p><b style="color:#7d8aa5;font-size:14px">RUMUS AJAIB</b>${fxHtml(t.f)}</div>
