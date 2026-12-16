@@ -1,8 +1,9 @@
 {
-  "v": 34,
-  "date": "2026-12-12",
+  "v": 35,
+  "date": "2026-12-16",
   "notes": [
-    "Perbaikan: halaman Akun error 'firebase is not defined'",
-    "Layanan akun kini dimuat dari server aplikasi sendiri (lebih cepat dan stabil)"
+    "Party: kartu Status party (anggota, aktif hari ini, persentase sholat, peranmu)",
+    "Party: tab Progres belajar — level, XP, bintang & lencana anak; bacaan Al-Qur'an & hafalan dewasa",
+    "APK android-v9: adzan berhenti dengan tombol volume atau tombol power, menggeser/mengetuk notifikasi"
   ]
 }

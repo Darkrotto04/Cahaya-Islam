@@ -136,6 +136,17 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    public boolean dispatchKeyEvent(android.view.KeyEvent e) {
+        int k = e.getKeyCode();
+        if (AdzanService.playing && (k == android.view.KeyEvent.KEYCODE_VOLUME_UP || k == android.view.KeyEvent.KEYCODE_VOLUME_DOWN)) {
+            if (e.getAction() == android.view.KeyEvent.ACTION_DOWN)
+                startService(new Intent(this, AdzanService.class).setAction(AdzanService.ACTION_STOP));
+            return true;
+        }
+        return super.dispatchKeyEvent(e);
+    }
+
+    @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
@@ -146,6 +157,10 @@ public class MainActivity extends Activity {
 
     private void takeRouteFrom(Intent intent) {
         if (intent == null) return;
+        if (intent.getBooleanExtra("stopAdzan", false)) {
+            intent.removeExtra("stopAdzan");
+            startService(new Intent(this, AdzanService.class).setAction(AdzanService.ACTION_STOP));
+        }
         String r = intent.getStringExtra("route");
         if (r != null && !r.isEmpty()) {
             pendingRoute = r;

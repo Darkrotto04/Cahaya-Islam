@@ -2948,7 +2948,7 @@ for(const [id,bab] of Object.entries(KEND)){if(KBAB[id])KBAB[id].push(bab)}
 KBAB.musa.push([`Wafatnya Nabi Musa`,[`Nabi ﷺ menceritakan bahwa malaikat maut datang kepada Musa, dan Musa menamparnya hingga matanya rusak. Malaikat itu kembali kepada Allah, lalu diperintahkan menyampaikan bahwa Musa boleh meletakkan tangannya di atas punggung seekor sapi: setiap helai bulu yang tertutup tangannya menjadi satu tahun tambahan umurnya. Musa bertanya, "Lalu apa setelah itu?" Dijawab: "Kematian." Musa pun memilih saat itu juga, dan memohon agar didekatkan ke Tanah Suci sejauh lemparan batu.`,`Musa wafat sebelum Bani Israil memasuki Tanah Suci, dan Yusya' bin Nun menggantikannya. Nabi ﷺ juga menceritakan bahwa pada malam Isra' beliau melewati Musa yang sedang sholat di dalam kuburnya, di dekat bukit pasir merah (HR. Muslim).`],[[`Musa`,`Wahai Tuhanku, lalu apa setelah itu?`,`HR. Bukhari & Muslim`],[`Allah`,`Kemudian kematian.`,`HR. Bukhari & Muslim`],[`Musa`,`Kalau begitu, sekarang saja.`,`HR. Bukhari & Muslim`],[`Nabi Muhammad ﷺ`,`Seandainya aku berada di sana, niscaya aku tunjukkan kepada kalian kuburnya di tepi jalan, di dekat bukit pasir merah.`,`HR. Bukhari & Muslim`]]]);
 
 /* ============ V14: PEMBARUAN DARI DALAM APLIKASI ============ */
-const APP_VER=34;
+const APP_VER=35;
 let UPD=null,updBusy=false;
 const updNotes=j=>{const n=j&&j.notes;return Array.isArray(n)?n.map(String):n?String(n).split(/\n|(?<=\.)\s+(?=[A-Z])/).filter(Boolean):[]};
 async function checkUpdate(manual){if(!navigator.onLine){if(manual)toast('Tidak ada internet');return null}
@@ -4340,15 +4340,19 @@ function fbDays(src){const out={};for(let i=-29;i<=0;i++){const k=dkey(dayDate(i
 function fbStat(days){let week=0,xw=0;for(let i=-6;i<=0;i++){const v=days[dkey(dayDate(i))];if(v){week+=v.p.length;xw+=v.x.length}}
   let st=0;for(let i=0;i<30;i++){const v=days[dkey(dayDate(-i))];if(v&&v.p.length===5)st++;else if(i===0)continue;else break}
   const t=days[dkey(dayDate(0))];return{week,xw,streak:st,today:t?t.p.length:0}}
+function fbKid(k){if(!k)return{};const xp=k.xp||0;return{xp,lv:Math.floor(xp/100)+1,stars:Object.values(k.stars||{}).reduce((a,b)=>a+(+b||0),0),kstreak:k.streak||0,badges:(k.badges||[]).length}}
+function fbLearn(kd){let qread=0,hafal=0;try{qread=Object.entries(S.q.readMax||{}).reduce((a,[x,m])=>a+Math.min(m,SLAT[x-1].c),0)}catch(_){}try{hafal=Object.values(S.q.hafal||{}).filter(Boolean).length}catch(_){}
+  return Object.assign({qread,qpct:Math.round(qread/TOTAL_AYAT*1000)/10,hafal},kd?fbKid(kd):{})}
 const PL={f:'fajr',d:'dhuhr',a:'asr',m:'maghrib',i:'isha'};
 async function fbSync(){if(!fbUser||!fbProf||!navigator.onLine)return;const uid=fbUser.uid,b=fbDb.batch();let n=0;
   const kd=(S.kids||[]).find(k=>k.id===S.kidActive);
   const days=fbDays(k=>Object.assign({},S.prayed[k]||{},fbProf.child&&kd&&kd.ib?kd.ib[k]||{}:{}));
-  const st=Object.assign({nick:fbProf.nick,username:fbProf.username,photo:fbProf.photo||''},fbStat(days));
+  const lp=fbLearn(fbProf.child&&kd?kd:null);
+  const st=Object.assign({nick:fbProf.nick,username:fbProf.username,photo:fbProf.photo||''},fbStat(days),lp);
   const h1=JSON.stringify(days),h2=JSON.stringify(st);
   if(fbLastHash.p!==h1){b.set(fbDb.doc('progress/'+uid),{days:h1==='{}'?{}:days,upd:fbTs()});n++}
   if(fbLastHash.s!==h2){b.set(fbDb.doc('stats/'+uid),Object.assign({upd:fbTs()},st));n++}
-  const ks={};for(const k of (S.kids||[]).filter(k=>k.cloud)){const cid=uid+'_'+k.id,kdays=fbDays(x=>(k.ib||{})[x]),ksx=Object.assign({owner:uid,name:k.name||'Anak',color:k.color||'',xp:k.xp||0},fbStat(kdays)),hk=JSON.stringify([kdays,ksx]);ks[cid]=hk;
+  const ks={};for(const k of (S.kids||[]).filter(k=>k.cloud)){const cid=uid+'_'+k.id,kdays=fbDays(x=>(k.ib||{})[x]),ksx=Object.assign({owner:uid,name:k.name||'Anak',color:k.color||''},fbStat(kdays),fbKid(k)),hk=JSON.stringify([kdays,ksx]);ks[cid]=hk;
     if(fbLastHash['k'+cid]!==hk){b.set(fbDb.doc('kids/'+cid),{owner:uid,name:ksx.name,color:ksx.color,guardians:[uid],days:kdays,upd:fbTs()});b.set(fbDb.doc('kidstats/'+cid),Object.assign({upd:fbTs()},ksx));n++}}
   if(!n)return;await b.commit();fbLastHash.p=h1;fbLastHash.s=h2;for(const c in ks)fbLastHash['k'+c]=ks[c];S.fbSync=Date.now();save0()}
 /* ---------- cadangan ke akun ---------- */
@@ -4454,11 +4458,20 @@ function PartyDetail(pid){const nl=needLogin();if(nl)return nl;pLoad(pid);const 
   const myKids=(S.kids||[]).filter(k=>k.profile&&!ms.some(m=>m.cid===fbUser.uid+'_'+k.id)),pend=(PC.pinv&&PC.pinv[pid])||[];
   return `<div class="tophead" style="margin:0 0 12px;border-radius:20px"><h1 style="margin:0;font-family:inherit;font-size:26px">${esc(p.name)}</h1><p style="margin:4px 0 0;opacity:.9">${PTYPE[p.type]||''} · ${ms.length} anggota</p>${p.desc?`<p style="margin:6px 0 0;opacity:.85">${esc(p.desc)}</p>`:''}
     <div style="display:flex;gap:8px;align-items:center;margin-top:10px"><span style="background:#fff3;padding:6px 12px;border-radius:10px;font-weight:800;letter-spacing:3px">${esc(p.code)}</span><button class="btn" style="background:#fff;color:#222;padding:8px 14px" data-a="pshare" data-v="${pid}">Bagikan undangan</button></div></div>
+  ${(()=>{const me=ms.find(m=>m.uid===fbUser.uid),tot=ms.length,act=ms.filter(m=>{const s=mStat(m);return s&&s.today>0}).length,kids=ms.filter(m=>m.role==='anak').length,wk=ms.reduce((a,m)=>a+((mStat(m)||{}).week||0),0),cr=p.created&&p.created.toDate?p.created.toDate():null;
+    return `<div class="card"><h3>Status party</h3><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin-bottom:8px"><div><b style="font-size:20px">${tot}</b><small class="mute" style="display:block">anggota</small></div><div><b style="font-size:20px">${act}</b><small class="mute" style="display:block">aktif hari ini</small></div><div><b style="font-size:20px">${tot?Math.round(wk/(tot*35)*100):0}%</b><small class="mute" style="display:block">sholat 7 hari</small></div></div>
+    <p class="mute" style="margin:0">Peranmu: <b>${PROLE[(me||{}).role]||'-'}</b>${kids?` · ${kids} anak dipantau`:''}${cr?` · dibuat ${cr.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}`:''}</p></div>`})()}
+  <div class="tseg" style="background:var(--c2);margin:0 0 12px">${[['ibadah','Ibadah'],['belajar','Progres belajar']].map(([k,l])=>`<button class="${(S.ptab||'ibadah')===k?'on':''}" data-a="ptab" data-v="${k}" style="${(S.ptab||'ibadah')===k?'':'color:var(--ink)'}">${l}</button>`).join('')}</div>
+  ${(S.ptab||'ibadah')==='belajar'?`<div class="card"><h3>Progres belajar</h3><p class="mute" style="margin:0 0 6px">Anak: level, XP, bintang & lencana dari Mode Anak. Dewasa: bacaan Al-Qur'an & hafalan.</p>
+    ${ms.slice().sort((a,b)=>((mStat(b)||{}).xp||0)-((mStat(a)||{}).xp||0)||((mStat(b)||{}).qread||0)-((mStat(a)||{}).qread||0)).map(m=>{const s=mStat(m)||{},kidish=m.kind==='kid'||s.xp!=null;
+      return `<button class="lrow" style="width:100%;text-align:left;display:flex;gap:10px;align-items:center;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit" data-a="sheet" data-v="pm:${pid}:${m.id}">${avatar(m.nick,m.kind==='kid'?(s.color||'#e98a3a'):'',m.kind==='kid'?'':(s.photo||''),38)}
+      <span style="flex:1;min-width:0"><b>${esc(m.nick||'?')}</b><small class="mute" style="display:block">${kidish?`Level ${s.lv||1} · ${s.xp||0} XP · ⭐ ${s.stars||0} · 🏅 ${s.badges||0}${s.kstreak?` · 🔥 ${s.kstreak} hari`:''}`:''}${kidish&&s.qread?' · ':''}${s.qread?`Al-Qur'an ${s.qpct||0}% (${(s.qread||0).toLocaleString('id-ID')} ayat)${s.hafal?` · hafal ${s.hafal} ayat`:''}`:(kidish?'':'Belum ada progres')}</small>
+      ${kidish?`<span style="display:block;height:6px;border-radius:4px;background:var(--c2);margin-top:6px;overflow:hidden"><i style="display:block;height:100%;width:${(s.xp||0)%100}%;background:#e98a3a"></i></span>`:s.qread?`<span style="display:block;height:6px;border-radius:4px;background:var(--c2);margin-top:6px;overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100,s.qpct||0)}%;background:var(--heroc,var(--acc))"></i></span>`:''}</span></button>`}).join('')}</div>`:`
   <div class="card"><h3>Peringkat minggu ini</h3><p class="mute" style="margin:0 0 6px">Sholat 5 waktu yang tercatat 7 hari terakhir (maks. 35).</p>
     ${rank.map((m,i)=>{const s=mStat(m)||{},mine=m.uid===fbUser.uid||m.owner===fbUser.uid;return `<button class="lrow" style="width:100%;text-align:left;display:flex;gap:10px;align-items:center;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit" data-a="sheet" data-v="pm:${pid}:${m.id}">
       <b style="width:22px;text-align:center;color:${med[i]||'var(--sub)'}">${i+1}</b>${avatar(m.nick,m.kind==='kid'?(s.color||'#e98a3a'):'',m.kind==='kid'?'':(s.photo||''),38)}
       <span style="flex:1;min-width:0"><b>${esc(m.nick||'?')}</b>${mine?' <small class="mute">(kamu)</small>':''}<small class="mute" style="display:block">${PROLE[m.role]||''}${m.kind==='kid'?' · profil dari '+esc(m.ownerNick||''):m.username?' · @'+esc(m.username):''}</small></span>
-      <span style="text-align:right"><b>${s.week||0}</b><small class="mute">/35</small><small style="display:block;color:#e98a3a">${s.streak?'🔥 '+s.streak+' hari':''}</small></span></button>`}).join('')}</div>
+      <span style="text-align:right"><b>${s.week||0}</b><small class="mute">/35</small><small style="display:block;color:#e98a3a">${s.streak?'🔥 '+s.streak+' hari':''}</small></span></button>`}).join('')}</div>`}
   ${adm?`<div class="card"><h3>Undang lewat username</h3><div style="display:flex;gap:8px"><input id="piu" placeholder="@username" autocapitalize="none" style="flex:1;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--c2);color:inherit;font:inherit"><button class="btn" data-a="pinv" data-v="${pid}">Undang</button></div>
     <div class="chips" style="margin-top:8px">${['anggota','anak','wali'].map(r=>`<button class="${(S.pinvRole||'anggota')===r?'on':''}" data-a="pinvrole" data-v="${r}">Sebagai ${PROLE[r].toLowerCase()}</button>`).join('')}</div>
     <p class="mute" style="margin:8px 0 0">${(S.pinvRole||'anggota')==='anak'?'Anak yang menerima undangan menjadikanmu wali: kamu bisa melihat detail ibadah hariannya.':'Anggota dan wali melihat peringkat dan ringkasan ibadah.'}</p>
@@ -4469,6 +4482,7 @@ function PartyMember(pid,mid){const ms=PC.members[pid]||[],m=ms.find(x=>x.id===m
   const days=[...Array(7)].map((_,i)=>dayDate(i-6));
   return `<div class="card" style="display:flex;gap:12px;align-items:center">${avatar(m.nick,m.kind==='kid'?(s.color||'#e98a3a'):'',m.kind==='kid'?'':s.photo,56)}<div><b style="font-size:18px">${esc(m.nick)}</b><div class="mute">${PROLE[m.role]||''}${m.username?' · @'+esc(m.username):''}</div></div></div>
   <div class="card" style="display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:6px"><div><b style="font-size:22px">${s.today||0}/5</b><small class="mute" style="display:block">hari ini</small></div><div><b style="font-size:22px">${s.week||0}</b><small class="mute" style="display:block">sholat 7 hari</small></div><div><b style="font-size:22px">${s.streak||0}</b><small class="mute" style="display:block">streak penuh</small></div></div>
+  ${(s.xp!=null||s.qread)?`<div class="card"><h3>Progres belajar</h3>${s.xp!=null?`<p style="margin:0 0 4px"><b>Level ${s.lv||1}</b> · ${s.xp||0} XP · ⭐ ${s.stars||0} bintang · 🏅 ${s.badges||0} lencana${s.kstreak?` · 🔥 ${s.kstreak} hari beruntun`:''}</p>`:''}${s.qread?`<p class="mute" style="margin:0">Al-Qur'an: ${(s.qread||0).toLocaleString('id-ID')} dari ${TOTAL_AYAT.toLocaleString('id-ID')} ayat (${s.qpct||0}%)${s.hafal?` · hafal ${s.hafal} ayat`:''}</p>`:''}</div>`:''}
   <div class="card"><h3>Detail 7 hari</h3>${!pr?'<p class="mute">Memuat…</p>':!pr.ok?`<p class="mute">${esc(pr.err)}</p>`:`<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:center;font-size:13px"><tr><th></th>${days.map(d=>`<th style="padding:4px 2px">${d.toLocaleDateString('id-ID',{weekday:'short',timeZone:'UTC'})}</th>`).join('')}</tr>
     ${P5.map(p=>`<tr><td style="text-align:left;padding:4px 0">${PN[p]}</td>${days.map(d=>{const v=pr.days[dkey(d)];return `<td>${v&&v.p.includes(p[0])?'<b style="color:#2e8b57">✓</b>':'<span class="mute">·</span>'}</td>`}).join('')}</tr>`).join('')}
     ${KIBX.map(x=>`<tr><td style="text-align:left;padding:4px 0">${esc(x[1].split(' /')[0])}</td>${days.map(d=>{const v=pr.days[dkey(d)];return `<td>${v&&v.x.includes(x[0])?'<b style="color:#e98a3a">★</b>':'<span class="mute">·</span>'}</td>`}).join('')}</tr>`).join('')}</table></div>`}</div>
@@ -4486,7 +4500,7 @@ queueMicrotask(()=>Object.assign(ACT,{
   pacc:v=>{const[i,o]=v.split('|');pAccept(i,o==='1')},paddkid:v=>{const[p,k]=v.split('|');pAddKid(p,k)},pshare:v=>pShare(v),
   prm:v=>{const[p,m]=v.split('|');showDlg({icon:'x',title:'Keluarkan dari party?',body:'<p>Anggota ini tidak lagi melihat party.</p>',buttons:[{t:'Batal'},{t:'Keluarkan',primary:true,fn:()=>{pRemove(p,m);sheet='party:'+p}}]})},
   pleave:v=>showDlg({icon:'x',title:'Keluar dari party?',body:'<p>Kamu bisa bergabung lagi dengan kode atau undangan.</p>',buttons:[{t:'Batal'},{t:'Keluar',primary:true,fn:()=>pRemove(v,fbUser.uid)}]}),
-  prole:v=>{const[p,m,r]=v.split('|');pRole(p,m,r)},
+  prole:v=>{const[p,m,r]=v.split('|');pRole(p,m,r)},ptab:v=>{S.ptab=v;save0();render(true)},
   pdel:v=>{if(S.pdelArm===v){S.pdelArm='';pDelete(v)}else{S.pdelArm=v;render(true);setTimeout(()=>{S.pdelArm='';},4000)}}
 }));
 
